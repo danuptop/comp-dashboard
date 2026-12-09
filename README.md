@@ -1,6 +1,6 @@
 # Pay Up — compensation intelligence by Up Top Search
 
-Next.js (App Router) + Tailwind v4. Deployed on Vercel at payup.uptopsearch.com.
+Next.js (App Router) + Tailwind v4. Deployed on Vercel at [compdata.uptopsearch.com](https://compdata.uptopsearch.com).
 
 Pay Up shows two kinds of numbers and keeps them apart:
 
