@@ -10,6 +10,7 @@ import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
 import { Field, Stat } from "@/components/section";
 import { RangeStrip } from "@/components/range-strip";
 import { LeftOutBadges, LeftOutNote } from "@/components/left-out";
+import { ReleaseAge } from "@/components/release-age";
 
 export function BenchmarkExplorer({ market, observations, state, manifest }: {
   market: MarketId;
@@ -112,7 +113,7 @@ export function BenchmarkExplorer({ market, observations, state, manifest }: {
       <div className="min-w-0">
         {state.status === "loading" ? (
           <p className="text-sm text-muted" role="status">
-            Loading {fmtInt(manifest.counts.observations)} observations and verifying the release checksum…
+            Loading the release’s {fmtInt(manifest.counts.observations)} observations (all markets) and verifying the release checksum…
           </p>
         ) : state.status === "error" ? (
           <div className="callout" role="alert">
@@ -120,14 +121,14 @@ export function BenchmarkExplorer({ market, observations, state, manifest }: {
             <p className="mt-1">{state.message}</p>
           </div>
         ) : (
-          <ResultPanel strict={result.strict.summary} facts={facts} shown={shown} shownLeftOut={shownLeftOut} cutoff={cutoff} manifest={manifest} exampleRows={exampleRows} />
+          <ResultPanel strict={result.strict.summary} facts={facts} shown={shown} shownLeftOut={shownLeftOut} cutoff={cutoff} manifest={manifest} marketLabel={manifest.markets[market].label} exampleRows={exampleRows} />
         )}
       </div>
     </div>
   );
 }
 
-function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exampleRows }: {
+function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, marketLabel, exampleRows }: {
   /** Statistics for the exact filter, over the postings that pass the screens. */
   strict: Summary;
   /** What the exact filter matched before the screens, and what they left out. */
@@ -136,6 +137,8 @@ function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exa
   shownLeftOut: LeftOut | null;
   cutoff: string | null;
   manifest: ReleaseManifest;
+  /** The selected market, named beside its counts so they are not read as the release's totals. */
+  marketLabel: string;
   exampleRows: ScreenedObservation[];
 }) {
   const rules = manifest.display_rules;
@@ -145,15 +148,20 @@ function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exa
   return (
     <div className="flex flex-col gap-8">
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <Stat label="Matched postings" value={fmtInt(strict.postings)} sub={`${fmtInt(facts.priced)} with a USD annual range`} />
-        <Stat label="Distinct employers" value={fmtInt(strict.employers)} sub={`${fmtInt(facts.priced_employers)} with a USD annual range`} />
+        <Stat label="Matched postings" value={fmtInt(strict.postings)} sub={`${marketLabel} market · ${fmtInt(facts.priced)} with a USD annual range`} />
+        <Stat label="Distinct employers" value={fmtInt(strict.employers)} sub={`${marketLabel} market · ${fmtInt(facts.priced_employers)} with a USD annual range`} />
         <Stat label="Disclosure" value={strict.disclosure_coverage_pct === null ? "—" : `${strict.disclosure_coverage_pct}%`} sub="postings with a posted range" />
         <Stat
           label="Posted between"
           value={facts.current_window ? <span className="text-[1.05rem]">{fmtDate(facts.current_window.min)} – {fmtDate(facts.current_window.max)}</span> : "—"}
-          sub={`verified open on ${fmtDate(manifest.observation_window.verified_open_on)}${
-            facts.historical.postings ? ` · ${fmtInt(facts.historical.postings)} posted earlier, back to ${fmtDate(facts.historical.oldest)}` : ""
-          }${facts.undated_postings ? ` · ${fmtInt(facts.undated_postings)} with no posting date` : ""}`}
+          sub={
+            <>
+              verified open on {fmtDate(manifest.observation_window.verified_open_on)}
+              <ReleaseAge date={manifest.observation_window.verified_open_on} form="ago" before=" (" after=")" />
+              {facts.historical.postings ? ` · ${fmtInt(facts.historical.postings)} posted earlier, back to ${fmtDate(facts.historical.oldest)}` : ""}
+              {facts.undated_postings ? ` · ${fmtInt(facts.undated_postings)} with no posting date` : ""}
+            </>
+          }
         />
       </div>
 

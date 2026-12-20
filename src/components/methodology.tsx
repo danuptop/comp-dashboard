@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import type { ReleaseManifest } from "@/data/release";
-import { fmtDate, fmtInt } from "@/lib/format";
+import { fmtDate, fmtInt, fmtModelStamp } from "@/lib/format";
 import { AI_MODEL } from "@/data/ai-model";
 import { CRYPTO_MODEL } from "@/data/crypto-model";
 import { BLANKET_MIN_POSTINGS, BLANKET_MIN_SPREAD, releaseAsOf, SPACEX_COHORT_NOTE, STALE_AFTER_MONTHS, staleCutoff } from "@/lib/screen";
+import { ReleaseAge } from "@/components/release-age";
 
 export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
   const m = manifest;
@@ -10,6 +12,10 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
   const warns = m.quality_checks.filter((c) => c.status === "warn");
   const fails = m.quality_checks.filter((c) => c.status === "fail");
   const cutoff = staleCutoff(releaseAsOf(m));
+  const markets = Object.values(m.markets);
+  // A posting or company can sit in more than one market, so the markets need not add up to the totals.
+  const marketsOverlap =
+    markets.reduce((n, k) => n + k.open_postings, 0) > m.counts.observations || markets.reduce((n, k) => n + k.companies, 0) > m.counts.market_companies;
   return (
     <div className="grid gap-12 lg:grid-cols-2">
       <div className="flex flex-col gap-8 text-sm leading-relaxed text-muted">
@@ -80,28 +86,43 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
         <div>
           <h3 className="font-display text-xl text-fg">Model provenance</h3>
           <p className="mt-2">
-            Crypto model {CRYPTO_MODEL.version} ({fmtDate(CRYPTO_MODEL.asOf)}): {CRYPTO_MODEL.sourceNote} AI model {AI_MODEL.version} ({fmtDate(AI_MODEL.asOf)}): {AI_MODEL.sourceNote} The forward-deployed
-            engineer row is a total-compensation survey figure and is shown as a reference, never as a base band; an earlier version of this file ran it through the base formula and then added equity, which
-            double-counted.
+            {fmtModelStamp(CRYPTO_MODEL)}: {CRYPTO_MODEL.sourceNote} {fmtModelStamp(AI_MODEL)}: {AI_MODEL.sourceNote} The forward-deployed engineer row is a total-compensation survey figure and is
+            shown as a reference, never as a base band; an earlier version of this file ran it through the base formula and then added equity, which double-counted.
           </p>
         </div>
       </div>
 
       <div className="flex flex-col gap-8">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 text-sm sm:grid-cols-3">
-          <Item k="Release" v={m.release_id} />
-          <Item k="Generated" v={fmtDate(m.generated_at)} />
-          <Item k="Source batch" v={`${m.source.batch.success_boards}/${m.source.batch.expected_boards} boards · ${m.source.batch.status}`} />
-          <Item k="Verified open on" v={fmtDate(m.observation_window.verified_open_on)} />
-          <Item k="Posted between" v={`${fmtDate(m.observation_window.posted_at_min)} – ${fmtDate(m.observation_window.posted_at_max)}`} />
-          <Item k="Boards configured" v={fmtInt(m.source.boards_configured)} />
-          <Item k="Open roles in store" v={fmtInt(m.counts.store_open_roles)} />
-          <Item k="In a market" v={`${fmtInt(m.counts.observations)} postings · ${fmtInt(m.counts.market_companies)} companies`} />
-          <Item k="USD annual ranges · before screens" v={fmtInt(m.counts.usd_annual_eligible)} />
-          <Item k="Schema / rules" v={`${m.schema_version} / ${m.generator.rules_version}`} />
-          <Item k="Cohort review" v={fmtDate(m.generator.cohort_config.reviewed_at)} />
-          <Item k="Private evidence" v={m.privacy.private_evidence_included ? "included" : "none"} />
-        </dl>
+        <div>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 text-sm sm:grid-cols-3">
+            <Item
+              k="Release"
+              v={
+                <>
+                  {m.release_id}
+                  <ReleaseAge date={m.release_id} />
+                </>
+              }
+            />
+            <Item k="Generated" v={fmtDate(m.generated_at)} />
+            <Item k="Source batch" v={`${m.source.batch.success_boards}/${m.source.batch.expected_boards} boards · ${m.source.batch.status}`} />
+            <Item k="Verified open on" v={fmtDate(m.observation_window.verified_open_on)} />
+            <Item k="Posted between" v={`${fmtDate(m.observation_window.posted_at_min)} – ${fmtDate(m.observation_window.posted_at_max)}`} />
+            <Item k="Boards configured" v={fmtInt(m.source.boards_configured)} />
+            <Item k="Open roles in store" v={fmtInt(m.counts.store_open_roles)} />
+            <Item k="All markets · total" v={`${fmtInt(m.counts.observations)} postings · ${fmtInt(m.counts.market_companies)} companies`} />
+            <Item k="USD annual ranges · before screens" v={`${fmtInt(m.counts.usd_annual_eligible)} · all markets`} />
+            <Item k="Schema / rules" v={`${m.schema_version} / ${m.generator.rules_version}`} />
+            <Item k="Cohort review" v={fmtDate(m.generator.cohort_config.reviewed_at)} />
+            <Item k="Private evidence" v={m.privacy.private_evidence_included ? "included" : "none"} />
+          </dl>
+          <p className="mt-2 text-xs text-subtle">
+            Figures marked “all markets”, here and at the top of the page, are totals across every market. By market:{" "}
+            {markets.map((k) => `${k.label} ${fmtInt(k.open_postings)} postings from ${fmtInt(k.companies)} ${k.companies === 1 ? "company" : "companies"}`).join(" · ")}.
+            {marketsOverlap ? " The markets overlap, so they add up to more than the totals: a posting or company in more than one market is counted in each of them and once in the total." : ""} Every
+            figure in the benchmark and company views is for the market selected there, so it is a part of these totals, not the total.
+          </p>
+        </div>
 
         <div>
           <h3 className="font-display text-xl">Company cohorts in this release</h3>
@@ -151,7 +172,7 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
   );
 }
 
-function Item({ k, v }: { k: string; v: string }) {
+function Item({ k, v }: { k: string; v: ReactNode }) {
   return (
     <div>
       <dt className="stat-label">{k}</dt>
