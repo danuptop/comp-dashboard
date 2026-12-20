@@ -34,10 +34,10 @@ export const PERSPECTIVE_FDE_SOURCE = {
 export const AI_MODEL: CompModel = {
   id: "ai",
   label: "AI",
-  version: "1.1.0",
+  version: "1.1.1",
   asOf: "2026-09-11",
   sourceNote:
-    "Up Top reference bands (USD, North America baseline) assembled from levels.fyi, Carta's 2026 AI compensation analysis, and the Perspective AI FDE survey. Assumptions — compare with the posted ranges above.",
+    "Up Top reference bands (USD, North America baseline) assembled from levels.fyi, Carta's 2026 AI compensation analysis, and the Perspective AI FDE survey. Assumptions — compare with the posted ranges above. Version 1.1.1 (Dec 20, 2026) corrects two Applied AI engineer bands the source file had malformed: Junior is $150K–$180K (was $150K–$150K) and the Senior midpoint is $240K (was $255K, the top of its range).",
   categories: [
     { key: "ML_RESEARCH_ENGINEER", label: "ML research engineer", group: "TECH", component: "base_salary", bands: bands([[110, 130, 150], [160, 190, 220], [220, 242.5, 270], [280, 320, 360], [340, 400, 450]]) },
     { key: "AI_INFRA_GPU_ENGINEER", label: "AI infra / GPU engineer", group: "TECH", component: "base_salary", bands: bands([[115, 135, 155], [150, 185, 220], [200, 235, 270], [260, 300, 340], [320, 370, 420]]) },
