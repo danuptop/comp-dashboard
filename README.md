@@ -39,6 +39,12 @@ python3 ~/uptop-crons/scripts/frontier_public_export.py --db /tmp/frontier_comp.
 npm test && npm run build
 ```
 
+Refresh cadence: the monitor collects weekly (EC2 `uptop-cron-frontier-labs-monitor.timer`,
+Monday batches around 13:37 UTC), but nothing exports on a schedule. The site moves only when
+someone runs the refresh above and the data-only PR merges, so the live release can be older
+than the store. Check `release_id` in `latest.json`; a refresh after the Monday batch picks up
+that week's data.
+
 The exporter exits 75 and writes nothing when the latest monitor batch is not complete, and
 exits 1 and writes nothing when any quality check fails, so a broken collection leaves the
 site on the last valid release. Company → market membership is a reviewed decision in

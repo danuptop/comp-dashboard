@@ -1,59 +1,59 @@
 {
  "schema_version": "1.0.0",
- "release_id": "2026-11-04",
- "generated_at": "2026-11-04T00:08:06Z",
+ "release_id": "2026-12-14",
+ "generated_at": "2026-12-20T02:42:16Z",
  "generator": {
   "script": "scripts/frontier_public_export.py",
   "rules_version": "2026-11-03.1",
   "cohort_config": {
    "schema_version": "1.0.0",
    "reviewed_at": "2026-09-11",
-   "sha256": "1282853ae68d6e969d5b1a82106c4d38153b1a58ae8d64cddfed4004eaedec0c"
+   "sha256": "e3df5fd817a5ffa9a93887f0ba2b6615e55ace48d225c3f1bb1bf56f8db35e4e"
   }
  },
  "source": {
   "kind": "frontier-labs-monitor SQLite store (first-party ATS boards: Ashby / Greenhouse / Lever / Google Careers)",
   "store_file": "frontier_comp.sqlite",
-  "store_sha256": "e870a2929d7b4b82878a04c5d70624044c177cee9c79da7867b3b95903d42b1f",
+  "store_sha256": "6f9c76138c56afa287f635043a126b3281031f55688e739fc331f0dbb70bf9fd",
   "batch": {
-   "batch_id": "2026-11-04T00:01:22.457772+00:00",
-   "started_at": "2026-11-04T00:01:22.457772+00:00",
-   "completed_at": "2026-11-04T00:07:46.337350+00:00",
+   "batch_id": "2026-12-14T13:37:31.401207+00:00",
+   "started_at": "2026-12-14T13:37:31.401207+00:00",
+   "completed_at": "2026-12-14T13:39:42.289300+00:00",
    "status": "complete",
-   "expected_boards": 245,
-   "success_boards": 245,
+   "expected_boards": 242,
+   "success_boards": 242,
    "failed_boards": 0
   },
-  "boards_configured": 245,
-  "companies_with_open_roles_in_store": 242
+  "boards_configured": 242,
+  "companies_with_open_roles_in_store": 241
  },
  "observation_window": {
   "posted_at_min": "2016-02-08",
-  "posted_at_max": "2026-11-03",
-  "verified_open_on": "2026-11-04",
+  "posted_at_max": "2026-12-14",
+  "verified_open_on": "2026-12-14",
   "note": "observed_at is the employer's posting date; every included posting was still open on verified_open_on."
  },
  "counts": {
-  "store_open_roles": 12781,
-  "market_companies": 161,
-  "observations": 10138,
-  "with_posted_range": 5593,
-  "usd_annual_eligible": 5226,
-  "duplicates_collapsed": 19,
+  "store_open_roles": 13633,
+  "market_companies": 158,
+  "observations": 10069,
+  "with_posted_range": 5910,
+  "usd_annual_eligible": 5555,
+  "duplicates_collapsed": 15,
   "excluded_rows": {
-   "company_not_in_any_market": 2285,
-   "company_not_in_labs_config_or_cohorts": 18,
-   "not_confirmed_in_source_batch": 321
+   "company_not_in_any_market": 2399,
+   "company_not_in_labs_config_or_cohorts": 431,
+   "not_confirmed_in_source_batch": 719
   },
   "observation_flags": {
-   "below_annual_floor": 6,
-   "employment_contract": 81,
-   "employment_intern": 121,
-   "employment_part_time": 3,
-   "no_posted_range": 4545,
-   "non_usd": 326,
-   "pay_period_monthly": 10,
-   "pay_period_unspecified": 11
+   "below_annual_floor": 2,
+   "employment_contract": 69,
+   "employment_intern": 162,
+   "employment_part_time": 1,
+   "no_posted_range": 4159,
+   "non_usd": 321,
+   "pay_period_monthly": 11,
+   "pay_period_unspecified": 7
   }
  },
  "markets": {
@@ -68,9 +68,9 @@
     "applied_ai",
     "physical_ai_robotics"
    ],
-   "companies": 153,
-   "open_postings": 10046,
-   "usd_annual_eligible": 5174
+   "companies": 150,
+   "open_postings": 9987,
+   "usd_annual_eligible": 5506
   },
   "crypto": {
    "label": "Crypto",
@@ -79,8 +79,8 @@
     "crypto"
    ],
    "companies": 8,
-   "open_postings": 92,
-   "usd_annual_eligible": 52
+   "open_postings": 82,
+   "usd_annual_eligible": 49
   },
   "ai_crypto": {
    "label": "AI × Crypto",
@@ -108,7 +108,7 @@
    "label": "AI infrastructure & compute",
    "sector": "ai",
    "definition": "GPU clouds and neoclouds, inference and serving platforms, vector databases, agent frameworks, evals and observability, and AI training-data vendors.",
-   "companies_in_release": 38
+   "companies_in_release": 37
   },
   "ai_hardware_silicon": {
    "label": "AI hardware & silicon",
@@ -120,7 +120,7 @@
    "label": "Applied-AI startups",
    "sector": "ai",
    "definition": "AI-native application companies selling an AI product into a vertical or function.",
-   "companies_in_release": 67
+   "companies_in_release": 65
   },
   "physical_ai_robotics": {
    "label": "Physical AI & robotics",
@@ -251,7 +251,7 @@
   {
    "name": "latest_batch_complete",
    "status": "pass",
-   "detail": "2026-11-04T00:01:22.457772+00:00 status=complete boards=245/245"
+   "detail": "2026-12-14T13:37:31.401207+00:00 status=complete boards=242/242"
   },
   {
    "name": "no_failed_board_in_a_market",
@@ -276,7 +276,7 @@
   {
    "name": "orphan_store_companies_excluded",
    "status": "pass",
-   "detail": "3 store companies not in current config, excluded: ['Cycles', 'Tempo', 'Vibiz']"
+   "detail": "6 store companies not in current config, excluded: ['Anysphere (Cursor)', 'Cycles', 'Featherless AI', 'Tempo', 'Vibiz', 'xAI']"
   },
   {
    "name": "no_reversed_ranges",
@@ -291,22 +291,22 @@
   {
    "name": "non_usd_excluded_from_usd_stats",
    "status": "pass",
-   "detail": "326 non-USD posted ranges retained as observations, excluded from USD statistics"
+   "detail": "321 non-USD posted ranges retained as observations, excluded from USD statistics"
   },
   {
    "name": "non_annual_pay_periods_excluded",
    "status": "pass",
-   "detail": "21 non-annual ranges excluded from annual statistics"
+   "detail": "18 non-annual ranges excluded from annual statistics"
   },
   {
    "name": "annual_floor_ceiling_enforced",
    "status": "pass",
-   "detail": "6 below $40,000 · 0 above $2,000,000"
+   "detail": "2 below $40,000 · 0 above $2,000,000"
   },
   {
    "name": "non_full_time_excluded",
    "status": "pass",
-   "detail": "205 intern / part-time / contract / fellowship postings excluded from statistics"
+   "detail": "232 intern / part-time / contract / fellowship postings excluded from statistics"
   },
   {
    "name": "all_evidence_is_employer_posting",
@@ -326,24 +326,24 @@
   {
    "name": "stale_open_rows_excluded",
    "status": "pass",
-   "detail": "321 rows marked open but not confirmed in the source batch were excluded"
+   "detail": "719 rows marked open but not confirmed in the source batch were excluded"
   },
   {
    "name": "duplicates_collapsed",
    "status": "pass",
-   "detail": "19 exact duplicate postings collapsed"
+   "detail": "15 exact duplicate postings collapsed"
   },
   {
    "name": "has_observations",
    "status": "pass",
-   "detail": "10138 observations"
+   "detail": "10069 observations"
   }
  ],
  "files": {
   "observations.json": {
-   "sha256": "9f19d414a3bc2b3ac928f7c97bbb705758f99b4417e01849b4c8840449e4bea0",
-   "bytes": 4634822,
-   "rows": 10138,
+   "sha256": "85908dbca25e8837dc453b147b1391f603af0dadcacf6299dc89c48297e6fb57",
+   "bytes": 4624463,
+   "rows": 10069,
    "format": "columnar",
    "columns": [
     "id",
@@ -383,8 +383,8 @@
    ]
   },
   "summaries.json": {
-   "sha256": "3c2f82fa0f1e7cfe645c7f90f822e75d41cab7c055afe3382ac5046b8ace767a",
-   "bytes": 133215
+   "sha256": "90b11ad417f9cf3ff7b6e8d1e30c6bdb0350ee6cd079f4c4fc5901873fc4fd98",
+   "bytes": 132315
   }
  },
  "messages": []
