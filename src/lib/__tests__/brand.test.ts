@@ -50,7 +50,7 @@ describe("headings", () => {
     }
     // The headings a visitor sees first keep readable source text.
     expect(read("src", "app", "page.tsx")).toContain("What AI and crypto employers actually post.");
-    expect(read("src", "components", "payup-app.tsx")).toContain('title="What employers are posting right now."');
+    expect(read("src", "components", "payup-app.tsx")).toContain('title="What employers posted in this release."');
   });
 });
 

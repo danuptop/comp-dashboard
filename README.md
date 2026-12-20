@@ -75,6 +75,20 @@ called without a screen (`stats.contract.test.ts`), so the page's figures differ
 holds them against the shipped release, and `src/components/__tests__/render.test.ts` checks
 what a visitor reads.
 
+SpaceX's company-wide frontier-lab classification is corrected on the page before filtering:
+only `research_scientist`, `research_engineer`, `ai_infrastructure_engineer` and
+`applied_ai_engineer` remain in that cohort. Its other roles keep their market membership
+and are labelled **SpaceX — other roles**. No released data is changed. The company view
+combines both groups and labels the company as mixed; its median is not a frontier-lab median.
+On release 2026-12-14, this leaves 1,188 screened frontier-lab postings from five employers
+(display rule: 20 postings / five employers), with median midpoint $310,000 instead of
+$294,000. Overall AI statistics are unchanged.
+
+Market medians in the company view and posted FDE medians in the calculator obey the same
+display rule as the benchmark view. Individual company medians use the chosen minimum
+posting count. Geography menu counts include every matching multi-metro posting; an
+unspecified or mixed-country posting does not establish a location outside the US.
+
 These rules belong in the exporter, next to its other eligibility checks, so the release's
 own summaries and this page agree. Once `frontier_public_export.py` applies them, the screens
 here find nothing more to leave out: read the counts from the release's exclusion reasons

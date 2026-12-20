@@ -161,14 +161,14 @@ export function Calculator({ market, fdePosted }: { market: MarketId; fdePosted:
           <div className="callout mt-4">
             <p className="text-fg">Forward deployed engineer: total compensation, not base.</p>
             <p className="mt-1">{refs[0].source.note}</p>
-            {fdePosted && fdePosted.posted_midpoint ? (
+            {fdePosted && fdePosted.meets_display_rule && fdePosted.posted_midpoint ? (
               <p className="mt-2">
                 Employer-posted FDE base ranges in this release, after the exclusions under Method: {fdePosted.usd_annual_eligible} postings from {fdePosted.eligible_employers} employers, median posted low{" "}
                 <span className="num text-fg">{fmtUSD(fdePosted.posted_low?.p50, { compact: true })}</span>, median posted high{" "}
                 <span className="num text-fg">{fmtUSD(fdePosted.posted_high?.p50, { compact: true })}</span>, median midpoint{" "}
                 <span className="num text-fg">{fmtUSD(fdePosted.posted_midpoint.p50, { compact: true })}</span>. The survey figure and the posted base are different quantities and are never combined.
               </p>
-            ) : null}
+            ) : fdePosted ? <p className="mt-2">Employer-posted FDE base medians withheld: this group is below the display rule under Method ({fdePosted.usd_annual_eligible} postings with pay from {fdePosted.eligible_employers} employers).</p> : null}
           </div>
         ) : null}
       </div>
@@ -180,7 +180,7 @@ export function Calculator({ market, fdePosted }: { market: MarketId; fdePosted:
             {SENIORITY_ORDER.map((s) => (
               <div key={s} className="flex justify-between py-2.5">
                 <dt className="text-muted">{SENIORITY_LABEL[s]}</dt>
-                <dd className="num">{model.equity.allocationBySeniority[s][0]}% – {model.equity.allocationBySeniority[s][1]}% of supply</dd>
+                <dd className="num">{model.equity.allocationBySeniority[s][0]}% – {model.equity.allocationBySeniority[s][1]}% {model.equity.kind === "token" ? "of token supply" : "ownership"}</dd>
               </div>
             ))}
           </dl>

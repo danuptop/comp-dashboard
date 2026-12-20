@@ -8,8 +8,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { hydrate, MANIFEST, RELEASE_ID, type ColumnarPayload } from "@/data/release";
-import { applyFilter, companyRows, DEFAULT_FILTER, type MarketId } from "@/lib/benchmark";
-import { BLANKET_MIN_POSTINGS, BLANKET_MIN_SPREAD, describeView, inStatistics, leftOut, releaseAsOf, screenObservations, staleCutoff } from "@/lib/screen";
+import { applyFilter, benchmark, companyRows, DEFAULT_FILTER, optionsFor, type MarketId } from "@/lib/benchmark";
+import { BLANKET_MIN_POSTINGS, BLANKET_MIN_SPREAD, describeView, inStatistics, leftOut, pageCohort, releaseAsOf, screenObservations, SPACEX_AI_FAMILIES, SPACEX_OTHER_COHORT, staleCutoff } from "@/lib/screen";
 import { summarize } from "@/lib/stats";
 
 const REL = join(__dirname, "..", "..", "..", "public", "data", "ai-comp", RELEASE_ID);
@@ -29,15 +29,38 @@ describe("screens on the shipped release", () => {
     expect((cutoff as string) < (asOf as string)).toBe(true);
   });
 
-  it("tags every posting and changes nothing the release says about it", () => {
+  it("keeps every posting and all released fields except the explicit page cohort correction", () => {
     expect(screened.length).toBe(observations.length);
     screened.forEach((o, i) => {
       const { historical, left_out, ...released } = o;
-      expect(released).toEqual(observations[i]);
+      expect(released).toEqual({ ...observations[i], cohort: pageCohort(observations[i]) });
       expect(typeof historical).toBe("boolean");
       expect(Array.isArray(left_out)).toBe(true);
     });
     expect(screened.filter((o) => o.usd_annual_eligible).length).toBe(MANIFEST.counts.usd_annual_eligible);
+  });
+
+  it("keeps only SpaceX's AI families in frontier labs without altering the released rows", () => {
+    const original = JSON.stringify(observations);
+    const corrected = screenObservations(observations, asOf);
+    expect(JSON.stringify(observations)).toBe(original);
+    for (const [i, row] of corrected.entries()) {
+      const source = observations[i];
+      const other = source.company_id === "greenhouse_program:spacex" && source.cohort === "frontier_lab" && !SPACEX_AI_FAMILIES.some((f) => f === source.role_family);
+      expect(row.cohort).toBe(other ? SPACEX_OTHER_COHORT : source.cohort);
+      expect(row.markets).toEqual(source.markets);
+    }
+    // Re-screening is harmless; old release shapes need no additional fields.
+    expect(screenObservations(corrected, asOf)).toEqual(corrected);
+  });
+
+  it.each(MARKETS)("menu counts equal actual matches in market %s", (market) => {
+    for (const key of ["role_family", "level", "cohort", "work_arrangement", "metro", "country"] as const) {
+      for (const option of optionsFor(screened, market, key)) {
+        const patch = key === "metro" ? { geo: `metro:${option.value}` } : key === "country" ? { geo: option.value } : { [key]: option.value };
+        expect(applyFilter(screened, { ...DEFAULT_FILTER, market, ...patch }).length).toBe(option.n);
+      }
+    }
   });
 
   it("uses no posting that is old, a single figure, or on a blanket range", () => {
@@ -85,6 +108,24 @@ describe("screens on the shipped release", () => {
 
 describe.runIf(RELEASE_ID === "2026-12-14")("the 2026-12-14 release, as audited on 2026-12-20", () => {
   const cohort = (id: string) => screened.filter((o) => o.markets.includes("ai") && o.cohort === id);
+
+  it("frontier labs keep 26 SpaceX AI postings and still meet the display rule with five employers", () => {
+    const prior = screened.map((o, i) => ({ ...o, cohort: observations[i].cohort }));
+    const before = summarize(prior.filter((o) => o.cohort === "frontier_lab"), rules, inStatistics);
+    const result = benchmark(screened, { ...DEFAULT_FILTER, cohort: "frontier_lab" }, rules, inStatistics);
+    const after = result.strict.summary;
+    expect(summarize(prior.filter((o) => o.cohort === "frontier_lab"), rules).posted_midpoint?.p50).toBe(300000);
+    expect(summarize(result.strict.rows, rules).posted_midpoint?.p50).toBe(320000);
+    expect([before.postings, before.usd_annual_eligible, before.posted_midpoint?.p50]).toEqual([2614, 1384, 294000]);
+    expect([after.postings, after.usd_annual_eligible, after.eligible_employers, after.posted_midpoint?.p50]).toEqual([2256, 1188, 5, 310000]);
+    expect([after.posted_midpoint?.p25, after.posted_midpoint?.p75, after.company_balanced_midpoint_p50, after.employer_hhi]).toEqual([257500, 395000, 302500, 4533]);
+    expect(after.meets_display_rule).toBe(true);
+    expect(result.broadened).toBeNull();
+    const spacex = screened.filter((o) => o.company_id === "greenhouse_program:spacex");
+    expect([spacex.length, spacex.filter((o) => o.cohort === "frontier_lab").length, spacex.filter((o) => o.cohort === SPACEX_OTHER_COHORT).length]).toEqual([384, 26, 358]);
+    expect(companyRows(spacex, inStatistics)[0]).toMatchObject({ cohort: "mixed", open_postings: 384, usd_annual_eligible: 220 });
+    expect(summarize(screened, rules, inStatistics)).toEqual(summarize(prior, rules, inStatistics));
+  });
 
   it("counts back to 2025-12-14 and finds 659 older postings, 372 of them with pay, the oldest from 2016", () => {
     expect(cutoff).toBe("2025-12-14");

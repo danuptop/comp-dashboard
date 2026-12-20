@@ -9,6 +9,8 @@ export const MARKETS: { id: MarketId; label: string; short: string }[] = [
 
 export const COHORT_LABEL: Record<string, string> = {
   frontier_lab: "Frontier labs",
+  spacex_other_roles: "SpaceX — other roles",
+  mixed: "Mixed cohorts (AI and other roles)",
   ai_model_developer: "AI model developers",
   ai_infrastructure_compute: "AI infrastructure & compute",
   ai_hardware_silicon: "AI hardware & silicon",

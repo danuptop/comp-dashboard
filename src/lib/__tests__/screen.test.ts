@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Observation } from "@/data/release";
 import { benchmark, companyRows, DEFAULT_FILTER } from "@/lib/benchmark";
 import {
+  pageCohort,
   BLANKET_MIN_POSTINGS,
   BLANKET_MIN_SPREAD,
   blanketRanges,
@@ -64,6 +65,23 @@ const unpriced = (i: number, p: Partial<Observation> = {}) =>
 const repeated = (n: number, employer: string, low: number, high: number, start = 1000) =>
   Array.from({ length: n }, (_, i) => obs(start + i, { company_id: employer, company: employer, amount_low: low, amount_high: high, title: `Role ${i}` }));
 const reasons = (rows: Observation[], asOf: string | null = AS_OF) => screenObservations(rows, asOf).map((o) => o.left_out);
+
+describe("SpaceX page cohort", () => {
+  it("admits the four AI research and engineering families, retaining all other roles in the market", () => {
+    const row = obs(1, { company_id: "greenhouse_program:spacex", cohort: "frontier_lab" });
+    for (const role_family of ["research_scientist", "research_engineer", "ai_infrastructure_engineer", "applied_ai_engineer"]) {
+      expect(pageCohort({ ...row, role_family })).toBe("frontier_lab");
+    }
+    for (const role_family of ["software_engineer", "forward_deployed_engineer", "data_scientist", "skilled_trades_facilities", "other"]) {
+      const [screened] = screenObservations([{ ...row, role_family }], AS_OF);
+      expect(screened.cohort).toBe("spacex_other_roles");
+      expect(screened.markets).toEqual(["ai"]);
+      expect(inStatistics(screened)).toBe(true);
+    }
+    expect(pageCohort({ ...row, company_id: "ashby:another-lab" })).toBe("frontier_lab");
+    expect(pageCohort({ ...row, cohort: "physical_ai_robotics" })).toBe("physical_ai_robotics");
+  });
+});
 
 describe("the cutoff for old postings", () => {
   it("is the same day twelve months before the release's verified-open date", () => {
@@ -200,6 +218,7 @@ describe("what a view reports", () => {
       left_out: { total: 19, stale_posting: 7, blanket_range: 12, single_figure: 3 },
       historical: { postings: 8, oldest: "2022-02-02" },
       current_window: { min: "2026-06-15", max: "2026-11-01" },
+      undated_postings: 0,
     });
     expect(screenFacts(ALL)).toEqual(facts);
   });

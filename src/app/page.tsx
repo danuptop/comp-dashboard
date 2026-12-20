@@ -31,7 +31,7 @@ export default function Home() {
                   <dd className="stat-value num mt-1.5">{fmtInt(m.counts.observations)}</dd>
                 </div>
                 <div>
-                  <dt className="stat-label">With a USD range</dt>
+                  <dt className="stat-label">USD annual ranges · before screens</dt>
                   <dd className="stat-value num mt-1.5">{fmtInt(m.counts.usd_annual_eligible)}</dd>
                 </div>
                 <div>

@@ -38,10 +38,10 @@ export function PayUpApp() {
       <Section
         id="benchmarks"
         eyebrow="Observed · employer postings"
-        title="What employers are posting right now."
+        title="What employers posted in this release."
         lede={
           <>
-            Base-salary ranges from {fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards, verified open on {MANIFEST.observation_window.verified_open_on}. Filter, read the spread, and open the
+            Postings from {fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards, including pay ranges where disclosed, verified open on {MANIFEST.observation_window.verified_open_on}. Filter, read the spread, and open the
             posting. Percentiles appear only above the display rule; otherwise you see examples, not a distribution.
           </>
         }
@@ -54,7 +54,7 @@ export function PayUpApp() {
         id="companies"
         eyebrow="Observed · by employer"
         title="Who is setting the range."
-        lede={`Per-company medians for the ${mk.label} market, with each employer’s share of the postings that disclose pay. Compare the posting-weighted midpoint with the company-balanced one before quoting a market number.`}
+        lede={`Per-company medians for the ${mk.label} market, with each employer’s share of the USD annual ranges used after screening. Compare the posting-weighted midpoint with the company-balanced one before quoting a market number.`}
       >
         <CompanyComparison key={market} market={market} observations={observations} state={state} manifest={MANIFEST} />
       </Section>
