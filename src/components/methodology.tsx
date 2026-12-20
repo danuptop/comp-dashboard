@@ -2,12 +2,14 @@ import type { ReleaseManifest } from "@/data/release";
 import { fmtDate, fmtInt } from "@/lib/format";
 import { AI_MODEL } from "@/data/ai-model";
 import { CRYPTO_MODEL } from "@/data/crypto-model";
+import { BLANKET_MIN_POSTINGS, BLANKET_MIN_SPREAD, releaseAsOf, STALE_AFTER_MONTHS, staleCutoff } from "@/lib/screen";
 
 export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
   const m = manifest;
   const flags = m.counts.observation_flags;
   const warns = m.quality_checks.filter((c) => c.status === "warn");
   const fails = m.quality_checks.filter((c) => c.status === "fail");
+  const cutoff = staleCutoff(releaseAsOf(m));
   return (
     <div className="grid gap-12 lg:grid-cols-2">
       <div className="flex flex-col gap-8 text-sm leading-relaxed text-muted">
@@ -26,6 +28,30 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
           <p className="mt-2">
             Statistics are named for what they measure: percentiles of posted lower bounds, of posted upper bounds, and of range midpoints. A median upper bound is the median advertised ceiling — it is not
             median pay. Percentiles use only USD, annual, full-time-eligible ranges; counts and disclosure use every matched posting.
+          </p>
+        </div>
+        <div>
+          <h3 className="font-display text-xl text-fg">Left out of the statistics</h3>
+          <p className="mt-2">
+            A posting can carry a USD annual range and still say little about current pay for the role. Three kinds are kept out of every percentile, median, share, and concentration figure on this page. They
+            still count as postings, still count toward disclosure, and stay source-linked in the example tables, where they are labelled.
+          </p>
+          <p className="mt-2">
+            <span className="text-fg">Older than {STALE_AFTER_MONTHS} months:</span>{" "}
+            {cutoff
+              ? `postings first published before ${fmtDate(cutoff)}, ${STALE_AFTER_MONTHS} months before the verified-open date. They are still open, but the range may date from an older market, so they are treated as historical, not as current pay.`
+              : "not applied to this release, which carries no verified-open date to count back from."}
+          </p>
+          <p className="mt-2">
+            <span className="text-fg">Blanket ranges:</span> one employer putting the identical range on {BLANKET_MIN_POSTINGS} or more postings, where the top of the range is at least {BLANKET_MIN_SPREAD} times the
+            bottom. That is a company-wide statement, not a range for the role.
+          </p>
+          <p className="mt-2">
+            <span className="text-fg">Single figures:</span> postings whose lower and upper bound are the same number. There is no range to measure, and on sales roles the figure may be an on-target one.
+          </p>
+          <p className="mt-2">
+            Each view above says how many postings its filter leaves out, and why. The release files are not altered: the page applies these rules when it computes its statistics, so the summaries file shipped
+            with the release, which is written before them, does not match this page.
           </p>
         </div>
         <div>

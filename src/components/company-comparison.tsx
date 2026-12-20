@@ -1,19 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { LoadState, Observation, ReleaseManifest } from "@/data/release";
+import type { LoadState, ReleaseManifest } from "@/data/release";
 import { COHORT_LABEL } from "@/data/markets";
 import { applyFilter, companyRows, DEFAULT_FILTER, optionsFor, type MarketId } from "@/lib/benchmark";
-import { summarize } from "@/lib/stats";
+import { describeView, inStatistics, releaseAsOf, staleCutoff, type ScreenedObservation } from "@/lib/screen";
 import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
 import { Field } from "@/components/section";
+import { LeftOutBadges, LeftOutNote } from "@/components/left-out";
 
 export function CompanyComparison({ market, observations, state, manifest }: {
   market: MarketId;
-  observations: Observation[];
+  /** The whole release, already screened (src/lib/screen.ts). */
+  observations: ScreenedObservation[];
   state: LoadState;
   manifest: ReleaseManifest;
 }) {
+  const cutoff = useMemo(() => staleCutoff(releaseAsOf(manifest)), [manifest]);
   const [family, setFamily] = useState<string>("all");
   const [minPostings, setMinPostings] = useState(3);
   const [showAll, setShowAll] = useState(false);
@@ -21,8 +24,15 @@ export function CompanyComparison({ market, observations, state, manifest }: {
 
   const families = useMemo(() => optionsFor(observations, market, "role_family"), [observations, market]);
   const rows = useMemo(() => applyFilter(observations, { ...DEFAULT_FILTER, market, role_family: family }), [observations, market, family]);
-  const overall = useMemo(() => summarize(rows, manifest.display_rules), [rows, manifest.display_rules]);
-  const companies = useMemo(() => companyRows(rows).filter((c) => c.usd_annual_eligible >= minPostings), [rows, minPostings]);
+  // Medians, shares and the minimum-postings filter all run on the postings that pass the screens.
+  const view = useMemo(() => describeView(rows, manifest.display_rules), [rows, manifest.display_rules]);
+  const overall = view.summary;
+  const leftOutByCompany = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const o of rows) if (o.left_out.length > 0) counts.set(o.company_id, (counts.get(o.company_id) ?? 0) + 1);
+    return counts;
+  }, [rows]);
+  const companies = useMemo(() => companyRows(rows, inStatistics).filter((c) => c.usd_annual_eligible >= minPostings), [rows, minPostings]);
   const visible = showAll ? companies : companies.slice(0, 20);
   const scale: [number, number] = useMemo(() => {
     const lows = companies.map((c) => c.posted_low_p50).filter((v): v is number => v !== null);
@@ -90,7 +100,10 @@ export function CompanyComparison({ market, observations, state, manifest }: {
                     </button>
                   </td>
                   <td className="whitespace-nowrap text-muted">{COHORT_LABEL[c.cohort] ?? c.cohort}</td>
-                  <td className="right num">{fmtInt(c.usd_annual_eligible)}<span className="text-subtle"> / {fmtInt(c.open_postings)}</span></td>
+                  <td className="right num">
+                    {fmtInt(c.usd_annual_eligible)}<span className="text-subtle"> / {fmtInt(c.open_postings)}</span>
+                    {leftOutByCompany.get(c.company_id) ? <span className="block text-xs text-subtle">{fmtInt(leftOutByCompany.get(c.company_id))} left out</span> : null}
+                  </td>
                   <td className="right num text-muted">{c.share_of_market_eligible_pct}%</td>
                   <td className="right num">{fmtUSD(c.posted_low_p50, { compact: true })}</td>
                   <td className="right num text-fg">{fmtUSD(c.posted_midpoint_p50, { compact: true })}</td>
@@ -116,37 +129,44 @@ export function CompanyComparison({ market, observations, state, manifest }: {
           </button>
         ) : null}
       </div>
+      <LeftOutNote counts={view.left_out} priced={view.priced} cutoff={cutoff} subject="these medians and shares" />
 
-      {selected && selectedRows.length ? (
-        <div>
-          <h3 className="font-display text-xl">{selectedRows[0].company} — highest posted ranges in this view</h3>
-          <div className="table-wrap mt-3">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Title · level · posted</th>
-                  <th>Location</th>
-                  <th className="right">Posted range</th>
-                  <th>Source</th>
-                </tr>
-              </thead>
-              <tbody>
-                {selectedRows.map((o) => (
-                  <tr key={o.id}>
-                    <td className="min-w-[12rem]">
-                      {o.title}
-                      <span className="block text-xs text-subtle">{manifest.levels[o.level] ?? o.level} · posted {fmtDate(o.observed_at)}</span>
-                    </td>
-                    <td className="max-w-[14rem] truncate text-muted" title={o.location_raw}>{o.location_raw || "—"}</td>
-                    <td className="right num whitespace-nowrap">{fmtRange(o.amount_low, o.amount_high)}</td>
-                    <td>{o.source_url ? <a className="link-accent whitespace-nowrap" href={o.source_url} target="_blank" rel="noopener noreferrer">Posting ↗</a> : "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ) : null}
+      {selected && selectedRows.length ? <CompanyPostings rows={selectedRows} levels={manifest.levels} /> : null}
+    </div>
+  );
+}
+
+/** One employer's highest posted ranges. Postings the statistics leave out are listed too, with their label. */
+export function CompanyPostings({ rows, levels }: { rows: ScreenedObservation[]; levels: Record<string, string> }) {
+  return (
+    <div>
+      <h3 className="font-display text-xl">{rows[0].company} — highest posted ranges in this view</h3>
+      <div className="table-wrap mt-3">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Title · level · posted</th>
+              <th>Location</th>
+              <th className="right">Posted range</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((o) => (
+              <tr key={o.id}>
+                <td className="min-w-[12rem]">
+                  {o.title}
+                  <span className="block text-xs text-subtle">{levels[o.level] ?? o.level} · posted {fmtDate(o.observed_at)}</span>
+                  <LeftOutBadges reasons={o.left_out} />
+                </td>
+                <td className="max-w-[14rem] truncate text-muted" title={o.location_raw}>{o.location_raw || "—"}</td>
+                <td className="right num whitespace-nowrap">{fmtRange(o.amount_low, o.amount_high)}</td>
+                <td>{o.source_url ? <a className="link-accent whitespace-nowrap" href={o.source_url} target="_blank" rel="noopener noreferrer">Posting ↗</a> : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -163,7 +163,7 @@ export function Calculator({ market, fdePosted }: { market: MarketId; fdePosted:
             <p className="mt-1">{refs[0].source.note}</p>
             {fdePosted && fdePosted.posted_midpoint ? (
               <p className="mt-2">
-                Employer-posted FDE base ranges in this release: {fdePosted.usd_annual_eligible} postings from {fdePosted.eligible_employers} employers, median posted low{" "}
+                Employer-posted FDE base ranges in this release, after the exclusions under Method: {fdePosted.usd_annual_eligible} postings from {fdePosted.eligible_employers} employers, median posted low{" "}
                 <span className="num text-fg">{fmtUSD(fdePosted.posted_low?.p50, { compact: true })}</span>, median posted high{" "}
                 <span className="num text-fg">{fmtUSD(fdePosted.posted_high?.p50, { compact: true })}</span>, median midpoint{" "}
                 <span className="num text-fg">{fmtUSD(fdePosted.posted_midpoint.p50, { compact: true })}</span>. The survey figure and the posted base are different quantities and are never combined.

@@ -1,6 +1,6 @@
 /** Filtering and threshold logic for the AI benchmark view. Pure functions; UI-free. */
 import type { Observation } from "@/data/release";
-import { summarize, type DisplayRules, type Summary } from "@/lib/stats";
+import { midpoint, percentile, releaseEligible, summarize, type DisplayRules, type Eligibility, type Summary } from "@/lib/stats";
 
 export type MarketId = "ai" | "crypto" | "ai_crypto";
 
@@ -34,7 +34,7 @@ export function matchesGeo(o: Observation, geo: string): boolean {
   return o.country === geo;
 }
 
-export function applyFilter(rows: Observation[], f: BenchmarkFilter): Observation[] {
+export function applyFilter<T extends Observation>(rows: T[], f: BenchmarkFilter): T[] {
   return rows.filter(
     (o) =>
       o.markets.includes(f.market) &&
@@ -55,15 +55,19 @@ export const BROADEN_STEPS: { key: keyof BenchmarkFilter; label: string }[] = [
   { key: "role_family", label: "all role families" },
 ];
 
-export interface BenchmarkResult {
-  strict: { filter: BenchmarkFilter; rows: Observation[]; summary: Summary };
+export interface BenchmarkResult<T extends Observation = Observation> {
+  strict: { filter: BenchmarkFilter; rows: T[]; summary: Summary };
   /** First broadened view that meets the display rule; null if strict already does or nothing does. */
-  broadened: { filter: BenchmarkFilter; rows: Observation[]; summary: Summary; relaxed: string[] } | null;
+  broadened: { filter: BenchmarkFilter; rows: T[]; summary: Summary; relaxed: string[] } | null;
 }
 
-export function benchmark(all: Observation[], f: BenchmarkFilter, rules: DisplayRules): BenchmarkResult {
+/**
+ * `eligibleFor` decides which postings enter the bands and the display rule. It defaults to
+ * the release's own flag; the page passes the screened rule from src/lib/screen.ts.
+ */
+export function benchmark<T extends Observation>(all: T[], f: BenchmarkFilter, rules: DisplayRules, eligibleFor: Eligibility<T> = releaseEligible): BenchmarkResult<T> {
   const strictRows = applyFilter(all, f);
-  const strict = { filter: f, rows: strictRows, summary: summarize(strictRows, rules) };
+  const strict = { filter: f, rows: strictRows, summary: summarize(strictRows, rules, eligibleFor) };
   if (strict.summary.meets_display_rule) return { strict, broadened: null };
   let current = { ...f };
   const relaxed: string[] = [];
@@ -72,7 +76,7 @@ export function benchmark(all: Observation[], f: BenchmarkFilter, rules: Display
     current = { ...current, [step.key]: "all" };
     relaxed.push(step.label);
     const rows = applyFilter(all, current);
-    const summary = summarize(rows, rules);
+    const summary = summarize(rows, rules, eligibleFor);
     if (summary.meets_display_rule) return { strict, broadened: { filter: current, rows, summary, relaxed: [...relaxed] } };
   }
   return { strict, broadened: null };
@@ -90,10 +94,10 @@ export function optionsFor(rows: Observation[], market: MarketId, key: "role_fam
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([value, n]) => ({ value, n }));
 }
 
-/** Source-linked examples: eligible rows first, spread across employers, newest posting first. */
-export function examples(rows: Observation[], limit = 12): Observation[] {
-  const eligible = rows.filter((r) => r.usd_annual_eligible).sort((a, b) => (b.observed_at ?? "").localeCompare(a.observed_at ?? ""));
-  const out: Observation[] = [];
+/** Source-linked examples: eligible rows only, spread across employers, newest posting first. */
+export function examples<T extends Observation>(rows: T[], limit = 12, eligibleFor: Eligibility<T> = releaseEligible): T[] {
+  const eligible = rows.filter(eligibleFor).sort((a, b) => (b.observed_at ?? "").localeCompare(a.observed_at ?? ""));
+  const out: T[] = [];
   const seen = new Map<string, number>();
   for (const r of eligible) {
     const k = seen.get(r.company_id) ?? 0;
@@ -119,17 +123,15 @@ export interface CompanyRow {
   top_role_families: string[];
 }
 
-import { percentile, midpoint } from "@/lib/stats";
-
-/** Per-company rollup (mirrors the exporter's summaries.companies list). */
-export function companyRows(rows: Observation[]): CompanyRow[] {
-  const byCompany = new Map<string, Observation[]>();
+/** Per-company rollup. With the default rule it mirrors the exporter's summaries.companies list. */
+export function companyRows<T extends Observation>(rows: T[], eligibleFor: Eligibility<T> = releaseEligible): CompanyRow[] {
+  const byCompany = new Map<string, T[]>();
   for (const o of rows) byCompany.set(o.company_id, [...(byCompany.get(o.company_id) ?? []), o]);
-  const marketEligible = rows.filter((o) => o.usd_annual_eligible).length;
+  const marketEligible = rows.filter(eligibleFor).length;
   const out: CompanyRow[] = [];
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0); // code-point order, same as the exporter
   for (const [cid, crows] of [...byCompany.entries()].sort((a, b) => cmp(a[0], b[0]))) {
-    const cel = crows.filter((o) => o.usd_annual_eligible);
+    const cel = crows.filter(eligibleFor);
     const fam = new Map<string, number>();
     for (const o of crows) fam.set(o.role_family, (fam.get(o.role_family) ?? 0) + 1);
     out.push({

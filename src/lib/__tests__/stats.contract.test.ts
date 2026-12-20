@@ -1,7 +1,12 @@
 /**
  * The TypeScript statistics must reproduce the exporter's summaries.json exactly for the
  * shipped release — same percentiles, same balanced medians, same concentration figures —
- * so the UI can never show a number the release did not.
+ * so the statistics code cannot drift from the exporter's.
+ *
+ * That holds for `summarize` and `companyRows` as the exporter runs them: every USD annual
+ * range counted. The page then leaves three kinds of posting out (src/lib/screen.ts), so
+ * its figures differ from summaries.json on purpose; screen.contract.test.ts and
+ * src/components/__tests__/render.test.ts hold those.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
