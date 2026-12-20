@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Spectral } from "next/font/google";
+import { SITE_ICON, SITE_TITLE } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const spectral = Spectral({ weight: ["400"], style: ["normal", "italic"], subsets: ["latin"], variable: "--font-spectral", display: "swap" });
 
 const SITE_URL = "https://payup.uptopsearch.com";
-const TITLE = "Pay Up — Compensation intelligence by Up Top Search";
+const TITLE = SITE_TITLE;
 const DESCRIPTION =
   "Employer-posted AI pay ranges with source links, Up Top's crypto compensation model, and package math that keeps base, bonus, sign-on, equity, and token value separate. For frontier and deep-tech hiring.";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   applicationName: "Pay Up",
   keywords: ["AI compensation", "crypto compensation", "salary benchmarks", "forward deployed engineer pay", "Up Top Search"],
-  icons: { icon: "/icon.svg" },
+  icons: { icon: [SITE_ICON] },
   openGraph: {
     type: "website",
     url: SITE_URL,

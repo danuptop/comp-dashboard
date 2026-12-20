@@ -17,7 +17,7 @@ npm ci
 npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
-npm test           # vitest: data-contract, statistics-mirror, screens, benchmark, package, model, page-render tests
+npm test           # vitest: data-contract, statistics-mirror, screens, benchmark, package, model, page-render, brand tests
 npm run build
 ```
 
@@ -54,8 +54,6 @@ excluded from every market.
 Private recruiting evidence (calls, budgets, candidate expectations, offers) has no path into
 this repository.
 
-Brand assets and their provenance: `public/BRAND-ASSETS.md`.
-
 ## What the page leaves out of the statistics
 
 The release marks a posting `usd_annual_eligible` when its range is USD, annual and full-time.
@@ -89,3 +87,10 @@ AI engineer bands differ from that file on purpose; the reason is in the file's 
 the source needs the same correction before the row is copied again. `bandMatrixIssues` in
 `src/lib/model.ts` fails `npm test` on a band with no width, a midpoint outside or on the
 edge of its range, or a level that pays less than the one below it.
+
+## Brand
+
+Up Top pages carry an ALL CAPS title, ALL CAPS headings and the purple stairs favicon. The
+title is written once in normal case and upper-cased in `src/data/site.ts`; headings are
+upper-cased by one rule in `src/app/globals.css`, so their source text stays readable; the
+icon is `src/app/icon.png`. Brand assets and their provenance: `public/BRAND-ASSETS.md`.
