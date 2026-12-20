@@ -17,7 +17,7 @@ npm ci
 npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
-npm test           # vitest: data-contract, statistics-mirror, benchmark, package, model tests
+npm test           # vitest: data-contract, statistics-mirror, screens, benchmark, package, model, page-render, brand tests
 npm run build
 ```
 
@@ -54,4 +54,43 @@ excluded from every market.
 Private recruiting evidence (calls, budgets, candidate expectations, offers) has no path into
 this repository.
 
-Brand assets and their provenance: `public/BRAND-ASSETS.md`.
+## What the page leaves out of the statistics
+
+The release marks a posting `usd_annual_eligible` when its range is USD, annual and full-time.
+The page asks more of a posting before it enters a percentile, median, share or concentration
+figure. `src/lib/screen.ts` tags three kinds and leaves them out; the thresholds are constants
+at the top of that file and are printed, with the counts for each view, on the page itself.
+
+| Screen | Rule |
+|---|---|
+| Older than 12 months | first published more than 12 months before the release's `verified_open_on` date |
+| Blanket range | one employer puts the identical range on 10 or more postings, and its top is at least 3 times its bottom |
+| Single figure | the lower and upper bound are the same number |
+
+Nothing is removed. A screened posting still counts as a posting and toward disclosure, and
+still appears in the example tables, labelled. The released files are not edited, and
+`summarize` / `companyRows` still reproduce the exporter's `summaries.json` exactly when
+called without a screen (`stats.contract.test.ts`), so the page's figures differ from
+`summaries.json` on purpose. `screen.test.ts` covers the rules, `screen.contract.test.ts`
+holds them against the shipped release, and `src/components/__tests__/render.test.ts` checks
+what a visitor reads.
+
+These rules belong in the exporter, next to its other eligibility checks, so the release's
+own summaries and this page agree. Once `frontier_public_export.py` applies them, the screens
+here find nothing more to leave out: read the counts from the release's exclusion reasons
+instead and delete `src/lib/screen.ts`.
+
+## Model bands
+
+`src/data/ai-model.ts` is copied from `uptop-crons/config/ai-comp-knowledge.json`. Two Applied
+AI engineer bands differ from that file on purpose; the reason is in the file's header, and
+the source needs the same correction before the row is copied again. `bandMatrixIssues` in
+`src/lib/model.ts` fails `npm test` on a band with no width, a midpoint outside or on the
+edge of its range, or a level that pays less than the one below it.
+
+## Brand
+
+Up Top pages carry an ALL CAPS title, ALL CAPS headings and the purple stairs favicon. The
+title is written once in normal case and upper-cased in `src/data/site.ts`; headings are
+upper-cased by one rule in `src/app/globals.css`, so their source text stays readable; the
+icon is `src/app/icon.png`. Brand assets and their provenance: `public/BRAND-ASSETS.md`.

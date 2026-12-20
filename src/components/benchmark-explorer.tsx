@@ -1,21 +1,25 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { LoadState, Observation, ReleaseManifest } from "@/data/release";
+import type { LoadState, ReleaseManifest } from "@/data/release";
 import { ARRANGEMENT_LABEL, COHORT_LABEL, COUNTRY_LABEL, METRO_LABEL } from "@/data/markets";
-import { benchmark, DEFAULT_FILTER, examples, optionsFor, type BenchmarkFilter, type MarketId } from "@/lib/benchmark";
+import { benchmark, DEFAULT_FILTER, optionsFor, type BenchmarkFilter, type MarketId } from "@/lib/benchmark";
+import { inStatistics, leftOut, releaseAsOf, screenedExamples, screenFacts, staleCutoff, type LeftOut, type ScreenedObservation, type ScreenFacts } from "@/lib/screen";
 import type { Summary } from "@/lib/stats";
 import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
 import { Field, Stat } from "@/components/section";
 import { RangeStrip } from "@/components/range-strip";
+import { LeftOutBadges, LeftOutNote } from "@/components/left-out";
 
 export function BenchmarkExplorer({ market, observations, state, manifest }: {
   market: MarketId;
-  observations: Observation[];
+  /** The whole release, already screened (src/lib/screen.ts). */
+  observations: ScreenedObservation[];
   state: LoadState;
   manifest: ReleaseManifest;
 }) {
   const rules = manifest.display_rules;
+  const cutoff = useMemo(() => staleCutoff(releaseAsOf(manifest)), [manifest]);
   // Remounted with key={market} by PayUpApp, so the filter resets when the market changes.
   const [filter, setFilter] = useState<BenchmarkFilter>({ ...DEFAULT_FILTER, market });
 
@@ -29,9 +33,12 @@ export function BenchmarkExplorer({ market, observations, state, manifest }: {
   );
   const countries = useMemo(() => optionsFor(observations, market, "country").filter((c) => !["US", "multiple", "unspecified"].includes(c.value) && c.n >= 5), [observations, market]);
 
-  const result = useMemo(() => benchmark(observations, filter, rules), [observations, filter, rules]);
+  // Percentiles, the display rule and broadening all run on the postings that pass the screens.
+  const result = useMemo(() => benchmark(observations, filter, rules, inStatistics), [observations, filter, rules]);
   const shown = result.strict.summary.meets_display_rule ? result.strict : result.broadened;
-  const exampleRows = useMemo(() => examples(result.strict.rows, 12), [result]);
+  const facts = useMemo(() => screenFacts(result.strict.rows), [result]);
+  const shownLeftOut = useMemo(() => (shown ? leftOut(shown.rows) : null), [shown]);
+  const exampleRows = useMemo(() => screenedExamples(result.strict.rows, 12), [result]);
   const set = (patch: Partial<BenchmarkFilter>) => setFilter((f) => ({ ...f, ...patch }));
 
   return (
@@ -113,18 +120,23 @@ export function BenchmarkExplorer({ market, observations, state, manifest }: {
             <p className="mt-1">{state.message}</p>
           </div>
         ) : (
-          <ResultPanel strict={result.strict.summary} shown={shown} manifest={manifest} exampleRows={exampleRows} />
+          <ResultPanel strict={result.strict.summary} facts={facts} shown={shown} shownLeftOut={shownLeftOut} cutoff={cutoff} manifest={manifest} exampleRows={exampleRows} />
         )}
       </div>
     </div>
   );
 }
 
-function ResultPanel({ strict, shown, manifest, exampleRows }: {
+function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exampleRows }: {
+  /** Statistics for the exact filter, over the postings that pass the screens. */
   strict: Summary;
+  /** What the exact filter matched before the screens, and what they left out. */
+  facts: ScreenFacts;
   shown: { summary: Summary; relaxed?: string[] } | null;
+  shownLeftOut: LeftOut | null;
+  cutoff: string | null;
   manifest: ReleaseManifest;
-  exampleRows: Observation[];
+  exampleRows: ScreenedObservation[];
 }) {
   const rules = manifest.display_rules;
   const s = shown?.summary ?? null;
@@ -133,15 +145,19 @@ function ResultPanel({ strict, shown, manifest, exampleRows }: {
   return (
     <div className="flex flex-col gap-8">
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <Stat label="Matched postings" value={fmtInt(strict.postings)} sub={`${fmtInt(strict.usd_annual_eligible)} with a USD annual range`} />
-        <Stat label="Distinct employers" value={fmtInt(strict.employers)} sub={`${fmtInt(strict.eligible_employers)} disclosing pay`} />
+        <Stat label="Matched postings" value={fmtInt(strict.postings)} sub={`${fmtInt(facts.priced)} with a USD annual range`} />
+        <Stat label="Distinct employers" value={fmtInt(strict.employers)} sub={`${fmtInt(facts.priced_employers)} disclosing pay`} />
         <Stat label="Disclosure" value={strict.disclosure_coverage_pct === null ? "—" : `${strict.disclosure_coverage_pct}%`} sub="postings with a posted range" />
         <Stat
           label="Posted between"
-          value={strict.posted_window ? <span className="text-[1.05rem]">{fmtDate(strict.posted_window.min)} – {fmtDate(strict.posted_window.max)}</span> : "—"}
-          sub={`all still open on ${fmtDate(manifest.observation_window.verified_open_on)}`}
+          value={facts.current_window ? <span className="text-[1.05rem]">{fmtDate(facts.current_window.min)} – {fmtDate(facts.current_window.max)}</span> : "—"}
+          sub={`all still open on ${fmtDate(manifest.observation_window.verified_open_on)}${
+            facts.historical.postings ? ` · ${fmtInt(facts.historical.postings)} posted earlier, back to ${fmtDate(facts.historical.oldest)}` : ""
+          }`}
         />
       </div>
+
+      <LeftOutNote counts={facts.left_out} priced={facts.priced} cutoff={cutoff} subject="the statistics for this filter" />
 
       {!strict.meets_display_rule ? (
         <div className="callout">
@@ -150,7 +166,8 @@ function ResultPanel({ strict, shown, manifest, exampleRows }: {
           </p>
           <p className="mt-1">
             This exact filter has {fmtInt(strict.usd_annual_eligible)} posting{strict.usd_annual_eligible === 1 ? "" : "s"} with pay from {fmtInt(strict.eligible_employers)} employer
-            {strict.eligible_employers === 1 ? "" : "s"}.{" "}
+            {strict.eligible_employers === 1 ? "" : "s"}
+            {facts.left_out.total > 0 ? " once the postings above are left out" : ""}.{" "}
             {broadened
               ? `Percentiles below come from a broadened cohort: ${shown!.relaxed!.join(", ")}. The examples stay on your exact filter.`
               : "No broadening reaches the rule; examples below are source-linked postings, not a distribution."}
@@ -163,7 +180,8 @@ function ResultPanel({ strict, shown, manifest, exampleRows }: {
           <div className="mb-3 flex flex-wrap items-center gap-3">
             <span className={`badge ${broadened ? "badge-warn" : "badge-ok"}`}>{broadened ? "Broadened view" : "Exact filter"}</span>
             <span className="text-xs text-subtle">
-              {fmtInt(s.usd_annual_eligible)} postings with pay · {fmtInt(s.eligible_employers)} employers · base salary as posted, USD, annual
+              {fmtInt(s.usd_annual_eligible)} postings with pay · {fmtInt(s.eligible_employers)} employers
+              {shownLeftOut && shownLeftOut.total > 0 ? ` · ${fmtInt(shownLeftOut.total)} left out` : ""} · base salary as posted, USD, annual
             </span>
           </div>
           <div className="table-wrap">
@@ -228,7 +246,9 @@ function ResultPanel({ strict, shown, manifest, exampleRows }: {
       <div>
         <div className="mb-3 flex items-baseline justify-between gap-4">
           <h3 className="font-display text-xl">Source-linked examples</h3>
-          <span className="text-xs text-subtle">exact filter · newest first · at most two per employer</span>
+          <span className="text-xs text-subtle">
+            exact filter · newest first · at most two per employer{exampleRows.some((o) => o.left_out.length > 0) ? " · labelled rows are not in the statistics" : ""}
+          </span>
         </div>
         {exampleRows.length === 0 ? (
           <p className="text-sm text-muted">No postings with a USD annual range match this filter.</p>
@@ -253,6 +273,7 @@ function ResultPanel({ strict, shown, manifest, exampleRows }: {
                       <span className="block text-xs text-subtle">
                         {manifest.levels[o.level] ?? o.level} · posted {fmtDate(o.observed_at)}
                       </span>
+                      <LeftOutBadges reasons={o.left_out} />
                     </td>
                     <td className="max-w-[11rem] truncate text-muted" title={o.location_raw}>{o.location_raw || "—"}</td>
                     <td className="right num whitespace-nowrap">{fmtRange(o.amount_low, o.amount_high)}{o.equity_offered ? <span className="ml-1 text-subtle" title="board flags equity">+eq</span> : null}</td>

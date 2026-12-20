@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { loadObservations, MANIFEST, type LoadState } from "@/data/release";
 import type { MarketId } from "@/lib/benchmark";
-import { summarize } from "@/lib/stats";
+import { postedFdeSummary, releaseAsOf, screenObservations } from "@/lib/screen";
 import { MarketSelector } from "@/components/market-selector";
 import { BenchmarkExplorer } from "@/components/benchmark-explorer";
 import { CompanyComparison } from "@/components/company-comparison";
@@ -26,12 +26,10 @@ export function PayUpApp() {
     };
   }, []);
 
-  const observations = useMemo(() => (state.status === "ready" ? state.observations : []), [state]);
-  const fdePosted = useMemo(() => {
-    if (state.status !== "ready") return null;
-    const rows = observations.filter((o) => o.markets.includes("ai") && o.role_family === "forward_deployed_engineer");
-    return rows.length ? summarize(rows, MANIFEST.display_rules) : null;
-  }, [observations, state.status]);
+  // Screened once, over the whole release, before any view filters it: every statistic below
+  // leaves out stale postings, blanket ranges and single figures (src/lib/screen.ts).
+  const observations = useMemo(() => screenObservations(state.status === "ready" ? state.observations : [], releaseAsOf(MANIFEST)), [state]);
+  const fdePosted = useMemo(() => (state.status === "ready" ? postedFdeSummary(observations, MANIFEST.display_rules) : null), [observations, state.status]);
 
   const mk = MANIFEST.markets[market];
 

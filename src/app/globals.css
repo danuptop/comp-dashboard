@@ -48,6 +48,12 @@
     font-family: var(--font-display);
     font-weight: 400;
   }
+  /* Up Top brand rule (2026-12-19): headings read in ALL CAPS. Done here, not in the markup,
+     so the source text keeps its normal case for search, copy-paste and screen readers.
+     A fieldset legend is the heading of its group and is set the same way. */
+  h1, h2, h3, h4, h5, h6, [role="heading"], legend {
+    text-transform: uppercase;
+  }
   p { text-wrap: pretty; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   :focus-visible {

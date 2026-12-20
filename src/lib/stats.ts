@@ -4,8 +4,17 @@
  * This file MIRRORS the Python in uptop-crons scripts/frontier_public_export.py
  * (percentile / summarize). A vitest contract test compares its output against the
  * summaries.json the exporter shipped, so the two cannot drift silently.
+ *
+ * The one thing the page adds is WHICH postings enter the bands: `summarize` takes an
+ * eligibility rule. Left at its default it is the exporter's rule and the mirror is exact;
+ * the page passes the stricter rule in src/lib/screen.ts.
  */
 import type { Observation } from "@/data/release";
+
+/** Decides whether a posting enters the band statistics. */
+export type Eligibility<T extends Observation = Observation> = (o: T) => boolean;
+/** The exporter's rule: the release's own flag for a USD, annual, full-time range. */
+export const releaseEligible: Eligibility = (o) => o.usd_annual_eligible;
 
 export interface Band {
   n: number;
@@ -67,11 +76,11 @@ function band(values: number[]): Band | null {
 
 export const midpoint = (o: Observation): number => roundHalfUp((o.amount_low! + o.amount_high!) / 2);
 
-export function summarize(rows: Observation[], rules: DisplayRules): Summary {
+export function summarize<T extends Observation>(rows: T[], rules: DisplayRules, eligibleFor: Eligibility<T> = releaseEligible): Summary {
   const postings = rows.length;
   const employers = new Set(rows.map((r) => r.company_id)).size;
   const withRange = rows.filter((r) => r.amount_high !== null && r.amount_high !== undefined);
-  const eligible = rows.filter((r) => r.usd_annual_eligible);
+  const eligible = rows.filter(eligibleFor);
   const lows = eligible.map((r) => r.amount_low as number);
   const highs = eligible.map((r) => r.amount_high as number);
   const mids = eligible.map(midpoint);
