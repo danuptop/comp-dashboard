@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { SITE_TITLE, SITE_URL } from "@/data/site";
 
-export const alt = "Pay Up — Compensation intelligence by Up Top Search";
+export const alt = SITE_TITLE;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +41,7 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 15, letterSpacing: 5, color: "#C4B5FD", fontWeight: 500 }}>COMPENSATION INTELLIGENCE</div>
           <div style={{ fontFamily: "Spectral", fontSize: 76, lineHeight: 1.05, marginTop: 22, letterSpacing: -1.5, maxWidth: 1000 }}>
-            What AI and crypto employers actually post.
+            {"What AI and crypto employers actually post.".toUpperCase()}
           </div>
           <div style={{ width: 44, height: 1, background: "#C4B5FD", marginTop: 28 }} />
           <div style={{ fontSize: 24, color: "#A39B90", marginTop: 24, maxWidth: 900, lineHeight: 1.4 }}>
@@ -48,7 +49,7 @@ export default async function Image() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, color: "#7A7368" }}>
-          <div>payup.uptopsearch.com</div>
+          <div>{new URL(SITE_URL).host}</div>
           <div>Deep-tech talent agency · Since 2020</div>
         </div>
       </div>

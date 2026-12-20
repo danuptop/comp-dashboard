@@ -63,6 +63,9 @@ describe("filters", () => {
     expect(matchesGeo(multi, "metro:nyc")).toBe(true);
     expect(matchesGeo(multi, "metro:seattle")).toBe(false);
     expect(matchesGeo(obs(2, { work_arrangement: "remote_or_office" }), "remote")).toBe(true);
+    expect(matchesGeo(obs(3, { country: "multiple" }), "non_us")).toBe(false);
+    expect(matchesGeo(obs(4, { country: "unspecified" }), "non_us")).toBe(false);
+    expect(matchesGeo(obs(5, { country: "GB" }), "non_us")).toBe(true);
   });
 });
 

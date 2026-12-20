@@ -13,10 +13,16 @@ import { Calculator } from "@/components/calculator";
 import { CompanyComparison, CompanyPostings } from "@/components/company-comparison";
 import { LeftOutBadges } from "@/components/left-out";
 import { Methodology } from "@/components/methodology";
+import { MarketSelector } from "@/components/market-selector";
+import { PackageComparison } from "@/components/package-comparison";
+import Home from "@/app/page";
+import { AI_MODEL } from "@/data/ai-model";
+import { CRYPTO_MODEL } from "@/data/crypto-model";
+import { SENIORITY_ORDER } from "@/data/model-types";
 import { hydrate, MANIFEST, RELEASE_ID, type ColumnarPayload, type LoadState, type Observation } from "@/data/release";
-import { applyFilter, companyRows, DEFAULT_FILTER } from "@/lib/benchmark";
-import { fmtDate, fmtInt, fmtUSD } from "@/lib/format";
-import { describeView, inStatistics, postedFdeSummary, releaseAsOf, screenObservations, staleCutoff } from "@/lib/screen";
+import { applyFilter, companyRows, DEFAULT_FILTER, type MarketId } from "@/lib/benchmark";
+import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
+import { describeView, inStatistics, postedFdeSummary, releaseAsOf, screenObservations, SPACEX_COHORT_NOTE, SPACEX_OTHER_COHORT, staleCutoff } from "@/lib/screen";
 import { summarize } from "@/lib/stats";
 
 const REL = join(__dirname, "..", "..", "..", "public", "data", "ai-comp", RELEASE_ID);
@@ -60,7 +66,7 @@ describe("benchmarks section", () => {
 
   it("still counts every matched posting and every posting with a range", () => {
     expect(page).toContain(`Matched postings ${fmtInt(view.summary.postings)} ${fmtInt(view.priced)} with a USD annual range`);
-    expect(page).toContain(`Distinct employers ${fmtInt(view.summary.employers)} ${fmtInt(view.priced_employers)} disclosing pay`);
+    expect(page).toContain(`Distinct employers ${fmtInt(view.summary.employers)} ${fmtInt(view.priced_employers)} with a USD annual range`);
     expect(view.priced).toBe(MANIFEST.markets.ai.usd_annual_eligible);
     expect(view.summary.postings).toBe(MANIFEST.markets.ai.open_postings);
   });
@@ -78,7 +84,7 @@ describe("benchmarks section", () => {
   it("dates the current postings and shows the older ones as earlier, not as the start of the window", () => {
     const w = view.current_window!;
     expect(w.min >= cutoff).toBe(true);
-    expect(page).toContain(`Posted between ${fmtDate(w.min)} – ${fmtDate(w.max)} all still open on ${fmtDate(MANIFEST.observation_window.verified_open_on)}`);
+    expect(page).toContain(`Posted between ${fmtDate(w.min)} – ${fmtDate(w.max)} verified open on ${fmtDate(MANIFEST.observation_window.verified_open_on)}`);
     if (view.historical.postings) expect(page).toContain(`· ${fmtInt(view.historical.postings)} posted earlier, back to ${fmtDate(view.historical.oldest)}`);
   });
 
@@ -92,7 +98,7 @@ describe("benchmarks section", () => {
     const small = text(html);
     expect(small).toContain("Left out of the statistics for this filter: 2 of 3 postings with a USD annual range");
     expect(small).toContain("This exact filter has 1 posting with pay from 1 employer once the postings above are left out.");
-    expect(small).toContain("labelled rows are not in the statistics");
+    expect(small).toContain("exclusion-labelled rows are not in the statistics");
     expect(small).toContain(`1 posted earlier, back to ${fmtDate("2016-02-08")}`);
     // The posting in the statistics comes first and carries no label; the two left out each carry one, on their own row.
     expect(labels(html)).toBe(2);
@@ -107,13 +113,13 @@ describe("benchmarks section", () => {
   });
   it("carries no label when every example is in the statistics", () => {
     expect(labels(renderToStaticMarkup(createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST })))).toBe(0);
-    expect(page).not.toContain("labelled rows are not in the statistics");
+    expect(page).not.toContain("exclusion-labelled rows are not in the statistics");
   });
 
   it.runIf(RELEASE_ID === "2026-12-14")("2026-12-14: the AI market reads 4,991 postings in the percentiles and 515 left out", () => {
     expect(page).toContain("4,991 postings with pay · 109 employers · 515 left out");
     expect(page).toContain("Left out of the statistics for this filter: 515 of 5,506 postings with a USD annual range — 364 posted before Dec 14, 2025 (older than 12 months) · 87 on an employer’s blanket range · 80 posting a single figure, not a range. A posting can fall under more than one.");
-    expect(page).toContain("Posted between Dec 15, 2025 – Dec 14, 2026 all still open on Dec 14, 2026 · 640 posted earlier, back to Feb 8, 2016");
+    expect(page).toContain("Posted between Dec 15, 2025 – Dec 14, 2026 verified open on Dec 14, 2026 · 640 posted earlier, back to Feb 8, 2016");
     expect(page).toContain("Posted range midpoint $189K $234K $290K $50K–$975K");
     expect(page).not.toContain("Feb 8, 2016 – Dec 14, 2026");
   });
@@ -190,5 +196,93 @@ describe("method section", () => {
   });
   it("still lists the release's own quality checks word for word", () => {
     for (const c of MANIFEST.quality_checks) expect(page).toContain(c.detail);
+  });
+});
+
+describe("independent final audit", () => {
+  it("labels SpaceX's other roles in both example tables and documents the corrected cohort", () => {
+    const other = screened.filter((o) => o.cohort === SPACEX_OTHER_COHORT && inStatistics(o)).slice(0, 2);
+    expect(other).toHaveLength(2);
+    for (const component of [
+      createElement(BenchmarkExplorer, { market: "ai", observations: other, state: ready, manifest: MANIFEST }),
+      createElement(CompanyPostings, { rows: other, levels: MANIFEST.levels }),
+    ]) expect(text(renderToStaticMarkup(component))).toContain("SpaceX — other roles · outside frontier-lab statistics");
+    for (const component of [
+      createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST }),
+      createElement(CompanyComparison, { market: "ai", observations: screened, state: ready, manifest: MANIFEST }),
+      createElement(Methodology, { manifest: MANIFEST }),
+    ]) expect(text(renderToStaticMarkup(component))).toContain(SPACEX_COHORT_NOTE);
+  });
+
+  it("withholds the crypto market median in both observed views (41 postings, only four employers)", () => {
+    for (const component of [
+      createElement(BenchmarkExplorer, { market: "crypto", observations: screened, state: ready, manifest: MANIFEST }),
+      createElement(CompanyComparison, { market: "crypto", observations: screened, state: ready, manifest: MANIFEST }),
+    ]) {
+      const page = text(renderToStaticMarkup(component));
+      expect(page).not.toContain("Posting-weighted midpoint");
+      expect(page).not.toContain("Posted range midpoint");
+      expect(page).toContain("41 postings with pay from 4 employers");
+    }
+  });
+
+  it("withholds FDE medians if a future release drops below the display rule", () => {
+    const thin = postedFdeSummary(screened.filter((o) => o.company_id === screened.find((o) => o.role_family === "forward_deployed_engineer" && inStatistics(o))!.company_id), rules)!;
+    expect(thin.meets_display_rule).toBe(false);
+    const page = text(renderToStaticMarkup(createElement(Calculator, { market: "ai", fdePosted: thin })));
+    expect(page).toContain("Employer-posted FDE base medians withheld");
+    expect(page).not.toContain("median posted low");
+  });
+
+  it.each(["ai", "crypto", "ai_crypto"] as MarketId[])("every displayed model band matches its data in %s", (market) => {
+    const model = market === "ai" ? AI_MODEL : CRYPTO_MODEL;
+    const html = renderToStaticMarkup(createElement(Calculator, { market, fdePosted: null }));
+    const page = text(html);
+    expect(page).toContain(`Band matrix — ${model.label} model ${model.version}`);
+    for (const category of model.categories) {
+      const row = html.split("<tr").slice(1).find((r) => text(r).includes(category.label))!;
+      expect(row).toBeDefined();
+      const bands = SENIORITY_ORDER.map((s) => `${K(category.bands[s].mid)} ${fmtRange(category.bands[s].min, category.bands[s].max)}`).join(" ");
+      expect(text(row)).toContain(bands);
+    }
+    expect(page).toContain(market === "ai" ? "ownership" : "of token supply");
+    expect(page).toContain(market === "ai" ? "45.5%" : "14.6%");
+    expect(page).toContain(market === "ai" ? "$223,250" : market === "crypto" ? "$195,300" : "$204,600");
+  });
+
+  it("keeps headline, Method and market counts reconciled to the release, and distinguishes the two dates", () => {
+    const page = text(renderToStaticMarkup(createElement(Home)));
+    expect(page).toContain(`Postings in market ${fmtInt(observations.length)}`);
+    expect(page).toContain(`Postings from ${fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards, including pay ranges where disclosed`);
+    expect(page).toContain(`Companies ${fmtInt(new Set(observations.map((o) => o.company_id)).size)}`);
+    expect(page).toContain(`USD annual ranges · before screens ${fmtInt(observations.filter((o) => o.usd_annual_eligible).length)}`);
+    expect(page).toContain(`Release ${RELEASE_ID} Generated ${fmtDate(MANIFEST.generated_at)}`);
+    expect(page).toContain(`Verified open on ${fmtDate(MANIFEST.observation_window.verified_open_on)}`);
+    expect(page).toContain("monthly, hourly or unspecified-period ranges (18)");
+    for (const market of ["ai", "crypto", "ai_crypto"] as MarketId[]) {
+      const rows = applyFilter(screened, { ...DEFAULT_FILTER, market });
+      const selector = text(renderToStaticMarkup(createElement(MarketSelector, { market, onChange: () => {}, manifest: MANIFEST })));
+      expect(selector).toContain(`${fmtInt(new Set(rows.map((o) => o.company_id)).size)} companies · ${fmtInt(rows.length)} postings verified open in this release · ${fmtInt(rows.filter((o) => o.usd_annual_eligible).length)} with a USD annual range before screens`);
+    }
+    const benchmark = text(renderToStaticMarkup(createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST })));
+    expect(benchmark).toContain("138 with no posting date");
+    expect(benchmark).not.toContain("at most two per employer");
+  });
+
+  it.each(["ai", "crypto"] as MarketId[])("package totals and retained shares agree with the calculator in %s", (market) => {
+    const page = text(renderToStaticMarkup(createElement(PackageComparison, { market })));
+    expect(page).toContain("45.5% retained");
+    expect(page).toContain("$380,500");
+    if (market === "ai") {
+      expect(page).toContain("$405,000");
+      expect(page).toContain("$380,000");
+      expect(page).toContain("$298,250");
+    } else {
+      expect(page).toContain("14.6% retained");
+      expect(page).toContain("$273,750");
+      expect(page).toContain("$248,750");
+      expect(page).toContain("$232,742");
+    }
+    expect(page).toContain("$326,000");
   });
 });

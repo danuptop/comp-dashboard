@@ -2,7 +2,7 @@ import type { ReleaseManifest } from "@/data/release";
 import { fmtDate, fmtInt } from "@/lib/format";
 import { AI_MODEL } from "@/data/ai-model";
 import { CRYPTO_MODEL } from "@/data/crypto-model";
-import { BLANKET_MIN_POSTINGS, BLANKET_MIN_SPREAD, releaseAsOf, STALE_AFTER_MONTHS, staleCutoff } from "@/lib/screen";
+import { BLANKET_MIN_POSTINGS, BLANKET_MIN_SPREAD, releaseAsOf, SPACEX_COHORT_NOTE, STALE_AFTER_MONTHS, staleCutoff } from "@/lib/screen";
 
 export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
   const m = manifest;
@@ -39,7 +39,7 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
           <p className="mt-2">
             <span className="text-fg">Older than {STALE_AFTER_MONTHS} months:</span>{" "}
             {cutoff
-              ? `postings first published before ${fmtDate(cutoff)}, ${STALE_AFTER_MONTHS} months before the verified-open date. They are still open, but the range may date from an older market, so they are treated as historical, not as current pay.`
+              ? `postings first published before ${fmtDate(cutoff)}, ${STALE_AFTER_MONTHS} months before the verified-open date. They were open on that date, but the range may date from an older market, so they are treated as historical, not as current pay. Postings without a published date cannot be age-screened and are counted separately in the date label.`
               : "not applied to this release, which carries no verified-open date to count back from."}
           </p>
           <p className="mt-2">
@@ -55,19 +55,24 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
           </p>
         </div>
         <div>
+          <h3 className="font-display text-xl text-fg">SpaceX in frontier labs</h3>
+          <p className="mt-2">{SPACEX_COHORT_NOTE} The release classifies companies; this page corrects SpaceX’s cohort by role family before filtering. The same pay and age screens still apply to both groups.</p>
+        </div>
+        <div>
           <h3 className="font-display text-xl text-fg">Display rule</h3>
           <p className="mt-2">
             Cohort percentiles appear only with at least {m.display_rules.min_postings} postings with pay from {m.display_rules.min_employers} employers. Below that the view broadens one dimension at a time and says
             so, or shows source-linked examples with no distribution claim. This is a product heuristic, set centrally in the release, not a statistical guarantee. Company-balanced medians and the employer
             concentration index are shown so a few large boards cannot quietly define a market.
           </p>
+          <p className="mt-2">Individual company medians use the selected minimum posting count instead; they describe one employer, not a market distribution.</p>
         </div>
         <div>
           <h3 className="font-display text-xl text-fg">What is not here</h3>
           <p className="mt-2">{m.privacy.statement}</p>
           <p className="mt-2">
             Bonus, commission, sign-on, equity, and token value are not in posted ranges. Funding stage is never inferred from a company name. Level comes from the title alone, so “level not stated” is common.
-            Non-USD ranges ({fmtInt(flags.non_usd ?? 0)}), monthly or hourly rates ({fmtInt((flags.pay_period_monthly ?? 0) + (flags.pay_period_hourly ?? 0) + (flags.pay_period_unspecified ?? 0))}), and intern,
+            Non-USD ranges ({fmtInt(flags.non_usd ?? 0)}), monthly, hourly or unspecified-period ranges ({fmtInt((flags.pay_period_monthly ?? 0) + (flags.pay_period_hourly ?? 0) + (flags.pay_period_unspecified ?? 0))}), and intern,
             contract, or part-time postings ({fmtInt((flags.employment_intern ?? 0) + (flags.employment_contract ?? 0) + (flags.employment_part_time ?? 0))}) are kept as observations but excluded from every
             percentile. {fmtInt(m.counts.duplicates_collapsed)} exact duplicate postings were collapsed.
           </p>
@@ -92,7 +97,7 @@ export function Methodology({ manifest }: { manifest: ReleaseManifest }) {
           <Item k="Boards configured" v={fmtInt(m.source.boards_configured)} />
           <Item k="Open roles in store" v={fmtInt(m.counts.store_open_roles)} />
           <Item k="In a market" v={`${fmtInt(m.counts.observations)} postings · ${fmtInt(m.counts.market_companies)} companies`} />
-          <Item k="With USD annual range" v={fmtInt(m.counts.usd_annual_eligible)} />
+          <Item k="USD annual ranges · before screens" v={fmtInt(m.counts.usd_annual_eligible)} />
           <Item k="Schema / rules" v={`${m.schema_version} / ${m.generator.rules_version}`} />
           <Item k="Cohort review" v={fmtDate(m.generator.cohort_config.reviewed_at)} />
           <Item k="Private evidence" v={m.privacy.private_evidence_included ? "included" : "none"} />

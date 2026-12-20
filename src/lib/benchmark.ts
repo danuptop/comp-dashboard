@@ -26,7 +26,7 @@ export const DEFAULT_FILTER: BenchmarkFilter = {
 export function matchesGeo(o: Observation, geo: string): boolean {
   if (geo === "all") return true;
   if (geo === "remote") return o.work_arrangement === "remote" || o.work_arrangement === "remote_or_office";
-  if (geo === "non_us") return o.country !== "US" && o.country !== "unspecified";
+  if (geo === "non_us") return /^[A-Z]{2}$/.test(o.country) && o.country !== "US";
   if (geo.startsWith("metro:")) {
     const m = geo.slice(6);
     return o.metro === m || (o.metros ?? []).includes(m);
@@ -89,7 +89,8 @@ export function optionsFor(rows: Observation[], market: MarketId, key: "role_fam
     if (!o.markets.includes(market)) continue;
     const v = o[key];
     if (typeof v !== "string") continue;
-    counts.set(v, (counts.get(v) ?? 0) + 1);
+    const values = key === "metro" ? new Set([v, ...(o.metros ?? [])]) : [v];
+    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
   }
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([value, n]) => ({ value, n }));
 }
@@ -137,7 +138,7 @@ export function companyRows<T extends Observation>(rows: T[], eligibleFor: Eligi
     out.push({
       company_id: cid,
       company: crows[0].company,
-      cohort: crows[0].cohort,
+      cohort: new Set(crows.map((o) => o.cohort)).size === 1 ? crows[0].cohort : "mixed",
       open_postings: crows.length,
       usd_annual_eligible: cel.length,
       share_of_market_eligible_pct: marketEligible && cel.length ? Math.floor((100 * cel.length) / marketEligible + 0.5) : 0,

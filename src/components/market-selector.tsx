@@ -21,8 +21,8 @@ export function MarketSelector({ market, onChange, manifest }: { market: MarketI
           <span className="text-fg">{m.label}.</span> {m.definition}
         </p>
         <p className="mt-2 text-xs text-subtle">
-          {fmtInt(m.companies)} companies · {fmtInt(m.open_postings)} open postings · {fmtInt(m.usd_annual_eligible)} with a USD annual range
-          {m.cohorts.length ? <> · cohorts: {m.cohorts.map((c) => COHORT_LABEL[c] ?? c).join(", ")}</> : null}
+          {fmtInt(m.companies)} companies · {fmtInt(m.open_postings)} postings verified open in this release · {fmtInt(m.usd_annual_eligible)} with a USD annual range before screens
+          {m.cohorts.length ? <> · release company cohorts: {m.cohorts.map((c) => COHORT_LABEL[c] ?? c).join(", ")}</> : null}
         </p>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { LoadState, ReleaseManifest } from "@/data/release";
 import { ARRANGEMENT_LABEL, COHORT_LABEL, COUNTRY_LABEL, METRO_LABEL } from "@/data/markets";
 import { benchmark, DEFAULT_FILTER, optionsFor, type BenchmarkFilter, type MarketId } from "@/lib/benchmark";
-import { inStatistics, leftOut, releaseAsOf, screenedExamples, screenFacts, staleCutoff, type LeftOut, type ScreenedObservation, type ScreenFacts } from "@/lib/screen";
+import { inStatistics, leftOut, releaseAsOf, screenedExamples, screenFacts, SPACEX_COHORT_NOTE, SPACEX_OTHER_COHORT, staleCutoff, type LeftOut, type ScreenedObservation, type ScreenFacts } from "@/lib/screen";
 import type { Summary } from "@/lib/stats";
 import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
 import { Field, Stat } from "@/components/section";
@@ -92,7 +92,7 @@ export function BenchmarkExplorer({ market, observations, state, manifest }: {
             ))}
           </select>
         </Field>
-        <Field label="Company cohort">
+        <Field label="Company cohort" hint={market === "ai" ? SPACEX_COHORT_NOTE : undefined}>
           <select className="select" value={filter.cohort} onChange={(e) => set({ cohort: e.target.value })} disabled={cohorts.length < 2}>
             <option value="all">All cohorts</option>
             {cohorts.map((c) => (
@@ -146,14 +146,14 @@ function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exa
     <div className="flex flex-col gap-8">
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         <Stat label="Matched postings" value={fmtInt(strict.postings)} sub={`${fmtInt(facts.priced)} with a USD annual range`} />
-        <Stat label="Distinct employers" value={fmtInt(strict.employers)} sub={`${fmtInt(facts.priced_employers)} disclosing pay`} />
+        <Stat label="Distinct employers" value={fmtInt(strict.employers)} sub={`${fmtInt(facts.priced_employers)} with a USD annual range`} />
         <Stat label="Disclosure" value={strict.disclosure_coverage_pct === null ? "—" : `${strict.disclosure_coverage_pct}%`} sub="postings with a posted range" />
         <Stat
           label="Posted between"
           value={facts.current_window ? <span className="text-[1.05rem]">{fmtDate(facts.current_window.min)} – {fmtDate(facts.current_window.max)}</span> : "—"}
-          sub={`all still open on ${fmtDate(manifest.observation_window.verified_open_on)}${
+          sub={`verified open on ${fmtDate(manifest.observation_window.verified_open_on)}${
             facts.historical.postings ? ` · ${fmtInt(facts.historical.postings)} posted earlier, back to ${fmtDate(facts.historical.oldest)}` : ""
-          }`}
+          }${facts.undated_postings ? ` · ${fmtInt(facts.undated_postings)} with no posting date` : ""}`}
         />
       </div>
 
@@ -247,7 +247,7 @@ function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exa
         <div className="mb-3 flex items-baseline justify-between gap-4">
           <h3 className="font-display text-xl">Source-linked examples</h3>
           <span className="text-xs text-subtle">
-            exact filter · newest first · at most two per employer{exampleRows.some((o) => o.left_out.length > 0) ? " · labelled rows are not in the statistics" : ""}
+            exact filter · employer diversity prioritised · screened rows last{exampleRows.some((o) => o.left_out.length > 0) ? " · exclusion-labelled rows are not in the statistics" : ""}
           </span>
         </div>
         {exampleRows.length === 0 ? (
@@ -274,6 +274,7 @@ function ResultPanel({ strict, facts, shown, shownLeftOut, cutoff, manifest, exa
                         {manifest.levels[o.level] ?? o.level} · posted {fmtDate(o.observed_at)}
                       </span>
                       <LeftOutBadges reasons={o.left_out} />
+                      {o.cohort === SPACEX_OTHER_COHORT ? <span className="block text-xs text-subtle">{COHORT_LABEL[o.cohort]} · outside frontier-lab statistics</span> : null}
                     </td>
                     <td className="max-w-[11rem] truncate text-muted" title={o.location_raw}>{o.location_raw || "—"}</td>
                     <td className="right num whitespace-nowrap">{fmtRange(o.amount_low, o.amount_high)}{o.equity_offered ? <span className="ml-1 text-subtle" title="board flags equity">+eq</span> : null}</td>

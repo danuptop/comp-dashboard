@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { LoadState, ReleaseManifest } from "@/data/release";
 import { COHORT_LABEL } from "@/data/markets";
 import { applyFilter, companyRows, DEFAULT_FILTER, optionsFor, type MarketId } from "@/lib/benchmark";
-import { describeView, inStatistics, releaseAsOf, staleCutoff, type ScreenedObservation } from "@/lib/screen";
+import { describeView, inStatistics, releaseAsOf, SPACEX_COHORT_NOTE, SPACEX_OTHER_COHORT, staleCutoff, type ScreenedObservation } from "@/lib/screen";
 import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
 import { Field } from "@/components/section";
 import { LeftOutBadges, LeftOutNote } from "@/components/left-out";
@@ -65,9 +65,11 @@ export function CompanyComparison({ market, observations, state, manifest }: {
           </select>
         </Field>
         <div className="callout self-end text-xs">
+          {overall.meets_display_rule ? <>
           Posting-weighted midpoint <span className="num text-fg">{fmtUSD(overall.posted_midpoint?.p50, { compact: true })}</span> vs company-balanced{" "}
           <span className="num text-fg">{fmtUSD(overall.company_balanced_midpoint_p50, { compact: true })}</span>
           {overall.top_employer ? <> · largest board {overall.top_employer.share_pct}% of postings with pay</> : null}
+          </> : <>Market medians withheld: {overall.usd_annual_eligible} postings with pay from {overall.eligible_employers} employers; the display rule requires {manifest.display_rules.min_postings} postings from {manifest.display_rules.min_employers} employers.</>}
         </div>
       </div>
 
@@ -77,7 +79,7 @@ export function CompanyComparison({ market, observations, state, manifest }: {
             <tr>
               <th>Company</th>
               <th>Cohort</th>
-              <th className="right">Postings with pay</th>
+              <th className="right">Used / all postings</th>
               <th className="right">Share</th>
               <th className="right">Low p50</th>
               <th className="right">Mid p50</th>
@@ -121,7 +123,7 @@ export function CompanyComparison({ market, observations, state, manifest }: {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-subtle">
         <span>
-          {fmtInt(companies.length)} companies with {minPostings}+ postings with pay · share is of all postings with pay in this view · medians are per company, so one board never defines another’s row
+          {fmtInt(companies.length)} companies with {minPostings}+ postings with pay · share is of all screened USD annual ranges in this view · medians are per company, so one board never defines another’s row
         </span>
         {companies.length > 20 ? (
           <button type="button" className="chip" onClick={() => setShowAll((v) => !v)}>
@@ -130,6 +132,7 @@ export function CompanyComparison({ market, observations, state, manifest }: {
         ) : null}
       </div>
       <LeftOutNote counts={view.left_out} priced={view.priced} cutoff={cutoff} subject="these medians and shares" />
+      {market === "ai" ? <p className="text-xs text-subtle">{SPACEX_COHORT_NOTE} With all role families selected, the SpaceX company row combines both groups.</p> : null}
 
       {selected && selectedRows.length ? <CompanyPostings rows={selectedRows} levels={manifest.levels} /> : null}
     </div>
@@ -158,6 +161,7 @@ export function CompanyPostings({ rows, levels }: { rows: ScreenedObservation[];
                   {o.title}
                   <span className="block text-xs text-subtle">{levels[o.level] ?? o.level} · posted {fmtDate(o.observed_at)}</span>
                   <LeftOutBadges reasons={o.left_out} />
+                  {o.cohort === SPACEX_OTHER_COHORT ? <span className="block text-xs text-subtle">{COHORT_LABEL[o.cohort]} · outside frontier-lab statistics</span> : null}
                 </td>
                 <td className="max-w-[14rem] truncate text-muted" title={o.location_raw}>{o.location_raw || "—"}</td>
                 <td className="right num whitespace-nowrap">{fmtRange(o.amount_low, o.amount_high)}</td>
