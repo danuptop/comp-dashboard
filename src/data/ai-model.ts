@@ -4,6 +4,17 @@
  * calculator. FORWARD_DEPLOYED_ENGINEER is a TOTAL-COMPENSATION survey reference
  * (Perspective AI, 2026) and is shown as such — never run through the base formula.
  * Observed posted ranges live in the release data, not here.
+ *
+ * Two APPLIED_AI_ENGINEER bands differ from that source file on purpose (2026-12-20). In
+ * the source, Junior is "$150K–$150K" (a band with no width) and Senior has midpoint $255K
+ * on "$225K–$255K" (a midpoint equal to the top). The source's own notes cite applied-AI
+ * base of $150K–$255K at seed to Series A, and the row's Mid and Senior bands split that
+ * figure at $180K and $225K — so Junior appears to have kept only the floor, and Senior to
+ * have taken the ceiling as its midpoint. Both are completed here from those same four
+ * figures, the way the Mid band already was ($180K–$225K, midpoint $202.5K): Junior
+ * $150K–$180K with midpoint $165K, Senior $225K–$255K with midpoint $240K. The source file
+ * still carries the two malformed entries; correct it there before copying this row again.
+ * `bandMatrixIssues` (src/lib/model.ts) and its test keep every band well-formed.
  */
 import type { CompModel, RoleCategory, Seniority } from "@/data/model-types";
 
@@ -30,7 +41,7 @@ export const AI_MODEL: CompModel = {
   categories: [
     { key: "ML_RESEARCH_ENGINEER", label: "ML research engineer", group: "TECH", component: "base_salary", bands: bands([[110, 130, 150], [160, 190, 220], [220, 242.5, 270], [280, 320, 360], [340, 400, 450]]) },
     { key: "AI_INFRA_GPU_ENGINEER", label: "AI infra / GPU engineer", group: "TECH", component: "base_salary", bands: bands([[115, 135, 155], [150, 185, 220], [200, 235, 270], [260, 300, 340], [320, 370, 420]]) },
-    { key: "APPLIED_AI_ENGINEER", label: "Applied AI engineer", group: "TECH", component: "base_salary", bands: bands([[150, 150, 150], [180, 202.5, 225], [225, 255, 255], [260, 290, 320], [300, 340, 380]]) },
+    { key: "APPLIED_AI_ENGINEER", label: "Applied AI engineer", group: "TECH", component: "base_salary", bands: bands([[150, 165, 180], [180, 202.5, 225], [225, 240, 255], [260, 290, 320], [300, 340, 380]]) },
     { key: "MLOPS_ENGINEER", label: "MLOps engineer", group: "TECH", component: "base_salary", bands: bands([[110, 130, 150], [150, 170, 190], [180, 200, 220], [210, 235, 260], [240, 270, 300]]) },
     { key: "PRODUCT", label: "Product", group: "CREATIVE", component: "base_salary", bands: bands([[80, 95, 110], [120, 145, 170], [170, 205, 240], [200, 245, 290], [210, 260, 310]]) },
     { key: "BD_SALES_PARTNERSHIPS", label: "BD / sales / partnerships", group: "BD", component: "base_salary", bands: bands([[55, 70, 85], [95, 120, 145], [145, 175, 205], [165, 205, 245], [185, 235, 285]]) },
