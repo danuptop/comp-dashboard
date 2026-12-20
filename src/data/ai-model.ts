@@ -15,6 +15,11 @@
  * $150K–$180K with midpoint $165K, Senior $225K–$255K with midpoint $240K. The source file
  * still carries the two malformed entries; correct it there before copying this row again.
  * `bandMatrixIssues` (src/lib/model.ts) and its test keep every band well-formed.
+ *
+ * Dates: `asOf` is when this model was first published here, as version 1.1.0 (the source
+ * file's own version and date). The correction above made it 1.1.1 on 2026-12-20, recorded
+ * in `bandsCorrected`. The page prints both, each labelled, so 1.1.1 is never shown beside
+ * the September date alone.
  */
 import type { CompModel, RoleCategory, Seniority } from "@/data/model-types";
 
@@ -36,6 +41,7 @@ export const AI_MODEL: CompModel = {
   label: "AI",
   version: "1.1.1",
   asOf: "2026-09-11",
+  bandsCorrected: { on: "2026-12-20", firstPublishedAs: "1.1.0" },
   sourceNote:
     "Up Top reference bands (USD, North America baseline) assembled from levels.fyi, Carta's 2026 AI compensation analysis, and the Perspective AI FDE survey. Assumptions — compare with the posted ranges above. Version 1.1.1 (Dec 20, 2026) corrects two Applied AI engineer bands the source file had malformed: Junior is $150K–$180K (was $150K–$150K) and the Senior midpoint is $240K (was $255K, the top of its range).",
   categories: [

@@ -102,6 +102,21 @@ the source needs the same correction before the row is copied again. `bandMatrix
 `src/lib/model.ts` fails `npm test` on a band with no width, a midpoint outside or on the
 edge of its range, or a level that pays less than the one below it.
 
+A model has one version and, when its bands were corrected after it was first published, two
+dates. `asOf` stays the first-published date; the correction goes in `bandsCorrected` with a
+new `version` (`src/data/model-types.ts`), and the page prints both dates, each labelled.
+
+## Release age and totals
+
+The release's age ("Release 2026-12-14 · 6 days old") is worked out in the reader's browser
+from their own calendar date (`src/components/release-age.tsx`), never at build: the built
+HTML carries the date alone, so the stamp cannot go stale. A date that cannot be read, or
+one ahead of the reader's clock, is shown alone.
+
+The headline counts are totals across every market and say so. A market's own counts are
+labelled with that market and shown against the total ("AI market only: 150 of 158
+companies"); Method lists the counts by market.
+
 ## Brand
 
 Up Top pages carry an ALL CAPS title, ALL CAPS headings and the purple stairs favicon. The

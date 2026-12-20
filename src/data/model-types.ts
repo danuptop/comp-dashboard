@@ -72,7 +72,15 @@ export interface CompModel {
   id: "crypto" | "ai";
   label: string;
   version: string;
+  /** The date this model was first published on Pay Up (YYYY-MM-DD). A later correction does not move it. */
   asOf: string;
+  /**
+   * Set only when `version` corrects bands that were first published under another version:
+   * the date of the latest correction, and the version that was published on `asOf`. Correct
+   * a band and this changes with `version`; the page prints both dates, each labelled
+   * (`fmtModelStamp`, src/lib/format.ts).
+   */
+  bandsCorrected?: { on: string; firstPublishedAs: string };
   sourceNote: string;
   categories: RoleCategory[];
   levelTiers: LevelTier[];

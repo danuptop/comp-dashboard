@@ -10,6 +10,7 @@ import { CompanyComparison } from "@/components/company-comparison";
 import { PackageComparison } from "@/components/package-comparison";
 import { Calculator } from "@/components/calculator";
 import { Section } from "@/components/section";
+import { ReleaseAge } from "@/components/release-age";
 import { fmtInt } from "@/lib/format";
 
 export function PayUpApp() {
@@ -41,8 +42,9 @@ export function PayUpApp() {
         title="What employers posted in this release."
         lede={
           <>
-            Postings from {fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards, including pay ranges where disclosed, verified open on {MANIFEST.observation_window.verified_open_on}. Filter, read the spread, and open the
-            posting. Percentiles appear only above the display rule; otherwise you see examples, not a distribution.
+            Postings from {fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards across all markets, including pay ranges where disclosed, verified open on {MANIFEST.observation_window.verified_open_on}
+            <ReleaseAge date={MANIFEST.observation_window.verified_open_on} form="ago" before=" (" after=")" />. The {mk.label} market selected here covers {fmtInt(mk.companies)} of them. Filter, read the spread, and open
+            the posting. Percentiles appear only above the display rule; otherwise you see examples, not a distribution.
           </>
         }
         aside={<MarketSelector market={market} onChange={setMarket} manifest={MANIFEST} />}

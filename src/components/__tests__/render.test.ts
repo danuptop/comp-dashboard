@@ -15,13 +15,14 @@ import { LeftOutBadges } from "@/components/left-out";
 import { Methodology } from "@/components/methodology";
 import { MarketSelector } from "@/components/market-selector";
 import { PackageComparison } from "@/components/package-comparison";
+import { ageSuffix, ReleaseAge } from "@/components/release-age";
 import Home from "@/app/page";
 import { AI_MODEL } from "@/data/ai-model";
 import { CRYPTO_MODEL } from "@/data/crypto-model";
 import { SENIORITY_ORDER } from "@/data/model-types";
 import { hydrate, MANIFEST, RELEASE_ID, type ColumnarPayload, type LoadState, type Observation } from "@/data/release";
 import { applyFilter, companyRows, DEFAULT_FILTER, type MarketId } from "@/lib/benchmark";
-import { fmtDate, fmtInt, fmtRange, fmtUSD } from "@/lib/format";
+import { fmtDate, fmtInt, fmtModelStamp, fmtRange, fmtUSD } from "@/lib/format";
 import { describeView, inStatistics, postedFdeSummary, releaseAsOf, screenObservations, SPACEX_COHORT_NOTE, SPACEX_OTHER_COHORT, staleCutoff } from "@/lib/screen";
 import { summarize } from "@/lib/stats";
 
@@ -65,8 +66,8 @@ describe("benchmarks section", () => {
   });
 
   it("still counts every matched posting and every posting with a range", () => {
-    expect(page).toContain(`Matched postings ${fmtInt(view.summary.postings)} ${fmtInt(view.priced)} with a USD annual range`);
-    expect(page).toContain(`Distinct employers ${fmtInt(view.summary.employers)} ${fmtInt(view.priced_employers)} with a USD annual range`);
+    expect(page).toContain(`Matched postings ${fmtInt(view.summary.postings)} AI market · ${fmtInt(view.priced)} with a USD annual range`);
+    expect(page).toContain(`Distinct employers ${fmtInt(view.summary.employers)} AI market · ${fmtInt(view.priced_employers)} with a USD annual range`);
     expect(view.priced).toBe(MANIFEST.markets.ai.usd_annual_eligible);
     expect(view.summary.postings).toBe(MANIFEST.markets.ai.open_postings);
   });
@@ -252,17 +253,21 @@ describe("independent final audit", () => {
 
   it("keeps headline, Method and market counts reconciled to the release, and distinguishes the two dates", () => {
     const page = text(renderToStaticMarkup(createElement(Home)));
-    expect(page).toContain(`Postings in market ${fmtInt(observations.length)}`);
-    expect(page).toContain(`Postings from ${fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards, including pay ranges where disclosed`);
-    expect(page).toContain(`Companies ${fmtInt(new Set(observations.map((o) => o.company_id)).size)}`);
-    expect(page).toContain(`USD annual ranges · before screens ${fmtInt(observations.filter((o) => o.usd_annual_eligible).length)}`);
+    expect(page).toContain(`Postings ${fmtInt(observations.length)} total · all markets`);
+    expect(page).toContain(`Postings from ${fmtInt(MANIFEST.counts.market_companies)} companies’ own job boards across all markets, including pay ranges where disclosed`);
+    expect(page).toContain(`Companies ${fmtInt(new Set(observations.map((o) => o.company_id)).size)} total · all markets`);
+    expect(page).toContain(`USD annual ranges · before screens ${fmtInt(observations.filter((o) => o.usd_annual_eligible).length)} total · all markets`);
     expect(page).toContain(`Release ${RELEASE_ID} Generated ${fmtDate(MANIFEST.generated_at)}`);
     expect(page).toContain(`Verified open on ${fmtDate(MANIFEST.observation_window.verified_open_on)}`);
     expect(page).toContain("monthly, hourly or unspecified-period ranges (18)");
     for (const market of ["ai", "crypto", "ai_crypto"] as MarketId[]) {
       const rows = applyFilter(screened, { ...DEFAULT_FILTER, market });
       const selector = text(renderToStaticMarkup(createElement(MarketSelector, { market, onChange: () => {}, manifest: MANIFEST })));
-      expect(selector).toContain(`${fmtInt(new Set(rows.map((o) => o.company_id)).size)} companies · ${fmtInt(rows.length)} postings verified open in this release · ${fmtInt(rows.filter((o) => o.usd_annual_eligible).length)} with a USD annual range before screens`);
+      expect(selector).toContain(
+        `${MANIFEST.markets[market].label} market only: ${fmtInt(new Set(rows.map((o) => o.company_id)).size)} of ${fmtInt(MANIFEST.counts.market_companies)} companies · ` +
+          `${fmtInt(rows.length)} of ${fmtInt(observations.length)} postings verified open in this release · ` +
+          `${fmtInt(rows.filter((o) => o.usd_annual_eligible).length)} of ${fmtInt(observations.filter((o) => o.usd_annual_eligible).length)} with a USD annual range before screens`,
+      );
     }
     const benchmark = text(renderToStaticMarkup(createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST })));
     expect(benchmark).toContain("138 with no posting date");
@@ -286,3 +291,108 @@ describe("independent final audit", () => {
     expect(page).toContain("$326,000");
   });
 });
+
+/**
+ * Muse audit, 2026-12-20, finding 21: the release's age was nowhere on the page, the AI model
+ * showed one version beside two dates, and a market's counts could be read as the release's
+ * totals. Wording and labels only: every figure asserted here is one the page already showed.
+ */
+describe("Muse audit finding 21: release age, model dates, totals and subsets", () => {
+  const home = text(renderToStaticMarkup(createElement(Home)));
+  const method = text(renderToStaticMarkup(createElement(Methodology, { manifest: MANIFEST })));
+  const m = MANIFEST;
+
+  describe("release age", () => {
+    it("is written after the release date in the reader's browser: 'Release 2026-12-14 · 6 days old' on Dec 20", () => {
+      expect(`Release 2026-12-14${ageSuffix("2026-12-14", "2026-12-20")}`).toBe("Release 2026-12-14 · 6 days old");
+      expect(`verified open on Dec 14, 2026${ageSuffix("2026-12-14", "2026-12-20", "ago", " (", ")")}`).toBe("verified open on Dec 14, 2026 (6 days ago)");
+      expect(ageSuffix("2026-12-14", "2026-12-15")).toBe(" · 1 day old");
+      expect(ageSuffix("2026-12-14", "2027-12-14")).toBe(" · 365 days old");
+    });
+    it("leaves the date alone when no age can be stated", () => {
+      for (const [date, today] of [["latest", "2026-12-20"], [null, "2026-12-20"], ["2026-12-14", null], ["2026-12-14", "2026-12-13"], ["2026-02-31", "2026-12-20"]] as const) {
+        expect([date, today, ageSuffix(date, today)]).toEqual([date, today, ""]);
+      }
+    });
+    it("is never baked into the built page, which would go stale: the static HTML carries each date alone", () => {
+      // Built once, read for weeks: the age is added in the browser, so the HTML must not hold one.
+      expect(renderToStaticMarkup(createElement(ReleaseAge, { date: m.release_id }))).toBe("");
+      expect(home).not.toMatch(/\bdays? (old|ago)\b|less than a day old/);
+      // …and the three places a visitor reads the release date each carry the stamp's anchor.
+      expect(home).toContain(`Verified open ${fmtDate(m.observation_window.verified_open_on)} Release ${m.release_id} `);
+      expect(home).toContain(`verified open on ${m.observation_window.verified_open_on}. The AI market selected here covers`);
+      expect(home).toContain(`Release ${m.release_id} Generated ${fmtDate(m.generated_at)}`);
+    });
+    it("is wired to the date it sits beside in the hero, the benchmarks section and Method", () => {
+      const src = (...parts: string[]) => readFileSync(join(__dirname, "..", "..", ...parts), "utf8");
+      expect(src("app", "page.tsx")).toMatch(/Release \{m\.release_id\}\s*<ReleaseAge date=\{m\.release_id\} \/>/);
+      expect(src("components", "payup-app.tsx")).toMatch(/verified open on \{MANIFEST\.observation_window\.verified_open_on\}\s*<ReleaseAge date=\{MANIFEST\.observation_window\.verified_open_on\} form="ago" before=" \(" after="\)" \/>/);
+      expect(src("components", "benchmark-explorer.tsx")).toMatch(/verified open on \{fmtDate\(manifest\.observation_window\.verified_open_on\)\}\s*<ReleaseAge date=\{manifest\.observation_window\.verified_open_on\} form="ago" before=" \(" after="\)" \/>/);
+      expect(src("components", "methodology.tsx")).toMatch(/\{m\.release_id\}\s*<ReleaseAge date=\{m\.release_id\} \/>/);
+    });
+  });
+
+  describe("model version and dates", () => {
+    it("shows the AI model's version once, with each of its two dates labelled", () => {
+      expect(fmtModelStamp(AI_MODEL)).toBe("AI model 1.1.1 (first published Sep 11, 2026 as version 1.1.0; bands last corrected Dec 20, 2026)");
+      expect(method).toContain(`${fmtModelStamp(AI_MODEL)}: ${AI_MODEL.sourceNote}`);
+      expect(method).not.toContain("AI model 1.1.1 (Sep 11, 2026)");
+      // The note's own date for 1.1.1 is the correction date the stamp gives.
+      expect(AI_MODEL.sourceNote).toContain(`Version ${AI_MODEL.version} (${fmtDate(AI_MODEL.bandsCorrected?.on)}) corrects two Applied AI engineer bands`);
+    });
+    it("leaves the crypto model, which has one date, as it was", () => {
+      expect(fmtModelStamp(CRYPTO_MODEL)).toBe("Crypto model 2026.02 (Feb 27, 2026)");
+      expect(method).toContain(`Crypto model 2026.02 (Feb 27, 2026): ${CRYPTO_MODEL.sourceNote}`);
+    });
+  });
+
+  describe("totals and subsets", () => {
+    it("labels the headline counts as all-market totals", () => {
+      expect(home).toContain(`Postings ${fmtInt(m.counts.observations)} total · all markets`);
+      expect(home).toContain(`Companies ${fmtInt(m.counts.market_companies)} total · all markets`);
+      expect(home).toContain(`USD annual ranges · before screens ${fmtInt(m.counts.usd_annual_eligible)} total · all markets`);
+      expect(home).not.toContain("Postings in market");
+      expect(method).toContain(`All markets · total ${fmtInt(m.counts.observations)} postings · ${fmtInt(m.counts.market_companies)} companies`);
+      expect(method).toContain(`USD annual ranges · before screens ${fmtInt(m.counts.usd_annual_eligible)} · all markets`);
+    });
+    it("labels each market's counts as that market's, against the total", () => {
+      expect(home).toContain(`The AI market selected here covers ${fmtInt(m.markets.ai.companies)} of them.`);
+      expect(home).toContain(`Loading the release’s ${fmtInt(m.counts.observations)} observations (all markets)`);
+      const byMarket = Object.values(m.markets).map((k) => `${k.label} ${fmtInt(k.open_postings)} postings from ${fmtInt(k.companies)} ${k.companies === 1 ? "company" : "companies"}`).join(" · ");
+      expect(method).toContain(`Figures marked “all markets”, here and at the top of the page, are totals across every market. By market: ${byMarket}.`);
+      expect(method).toContain("Every figure in the benchmark and company views is for the market selected there, so it is a part of these totals, not the total.");
+    });
+    it("says the markets overlap only when they do", () => {
+      // One posting, or one company, in two markets is in each market's count and once in the total.
+      const inMarkets = observations.reduce((n, o) => n + o.markets.length, 0);
+      const overlap = "The markets overlap, so they add up to more than the totals";
+      expect(inMarkets > observations.length).toBe(Object.values(m.markets).reduce((n, k) => n + k.open_postings, 0) > m.counts.observations);
+      if (inMarkets > observations.length) expect(method).toContain(overlap);
+      else expect(method).not.toContain(overlap);
+      const apart = { ...m, counts: { ...m.counts, observations: Object.values(m.markets).reduce((n, k) => n + k.open_postings, 0), market_companies: Object.values(m.markets).reduce((n, k) => n + k.companies, 0) } };
+      expect(text(renderToStaticMarkup(createElement(Methodology, { manifest: apart })))).not.toContain(overlap);
+    });
+    it.runIf(RELEASE_ID === "2026-12-14")("2026-12-14: 10,069 postings from 158 companies in all, 9,987 from 150 in the AI market", () => {
+      expect(home).toContain("Postings 10,069 total · all markets");
+      expect(home).toContain("Companies 158 total · all markets");
+      expect(home).toContain("AI market only: 150 of 158 companies · 9,987 of 10,069 postings verified open in this release · 5,506 of 5,555 with a USD annual range before screens");
+      expect(method).toContain("By market: AI 9,987 postings from 150 companies · Crypto 82 postings from 8 companies · AI × Crypto 4 postings from 1 company. The markets overlap");
+      const benchmarks = text(renderToStaticMarkup(createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST })));
+      expect(benchmarks).toContain("Matched postings 9,987 AI market · 5,506 with a USD annual range");
+      expect(benchmarks).toContain("Distinct employers 150 AI market · ");
+    });
+  });
+
+  describe("companies the release leaves out", () => {
+    it("names them and gives the release's reason, in its own quality check (unchanged by this audit)", () => {
+      const orphans = m.quality_checks.find((c) => c.name === "orphan_store_companies_excluded");
+      expect(orphans).toBeDefined();
+      expect(method).toContain(`orphan store companies excluded ${orphans!.detail}`);
+    });
+    it.runIf(RELEASE_ID === "2026-12-14")("2026-12-14: six companies, not in the monitor's current configuration", () => {
+      expect(method).toContain("orphan store companies excluded 6 store companies not in current config, excluded: ['Anysphere (Cursor)', 'Cycles', 'Featherless AI', 'Tempo', 'Vibiz', 'xAI']");
+      expect(method).toContain("company not in labs config or cohorts 431");
+    });
+  });
+});
+
