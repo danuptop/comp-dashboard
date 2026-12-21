@@ -3,7 +3,9 @@ name: Dashboard checks
 on:
   pull_request:
   push:
-    branches: [main]
+    # data-release/*: the Monday release, pushed by uptop-crons scripts/payup_release_publish.py.
+    # It reaches main only after this workflow passes on that exact commit.
+    branches: [main, 'data-release/**']
 
 permissions:
   contents: read
@@ -21,3 +23,4 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run build
