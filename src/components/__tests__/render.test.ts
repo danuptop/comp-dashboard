@@ -215,7 +215,10 @@ describe("independent final audit", () => {
     ]) expect(text(renderToStaticMarkup(component))).toContain(SPACEX_COHORT_NOTE);
   });
 
-  it("withholds the crypto market median in both observed views (41 postings, only four employers)", () => {
+  it("withholds the crypto market median in both observed views (too few employers)", () => {
+    const paid = applyFilter(screened, { ...DEFAULT_FILTER, market: "crypto" }).filter(inStatistics);
+    const employers = new Set(paid.map((o) => o.company_id)).size;
+    expect(employers).toBeLessThan(5);   // when crypto reaches the display rule, this case is over
     for (const component of [
       createElement(BenchmarkExplorer, { market: "crypto", observations: screened, state: ready, manifest: MANIFEST }),
       createElement(CompanyComparison, { market: "crypto", observations: screened, state: ready, manifest: MANIFEST }),
@@ -223,7 +226,7 @@ describe("independent final audit", () => {
       const page = text(renderToStaticMarkup(component));
       expect(page).not.toContain("Posting-weighted midpoint");
       expect(page).not.toContain("Posted range midpoint");
-      expect(page).toContain("41 postings with pay from 4 employers");
+      expect(page).toContain(`${paid.length} postings with pay from ${employers} employers`);
     }
   });
 
@@ -259,7 +262,9 @@ describe("independent final audit", () => {
     expect(page).toContain(`USD annual ranges · before screens ${fmtInt(observations.filter((o) => o.usd_annual_eligible).length)} total · all markets`);
     expect(page).toContain(`Release ${RELEASE_ID} Generated ${fmtDate(MANIFEST.generated_at)}`);
     expect(page).toContain(`Verified open on ${fmtDate(MANIFEST.observation_window.verified_open_on)}`);
-    expect(page).toContain("monthly, hourly or unspecified-period ranges (18)");
+    const flags = MANIFEST.counts.observation_flags as Record<string, number>;
+    const notAnnual = Object.entries(flags).filter(([flag]) => flag.startsWith("pay_period_")).reduce((n, [, count]) => n + count, 0);
+    expect(page).toContain(`monthly, hourly or unspecified-period ranges (${notAnnual})`);
     for (const market of ["ai", "crypto", "ai_crypto"] as MarketId[]) {
       const rows = applyFilter(screened, { ...DEFAULT_FILTER, market });
       const selector = text(renderToStaticMarkup(createElement(MarketSelector, { market, onChange: () => {}, manifest: MANIFEST })));
@@ -270,7 +275,9 @@ describe("independent final audit", () => {
       );
     }
     const benchmark = text(renderToStaticMarkup(createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST })));
-    expect(benchmark).toContain("138 with no posting date");
+    const undated = applyFilter(screened, { ...DEFAULT_FILTER, market: "ai" }).filter((o) => !o.observed_at).length;
+    expect(undated).toBeGreaterThan(0);
+    expect(benchmark).toContain(`${fmtInt(undated)} with no posting date`);
     expect(benchmark).not.toContain("at most two per employer");
   });
 
