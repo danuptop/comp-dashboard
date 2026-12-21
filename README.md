@@ -31,7 +31,13 @@ The release is produced by `scripts/frontier_public_export.py` in the `uptop-cro
 `observations.json` at runtime, verifying its SHA-256 against the manifest before any
 statistic is rendered.
 
-Refresh (Mac, store copied read-only from EC2):
+**Every Monday before 8 AM ET it publishes itself.** The EC2 job `payup-release-publish` in
+`uptop-crons` (runbook: `docs/payup-release-publish.md` there) exports the morning's collection,
+pushes it to a `data-release/<date>` branch, waits for "Dashboard checks" to pass on that exact
+commit, then moves `main` to it and confirms the live page. Any refusal leaves the site on the last
+release. Tests therefore must not pin a week's counts: derive them from the release.
+
+By hand (Mac, store copied read-only from EC2):
 
 ```bash
 ssh ec2 'cat /data/uptop/crons/state/frontier-labs-monitor/frontier_comp.sqlite' > /tmp/frontier_comp.sqlite
@@ -39,11 +45,9 @@ python3 ~/uptop-crons/scripts/frontier_public_export.py --db /tmp/frontier_comp.
 npm test && npm run build
 ```
 
-Refresh cadence: the monitor collects weekly (EC2 `uptop-cron-frontier-labs-monitor.timer`,
-Monday batches around 13:37 UTC), but nothing exports on a schedule. The site moves only when
-someone runs the refresh above and the data-only PR merges, so the live release can be older
-than the store. Check `release_id` in `latest.json`; a refresh after the Monday batch picks up
-that week's data.
+Refresh cadence: the monitor collects on Mondays at 06:33 ET (EC2
+`uptop-cron-frontier-labs-monitor.timer`) and the release job runs at 06:49 and again at 07:19. The live
+release can be older than the store when a run refused: check `release_id` in `latest.json`.
 
 The exporter exits 75 and writes nothing when the latest monitor batch is not complete, and
 exits 1 and writes nothing when any quality check fails, so a broken collection leaves the
