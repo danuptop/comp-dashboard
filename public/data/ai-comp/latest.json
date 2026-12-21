@@ -1,8 +1,8 @@
 {
  "schema_version": "1.0.0",
- "release_id": "2026-12-14",
- "path": "2026-12-14/manifest.json",
- "manifest_sha256": "7d0c7366d04feb803daa922c8cd841a3b1ff3aa8359d3caf97e70b7eb6dad00c",
- "observations_sha256": "85908dbca25e8837dc453b147b1391f603af0dadcacf6299dc89c48297e6fb57",
- "updated_at": "2026-12-20T02:42:16Z"
+ "release_id": "2026-12-21",
+ "path": "2026-12-21/manifest.json",
+ "manifest_sha256": "76eb06b2defa103446c6ae50a8fc4c8a04287fe6479b9ec92147a6c3e91489ce",
+ "observations_sha256": "b2c839ee1fe2f0c37b638638d9e6b9d604a478b8c9be3c0d15eeb36f2637c3c4",
+ "updated_at": "2026-12-21T14:57:38Z"
 }
