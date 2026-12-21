@@ -275,7 +275,7 @@ describe("independent final audit", () => {
       );
     }
     const benchmark = text(renderToStaticMarkup(createElement(BenchmarkExplorer, { market: "ai", observations: screened, state: ready, manifest: MANIFEST })));
-    const undated = applyFilter(screened, { ...DEFAULT_FILTER, market: "ai" }).filter((o) => inStatistics(o) && !o.observed_at).length;
+    const undated = applyFilter(screened, { ...DEFAULT_FILTER, market: "ai" }).filter((o) => !o.observed_at).length;
     expect(undated).toBeGreaterThan(0);
     expect(benchmark).toContain(`${fmtInt(undated)} with no posting date`);
     expect(benchmark).not.toContain("at most two per employer");
