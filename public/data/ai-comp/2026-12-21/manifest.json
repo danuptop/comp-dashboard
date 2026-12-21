@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
  "release_id": "2026-12-21",
- "generated_at": "2026-12-21T14:57:38Z",
+ "generated_at": "2026-12-21T16:16:51Z",
  "generator": {
   "script": "scripts/frontier_public_export.py",
   "rules_version": "2026-11-03.1",
@@ -13,12 +13,12 @@
  },
  "source": {
   "kind": "frontier-labs-monitor SQLite store (first-party ATS boards: Ashby / Greenhouse / Lever / Google Careers)",
-  "store_file": "frontier_comp_1221.sqlite",
-  "store_sha256": "b75bf6fb384d79df5041311fba4d4913300543193c729f7e8f08cc49861e5097",
+  "store_file": "frontier_comp.sqlite",
+  "store_sha256": "72e0c8f3a437c22dad43bac4ee1ff8fe9aa96b75730d16f181decc988a61db01",
   "batch": {
-   "batch_id": "2026-12-21T13:38:52.340920+00:00",
-   "started_at": "2026-12-21T13:38:52.340920+00:00",
-   "completed_at": "2026-12-21T13:40:28.563553+00:00",
+   "batch_id": "2026-12-21T16:12:19.877201+00:00",
+   "started_at": "2026-12-21T16:12:19.877201+00:00",
+   "completed_at": "2026-12-21T16:16:35.984517+00:00",
    "status": "partial",
    "expected_boards": 242,
    "success_boards": 241,
@@ -34,22 +34,22 @@
   "note": "observed_at is the employer's posting date; every included posting was still open on verified_open_on."
  },
  "counts": {
-  "store_open_roles": 13684,
+  "store_open_roles": 12734,
   "market_companies": 158,
   "observations": 10057,
-  "with_posted_range": 5926,
+  "with_posted_range": 5927,
   "usd_annual_eligible": 5592,
   "duplicates_collapsed": 18,
   "excluded_rows": {
-   "company_not_in_any_market": 2353,
+   "company_not_in_any_market": 2212,
    "company_not_in_labs_config_or_cohorts": 431,
-   "not_confirmed_in_source_batch": 825
+   "not_confirmed_in_source_batch": 16
   },
   "observation_flags": {
    "below_annual_floor": 1,
-   "employment_contract": 68,
-   "employment_intern": 140,
-   "no_posted_range": 4131,
+   "employment_contract": 69,
+   "employment_intern": 139,
+   "no_posted_range": 4130,
    "non_usd": 301,
    "pay_period_monthly": 10,
    "pay_period_unspecified": 6
@@ -68,8 +68,8 @@
     "physical_ai_robotics"
    ],
    "companies": 150,
-   "open_postings": 9978,
-   "usd_annual_eligible": 5544
+   "open_postings": 9979,
+   "usd_annual_eligible": 5545
   },
   "crypto": {
    "label": "Crypto",
@@ -78,8 +78,8 @@
     "crypto"
    ],
    "companies": 8,
-   "open_postings": 79,
-   "usd_annual_eligible": 48
+   "open_postings": 78,
+   "usd_annual_eligible": 47
   },
   "ai_crypto": {
    "label": "AI × Crypto",
@@ -250,7 +250,7 @@
   {
    "name": "latest_batch_complete",
    "status": "warn",
-   "detail": "2026-12-21T13:38:52.340920+00:00 status=partial boards=241/242; failed boards in no market: Graphon AI"
+   "detail": "2026-12-21T16:12:19.877201+00:00 status=partial boards=241/242; failed boards in no market: Graphon AI"
   },
   {
    "name": "no_failed_board_in_a_market",
@@ -325,7 +325,7 @@
   {
    "name": "stale_open_rows_excluded",
    "status": "pass",
-   "detail": "825 rows marked open but not confirmed in the source batch were excluded"
+   "detail": "16 rows marked open but not confirmed in the source batch were excluded"
   },
   {
    "name": "duplicates_collapsed",
@@ -340,8 +340,8 @@
  ],
  "files": {
   "observations.json": {
-   "sha256": "b2c839ee1fe2f0c37b638638d9e6b9d604a478b8c9be3c0d15eeb36f2637c3c4",
-   "bytes": 4621301,
+   "sha256": "6b08d65d8d7768e9007b48e54993ece4a84a97e001e036cb5bd48c370374e4a8",
+   "bytes": 4621699,
    "rows": 10057,
    "format": "columnar",
    "columns": [
@@ -382,7 +382,7 @@
    ]
   },
   "summaries.json": {
-   "sha256": "a8f8a3f47234aed4fc0c86926aa78de2764c3d1203dced7ef2e5b2013b56c95b",
+   "sha256": "068b0b525c1c9c496bae4f21f66b4c09e63aac1d520e6290503471eafc123373",
    "bytes": 132300
   }
  },

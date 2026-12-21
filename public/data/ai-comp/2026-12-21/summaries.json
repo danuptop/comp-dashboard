@@ -5,14 +5,14 @@
    "label": "AI",
    "definition": "AI-native companies: frontier labs, AI model developers, AI infrastructure & compute, AI hardware & silicon, applied-AI startups, and physical AI & robotics. Membership requires a reviewed cohort at medium or high confidence.",
    "overall": {
-    "postings": 9978,
+    "postings": 9979,
     "employers": 150,
-    "with_posted_range": 5878,
+    "with_posted_range": 5880,
     "disclosure_coverage_pct": 59,
-    "usd_annual_eligible": 5544,
+    "usd_annual_eligible": 5545,
     "eligible_employers": 110,
     "posted_low": {
-     "n": 5544,
+     "n": 5545,
      "min": 45000,
      "p25": 153000,
      "p50": 199000,
@@ -20,7 +20,7 @@
      "max": 850000
     },
     "posted_high": {
-     "n": 5544,
+     "n": 5545,
      "min": 50000,
      "p25": 220000,
      "p50": 275000,
@@ -28,17 +28,17 @@
      "max": 1100000
     },
     "posted_midpoint": {
-     "n": 5544,
+     "n": 5545,
      "min": 50000,
      "p25": 192500,
      "p50": 238500,
-     "p75": 298763,
+     "p75": 298750,
      "max": 975000
     },
     "company_balanced_midpoint_p50": 223625,
     "top_employer": {
      "company_id": "ashby:openai",
-     "postings": 663,
+     "postings": 661,
      "share_pct": 12
     },
     "employer_hhi": 409,
@@ -50,10 +50,10 @@
    },
    "by_role_family": {
     "ai_infrastructure_engineer": {
-     "postings": 237,
+     "postings": 241,
      "employers": 51,
      "with_posted_range": 159,
-     "disclosure_coverage_pct": 67,
+     "disclosure_coverage_pct": 66,
      "usd_annual_eligible": 152,
      "eligible_employers": 33,
      "posted_low": {
@@ -138,12 +138,12 @@
      }
     },
     "business_operations": {
-     "postings": 1207,
-     "employers": 93,
+     "postings": 1205,
+     "employers": 92,
      "with_posted_range": 706,
-     "disclosure_coverage_pct": 58,
+     "disclosure_coverage_pct": 59,
      "usd_annual_eligible": 692,
-     "eligible_employers": 63,
+     "eligible_employers": 61,
      "posted_low": {
       "n": 692,
       "min": 50000,
@@ -168,13 +168,13 @@
       "p75": 257500,
       "max": 455500
      },
-     "company_balanced_midpoint_p50": 185600,
+     "company_balanced_midpoint_p50": 187500,
      "top_employer": {
       "company_id": "greenhouse:anthropic",
       "postings": 85,
       "share_pct": 12
      },
-     "employer_hhi": 635,
+     "employer_hhi": 640,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2016-02-08",
@@ -270,10 +270,10 @@
      }
     },
     "data_scientist": {
-     "postings": 112,
+     "postings": 111,
      "employers": 42,
      "with_posted_range": 63,
-     "disclosure_coverage_pct": 56,
+     "disclosure_coverage_pct": 57,
      "usd_annual_eligible": 59,
      "eligible_employers": 26,
      "posted_low": {
@@ -358,43 +358,43 @@
      }
     },
     "developer_relations": {
-     "postings": 50,
-     "employers": 33,
-     "with_posted_range": 29,
-     "disclosure_coverage_pct": 58,
-     "usd_annual_eligible": 28,
-     "eligible_employers": 20,
+     "postings": 51,
+     "employers": 34,
+     "with_posted_range": 30,
+     "disclosure_coverage_pct": 59,
+     "usd_annual_eligible": 29,
+     "eligible_employers": 21,
      "posted_low": {
-      "n": 28,
+      "n": 29,
       "min": 100000,
       "p25": 180000,
-      "p50": 194000,
-      "p75": 253750,
+      "p50": 198000,
+      "p75": 245000,
       "max": 405000
      },
      "posted_high": {
-      "n": 28,
+      "n": 29,
       "min": 200000,
-      "p25": 246125,
+      "p25": 242000,
       "p50": 280000,
-      "p75": 361250,
+      "p75": 360000,
       "max": 485000
      },
      "posted_midpoint": {
-      "n": 28,
+      "n": 29,
       "min": 150000,
-      "p25": 213438,
-      "p50": 238250,
-      "p75": 306250,
+      "p25": 213750,
+      "p50": 231500,
+      "p75": 300000,
       "max": 445000
      },
-     "company_balanced_midpoint_p50": 226250,
+     "company_balanced_midpoint_p50": 225000,
      "top_employer": {
       "company_id": "greenhouse:anthropic",
       "postings": 5,
-      "share_pct": 18
+      "share_pct": 17
      },
-     "employer_hhi": 714,
+     "employer_hhi": 678,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2025-09-04",
@@ -490,22 +490,22 @@
      }
     },
     "gtm_sales": {
-     "postings": 1508,
+     "postings": 1509,
      "employers": 126,
-     "with_posted_range": 839,
+     "with_posted_range": 840,
      "disclosure_coverage_pct": 56,
-     "usd_annual_eligible": 765,
-     "eligible_employers": 84,
+     "usd_annual_eligible": 766,
+     "eligible_employers": 85,
      "posted_low": {
-      "n": 765,
+      "n": 766,
       "min": 60000,
-      "p25": 160000,
+      "p25": 158125,
       "p50": 215000,
       "p75": 290000,
       "max": 570000
      },
      "posted_high": {
-      "n": 765,
+      "n": 766,
       "min": 65000,
       "p25": 200000,
       "p50": 270000,
@@ -513,7 +513,7 @@
       "max": 700000
      },
      "posted_midpoint": {
-      "n": 765,
+      "n": 766,
       "min": 62500,
       "p25": 187500,
       "p50": 240000,
@@ -526,7 +526,7 @@
       "postings": 101,
       "share_pct": 13
      },
-     "employer_hhi": 444,
+     "employer_hhi": 443,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2024-09-13",
@@ -534,10 +534,10 @@
      }
     },
     "hardware_silicon_engineer": {
-     "postings": 545,
+     "postings": 544,
      "employers": 35,
      "with_posted_range": 340,
-     "disclosure_coverage_pct": 62,
+     "disclosure_coverage_pct": 63,
      "usd_annual_eligible": 333,
      "eligible_employers": 23,
      "posted_low": {
@@ -578,7 +578,7 @@
      }
     },
     "legal_finance": {
-     "postings": 679,
+     "postings": 678,
      "employers": 83,
      "with_posted_range": 433,
      "disclosure_coverage_pct": 64,
@@ -588,7 +588,7 @@
       "n": 418,
       "min": 45000,
       "p25": 150000,
-      "p50": 198500,
+      "p50": 198000,
       "p75": 250000,
       "max": 405000
      },
@@ -603,7 +603,7 @@
      "posted_midpoint": {
       "n": 418,
       "min": 50000,
-      "p25": 180094,
+      "p25": 180000,
       "p50": 228000,
       "p75": 285000,
       "max": 445000
@@ -614,7 +614,7 @@
       "postings": 73,
       "share_pct": 17
      },
-     "employer_hhi": 649,
+     "employer_hhi": 646,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2023-12-18",
@@ -622,9 +622,9 @@
      }
     },
     "marketing": {
-     "postings": 480,
+     "postings": 483,
      "employers": 105,
-     "with_posted_range": 295,
+     "with_posted_range": 296,
      "disclosure_coverage_pct": 61,
      "usd_annual_eligible": 287,
      "eligible_employers": 67,
@@ -662,11 +662,11 @@
      "meets_display_rule": true,
      "posted_window": {
       "min": "2025-03-31",
-      "max": "2026-12-18"
+      "max": "2026-12-21"
      }
     },
     "other": {
-     "postings": 317,
+     "postings": 315,
      "employers": 67,
      "with_posted_range": 148,
      "disclosure_coverage_pct": 47,
@@ -710,14 +710,14 @@
      }
     },
     "people_recruiting": {
-     "postings": 443,
-     "employers": 81,
-     "with_posted_range": 262,
+     "postings": 442,
+     "employers": 80,
+     "with_posted_range": 261,
      "disclosure_coverage_pct": 59,
-     "usd_annual_eligible": 254,
-     "eligible_employers": 53,
+     "usd_annual_eligible": 253,
+     "eligible_employers": 52,
      "posted_low": {
-      "n": 254,
+      "n": 253,
       "min": 66300,
       "p25": 125000,
       "p50": 150000,
@@ -725,17 +725,17 @@
       "max": 405000
      },
      "posted_high": {
-      "n": 254,
+      "n": 253,
       "min": 75000,
       "p25": 177000,
       "p50": 200000,
-      "p75": 243500,
+      "p75": 242000,
       "max": 500000
      },
      "posted_midpoint": {
-      "n": 254,
+      "n": 253,
       "min": 70650,
-      "p25": 153500,
+      "p25": 153000,
       "p50": 180000,
       "p75": 210000,
       "max": 445000
@@ -746,59 +746,59 @@
       "postings": 24,
       "share_pct": 9
      },
-     "employer_hhi": 391,
+     "employer_hhi": 394,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2023-08-01",
-      "max": "2026-12-19"
+      "max": "2026-12-21"
      }
     },
     "product_manager": {
      "postings": 282,
-     "employers": 76,
-     "with_posted_range": 184,
-     "disclosure_coverage_pct": 65,
-     "usd_annual_eligible": 162,
-     "eligible_employers": 53,
+     "employers": 77,
+     "with_posted_range": 185,
+     "disclosure_coverage_pct": 66,
+     "usd_annual_eligible": 163,
+     "eligible_employers": 54,
      "posted_low": {
-      "n": 162,
+      "n": 163,
       "min": 100000,
       "p25": 170000,
       "p50": 200000,
-      "p75": 240000,
+      "p75": 240250,
       "max": 401000
      },
      "posted_high": {
-      "n": 162,
+      "n": 163,
       "min": 183900,
-      "p25": 265375,
+      "p25": 265750,
       "p50": 290000,
       "p75": 330000,
       "max": 500000
      },
      "posted_midpoint": {
-      "n": 162,
+      "n": 163,
       "min": 165000,
       "p25": 225000,
       "p50": 245000,
-      "p75": 284375,
+      "p75": 283750,
       "max": 423000
      },
-     "company_balanced_midpoint_p50": 239500,
+     "company_balanced_midpoint_p50": 239750,
      "top_employer": {
       "company_id": "greenhouse:gleanwork",
       "postings": 15,
       "share_pct": 9
      },
-     "employer_hhi": 359,
+     "employer_hhi": 355,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2025-02-05",
-      "max": "2026-12-18"
+      "max": "2026-12-21"
      }
     },
     "research_engineer": {
-     "postings": 190,
+     "postings": 189,
      "employers": 59,
      "with_posted_range": 118,
      "disclosure_coverage_pct": 62,
@@ -886,9 +886,9 @@
      }
     },
     "security_engineer": {
-     "postings": 357,
+     "postings": 358,
      "employers": 80,
-     "with_posted_range": 257,
+     "with_posted_range": 258,
      "disclosure_coverage_pct": 72,
      "usd_annual_eligible": 251,
      "eligible_employers": 51,
@@ -974,14 +974,14 @@
      }
     },
     "software_engineer": {
-     "postings": 1527,
+     "postings": 1525,
      "employers": 131,
-     "with_posted_range": 1013,
+     "with_posted_range": 1011,
      "disclosure_coverage_pct": 66,
-     "usd_annual_eligible": 970,
+     "usd_annual_eligible": 969,
      "eligible_employers": 86,
      "posted_low": {
-      "n": 970,
+      "n": 969,
       "min": 45000,
       "p25": 180000,
       "p50": 210000,
@@ -989,28 +989,28 @@
       "max": 850000
      },
      "posted_high": {
-      "n": 970,
+      "n": 969,
       "min": 65000,
-      "p25": 256194,
+      "p25": 255592,
       "p50": 325000,
-      "p75": 404250,
+      "p75": 405000,
       "max": 1100000
      },
      "posted_midpoint": {
-      "n": 970,
+      "n": 969,
       "min": 55000,
-      "p25": 222750,
-      "p50": 269750,
+      "p25": 222500,
+      "p50": 269500,
       "p75": 325000,
       "max": 975000
      },
      "company_balanced_midpoint_p50": 238625,
      "top_employer": {
       "company_id": "ashby:openai",
-      "postings": 152,
+      "postings": 151,
       "share_pct": 16
      },
-     "employer_hhi": 488,
+     "employer_hhi": 485,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2022-04-08",
@@ -1018,7 +1018,7 @@
      }
     },
     "solutions_engineer": {
-     "postings": 782,
+     "postings": 784,
      "employers": 94,
      "with_posted_range": 393,
      "disclosure_coverage_pct": 50,
@@ -1064,14 +1064,14 @@
    },
    "by_cohort": {
     "ai_hardware_silicon": {
-     "postings": 556,
+     "postings": 557,
      "employers": 6,
-     "with_posted_range": 299,
+     "with_posted_range": 300,
      "disclosure_coverage_pct": 54,
-     "usd_annual_eligible": 290,
+     "usd_annual_eligible": 291,
      "eligible_employers": 5,
      "posted_low": {
-      "n": 290,
+      "n": 291,
       "min": 50000,
       "p25": 100000,
       "p50": 150000,
@@ -1079,7 +1079,7 @@
       "max": 324000
      },
      "posted_high": {
-      "n": 290,
+      "n": 291,
       "min": 60000,
       "p25": 250000,
       "p50": 325000,
@@ -1087,7 +1087,7 @@
       "max": 500000
      },
      "posted_midpoint": {
-      "n": 290,
+      "n": 291,
       "min": 55000,
       "p25": 215000,
       "p50": 250250,
@@ -1100,7 +1100,7 @@
       "postings": 81,
       "share_pct": 28
      },
-     "employer_hhi": 2239,
+     "employer_hhi": 2235,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2023-10-25",
@@ -1108,14 +1108,14 @@
      }
     },
     "ai_infrastructure_compute": {
-     "postings": 2308,
+     "postings": 2315,
      "employers": 37,
-     "with_posted_range": 1481,
+     "with_posted_range": 1483,
      "disclosure_coverage_pct": 64,
-     "usd_annual_eligible": 1430,
+     "usd_annual_eligible": 1432,
      "eligible_employers": 27,
      "posted_low": {
-      "n": 1430,
+      "n": 1432,
       "min": 50000,
       "p25": 150000,
       "p50": 180000,
@@ -1123,15 +1123,15 @@
       "max": 410000
      },
      "posted_high": {
-      "n": 1430,
+      "n": 1432,
       "min": 50000,
-      "p25": 201625,
-      "p50": 250000,
+      "p25": 201875,
+      "p50": 249500,
       "p75": 300000,
       "max": 590000
      },
      "posted_midpoint": {
-      "n": 1430,
+      "n": 1432,
       "min": 50000,
       "p25": 178500,
       "p50": 215000,
@@ -1141,10 +1141,10 @@
      "company_balanced_midpoint_p50": 225000,
      "top_employer": {
       "company_id": "greenhouse:coreweave",
-      "postings": 301,
+      "postings": 303,
       "share_pct": 21
      },
-     "employer_hhi": 966,
+     "employer_hhi": 969,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2024-01-16",
@@ -1152,7 +1152,7 @@
      }
     },
     "ai_model_developer": {
-     "postings": 542,
+     "postings": 541,
      "employers": 26,
      "with_posted_range": 199,
      "disclosure_coverage_pct": 37,
@@ -1196,14 +1196,14 @@
      }
     },
     "applied_ai": {
-     "postings": 3075,
+     "postings": 3072,
      "employers": 65,
-     "with_posted_range": 1772,
+     "with_posted_range": 1770,
      "disclosure_coverage_pct": 58,
-     "usd_annual_eligible": 1603,
+     "usd_annual_eligible": 1602,
      "eligible_employers": 53,
      "posted_low": {
-      "n": 1603,
+      "n": 1602,
       "min": 45000,
       "p25": 150000,
       "p50": 180000,
@@ -1211,18 +1211,18 @@
       "max": 470000
      },
      "posted_high": {
-      "n": 1603,
+      "n": 1602,
       "min": 55000,
       "p25": 200000,
       "p50": 250000,
-      "p75": 314675,
+      "p75": 314838,
       "max": 550000
      },
      "posted_midpoint": {
-      "n": 1603,
+      "n": 1602,
       "min": 50000,
       "p25": 177500,
-      "p50": 222000,
+      "p50": 221900,
       "p75": 270000,
       "max": 495000
      },
@@ -1240,22 +1240,22 @@
      }
     },
     "frontier_lab": {
-     "postings": 2637,
+     "postings": 2633,
      "employers": 7,
      "with_posted_range": 1604,
      "disclosure_coverage_pct": 61,
-     "usd_annual_eligible": 1510,
+     "usd_annual_eligible": 1508,
      "eligible_employers": 5,
      "posted_low": {
-      "n": 1510,
+      "n": 1508,
       "min": 65000,
-      "p25": 205500,
+      "p25": 205000,
       "p50": 260000,
       "p75": 320000,
       "max": 850000
      },
      "posted_high": {
-      "n": 1510,
+      "n": 1508,
       "min": 84000,
       "p25": 276000,
       "p50": 335000,
@@ -1263,9 +1263,9 @@
       "max": 1100000
      },
      "posted_midpoint": {
-      "n": 1510,
+      "n": 1508,
       "min": 77000,
-      "p25": 244875,
+      "p25": 245625,
       "p50": 300000,
       "p75": 366000,
       "max": 975000
@@ -1273,10 +1273,10 @@
      "company_balanced_midpoint_p50": 307500,
      "top_employer": {
       "company_id": "ashby:openai",
-      "postings": 663,
+      "postings": 661,
       "share_pct": 44
      },
-     "employer_hhi": 3614,
+     "employer_hhi": 3612,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2023-05-25",
@@ -1284,34 +1284,34 @@
      }
     },
     "physical_ai_robotics": {
-     "postings": 860,
+     "postings": 861,
      "employers": 9,
-     "with_posted_range": 523,
+     "with_posted_range": 524,
      "disclosure_coverage_pct": 61,
-     "usd_annual_eligible": 515,
+     "usd_annual_eligible": 516,
      "eligible_employers": 6,
      "posted_low": {
-      "n": 515,
-      "min": 63000,
+      "n": 516,
+      "min": 58000,
       "p25": 149000,
-      "p50": 182000,
+      "p50": 181500,
       "p75": 213000,
       "max": 500000
      },
      "posted_high": {
-      "n": 515,
+      "n": 516,
       "min": 82000,
-      "p25": 206500,
+      "p25": 205500,
       "p50": 250000,
       "p75": 299000,
       "max": 600000
      },
      "posted_midpoint": {
-      "n": 515,
+      "n": 516,
       "min": 72500,
-      "p25": 179000,
+      "p25": 177875,
       "p50": 215000,
-      "p75": 252925,
+      "p75": 252638,
       "max": 550000
      },
      "company_balanced_midpoint_p50": 202500,
@@ -1320,7 +1320,7 @@
       "postings": 229,
       "share_pct": 44
      },
-     "employer_hhi": 2808,
+     "employer_hhi": 2801,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2016-02-08",
@@ -1330,47 +1330,47 @@
    },
    "by_level": {
     "director": {
-     "postings": 387,
+     "postings": 388,
      "employers": 59,
-     "with_posted_range": 220,
+     "with_posted_range": 221,
      "disclosure_coverage_pct": 57,
-     "usd_annual_eligible": 205,
-     "eligible_employers": 44,
+     "usd_annual_eligible": 206,
+     "eligible_employers": 45,
      "posted_low": {
-      "n": 205,
+      "n": 206,
       "min": 100000,
-      "p25": 199000,
+      "p25": 199250,
       "p50": 235000,
-      "p75": 297000,
+      "p75": 296500,
       "max": 405000
      },
      "posted_high": {
-      "n": 205,
+      "n": 206,
       "min": 160000,
-      "p25": 260000,
-      "p50": 303000,
-      "p75": 361000,
+      "p25": 260250,
+      "p50": 302500,
+      "p75": 360750,
       "max": 560000
      },
      "posted_midpoint": {
-      "n": 205,
+      "n": 206,
       "min": 140000,
       "p25": 231000,
       "p50": 272500,
-      "p75": 325000,
+      "p75": 324625,
       "max": 469000
      },
-     "company_balanced_midpoint_p50": 270625,
+     "company_balanced_midpoint_p50": 271250,
      "top_employer": {
       "company_id": "ashby:openai",
       "postings": 21,
       "share_pct": 10
      },
-     "employer_hhi": 418,
+     "employer_hhi": 414,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2024-09-19",
-      "max": "2026-12-18"
+      "max": "2026-12-21"
      }
     },
     "executive": {
@@ -1418,10 +1418,10 @@
      }
     },
     "head_of": {
-     "postings": 196,
+     "postings": 195,
      "employers": 72,
      "with_posted_range": 120,
-     "disclosure_coverage_pct": 61,
+     "disclosure_coverage_pct": 62,
      "usd_annual_eligible": 116,
      "eligible_employers": 47,
      "posted_low": {
@@ -1462,10 +1462,10 @@
      }
     },
     "intern": {
-     "postings": 132,
-     "employers": 41,
+     "postings": 131,
+     "employers": 40,
      "with_posted_range": 19,
-     "disclosure_coverage_pct": 14,
+     "disclosure_coverage_pct": 15,
      "usd_annual_eligible": 0,
      "eligible_employers": 0,
      "posted_low": null,
@@ -1481,33 +1481,33 @@
      }
     },
     "junior": {
-     "postings": 146,
+     "postings": 147,
      "employers": 48,
-     "with_posted_range": 71,
+     "with_posted_range": 72,
      "disclosure_coverage_pct": 49,
-     "usd_annual_eligible": 67,
+     "usd_annual_eligible": 68,
      "eligible_employers": 28,
      "posted_low": {
-      "n": 67,
+      "n": 68,
       "min": 70000,
-      "p25": 99500,
+      "p25": 99000,
       "p50": 120000,
-      "p75": 148600,
+      "p75": 147900,
       "max": 320000
      },
      "posted_high": {
-      "n": 67,
+      "n": 68,
       "min": 70000,
-      "p25": 123000,
-      "p50": 160000,
+      "p25": 121000,
+      "p50": 157500,
       "p75": 196800,
       "max": 405000
      },
      "posted_midpoint": {
-      "n": 67,
+      "n": 68,
       "min": 70000,
-      "p25": 113250,
-      "p50": 140000,
+      "p25": 112125,
+      "p50": 137500,
       "p75": 165550,
       "max": 362500
      },
@@ -1521,26 +1521,26 @@
      "meets_display_rule": true,
      "posted_window": {
       "min": "2025-03-11",
-      "max": "2026-12-18"
+      "max": "2026-12-21"
      }
     },
     "lead": {
-     "postings": 679,
+     "postings": 673,
      "employers": 100,
-     "with_posted_range": 433,
+     "with_posted_range": 431,
      "disclosure_coverage_pct": 64,
-     "usd_annual_eligible": 420,
-     "eligible_employers": 71,
+     "usd_annual_eligible": 418,
+     "eligible_employers": 70,
      "posted_low": {
-      "n": 420,
+      "n": 418,
       "min": 75000,
-      "p25": 161500,
+      "p25": 162450,
       "p50": 200000,
-      "p75": 239250,
+      "p75": 239750,
       "max": 405000
      },
      "posted_high": {
-      "n": 420,
+      "n": 418,
       "min": 102000,
       "p25": 225000,
       "p50": 263000,
@@ -1548,20 +1548,20 @@
       "max": 600000
      },
      "posted_midpoint": {
-      "n": 420,
+      "n": 418,
       "min": 92500,
-      "p25": 192875,
+      "p25": 193438,
       "p50": 234750,
       "p75": 284500,
       "max": 500000
      },
-     "company_balanced_midpoint_p50": 216500,
+     "company_balanced_midpoint_p50": 217975,
      "top_employer": {
       "company_id": "ashby:openai",
       "postings": 74,
       "share_pct": 18
      },
-     "employer_hhi": 611,
+     "employer_hhi": 616,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2025-02-11",
@@ -1569,14 +1569,14 @@
      }
     },
     "manager": {
-     "postings": 1856,
+     "postings": 1857,
      "employers": 115,
-     "with_posted_range": 1211,
+     "with_posted_range": 1209,
      "disclosure_coverage_pct": 65,
-     "usd_annual_eligible": 1168,
-     "eligible_employers": 81,
+     "usd_annual_eligible": 1167,
+     "eligible_employers": 82,
      "posted_low": {
-      "n": 1168,
+      "n": 1167,
       "min": 65000,
       "p25": 150000,
       "p50": 185000,
@@ -1584,18 +1584,18 @@
       "max": 510000
      },
      "posted_high": {
-      "n": 1168,
+      "n": 1167,
       "min": 90000,
-      "p25": 203875,
+      "p25": 203750,
       "p50": 250000,
       "p75": 320000,
       "max": 850000
      },
      "posted_midpoint": {
-      "n": 1168,
+      "n": 1167,
       "min": 83500,
       "p25": 180000,
-      "p50": 222300,
+      "p50": 222100,
       "p75": 282500,
       "max": 627500
      },
@@ -1605,7 +1605,7 @@
       "postings": 142,
       "share_pct": 12
      },
-     "employer_hhi": 474,
+     "employer_hhi": 473,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2024-03-25",
@@ -1657,14 +1657,14 @@
      }
     },
     "senior": {
-     "postings": 977,
+     "postings": 984,
      "employers": 103,
-     "with_posted_range": 606,
+     "with_posted_range": 608,
      "disclosure_coverage_pct": 62,
-     "usd_annual_eligible": 581,
+     "usd_annual_eligible": 582,
      "eligible_employers": 69,
      "posted_low": {
-      "n": 581,
+      "n": 582,
       "min": 50000,
       "p25": 152000,
       "p50": 180000,
@@ -1672,7 +1672,7 @@
       "max": 330000
      },
      "posted_high": {
-      "n": 581,
+      "n": 582,
       "min": 50000,
       "p25": 210000,
       "p50": 242000,
@@ -1680,20 +1680,20 @@
       "max": 500000
      },
      "posted_midpoint": {
-      "n": 581,
+      "n": 582,
       "min": 50000,
-      "p25": 184000,
+      "p25": 183625,
       "p50": 211750,
-      "p75": 246000,
+      "p75": 245750,
       "max": 402500
      },
      "company_balanced_midpoint_p50": 211750,
      "top_employer": {
       "company_id": "greenhouse:coreweave",
-      "postings": 94,
+      "postings": 95,
       "share_pct": 16
      },
-     "employer_hhi": 602,
+     "employer_hhi": 606,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2024-04-25",
@@ -1745,14 +1745,14 @@
      }
     },
     "unspecified": {
-     "postings": 4869,
+     "postings": 4868,
      "employers": 147,
-     "with_posted_range": 2707,
+     "with_posted_range": 2709,
      "disclosure_coverage_pct": 56,
-     "usd_annual_eligible": 2509,
+     "usd_annual_eligible": 2510,
      "eligible_employers": 105,
      "posted_low": {
-      "n": 2509,
+      "n": 2510,
       "min": 45000,
       "p25": 150000,
       "p50": 197000,
@@ -1760,7 +1760,7 @@
       "max": 850000
      },
      "posted_high": {
-      "n": 2509,
+      "n": 2510,
       "min": 55000,
       "p25": 220000,
       "p50": 285000,
@@ -1768,7 +1768,7 @@
       "max": 1100000
      },
      "posted_midpoint": {
-      "n": 2509,
+      "n": 2510,
       "min": 50000,
       "p25": 187500,
       "p50": 245000,
@@ -1778,10 +1778,10 @@
      "company_balanced_midpoint_p50": 225750,
      "top_employer": {
       "company_id": "ashby:openai",
-      "postings": 410,
+      "postings": 409,
       "share_pct": 16
      },
-     "employer_hhi": 513,
+     "employer_hhi": 511,
      "meets_display_rule": true,
      "posted_window": {
       "min": "2016-02-08",
@@ -1794,8 +1794,8 @@
      "company_id": "ashby:openai",
      "company": "OpenAI",
      "cohort": "frontier_lab",
-     "open_postings": 903,
-     "usd_annual_eligible": 663,
+     "open_postings": 901,
+     "usd_annual_eligible": 661,
      "share_of_market_eligible_pct": 12,
      "posted_low_p50": 255000,
      "posted_high_p50": 366000,
@@ -1815,7 +1815,7 @@
      "share_of_market_eligible_pct": 10,
      "posted_low_p50": 305000,
      "posted_high_p50": 385000,
-     "posted_midpoint_p50": 347500,
+     "posted_midpoint_p50": 346250,
      "top_role_families": [
       "gtm_sales",
       "business_operations",
@@ -1826,8 +1826,8 @@
      "company_id": "greenhouse:coreweave",
      "company": "CoreWeave",
      "cohort": "ai_infrastructure_compute",
-     "open_postings": 330,
-     "usd_annual_eligible": 301,
+     "open_postings": 332,
+     "usd_annual_eligible": 303,
      "share_of_market_eligible_pct": 5,
      "posted_low_p50": 157000,
      "posted_high_p50": 210000,
@@ -1842,7 +1842,7 @@
      "company_id": "greenhouse_program:spacex",
      "company": "SpaceX Super Intelligence",
      "cohort": "frontier_lab",
-     "open_postings": 403,
+     "open_postings": 402,
      "usd_annual_eligible": 231,
      "share_of_market_eligible_pct": 4,
      "posted_low_p50": 175000,
@@ -1890,7 +1890,7 @@
      "company_id": "ashby:harvey",
      "company": "Harvey",
      "cohort": "applied_ai",
-     "open_postings": 319,
+     "open_postings": 318,
      "usd_annual_eligible": 209,
      "share_of_market_eligible_pct": 4,
      "posted_low_p50": 200000,
@@ -2050,7 +2050,7 @@
      "company_id": "greenhouse:nebius",
      "company": "Nebius",
      "cohort": "ai_infrastructure_compute",
-     "open_postings": 317,
+     "open_postings": 322,
      "usd_annual_eligible": 81,
      "share_of_market_eligible_pct": 1,
      "posted_low_p50": 147200,
@@ -2095,22 +2095,6 @@
      ]
     },
     {
-     "company_id": "ashby:decagon",
-     "company": "Decagon",
-     "cohort": "applied_ai",
-     "open_postings": 87,
-     "usd_annual_eligible": 70,
-     "share_of_market_eligible_pct": 1,
-     "posted_low_p50": 200000,
-     "posted_high_p50": 307500,
-     "posted_midpoint_p50": 272500,
-     "top_role_families": [
-      "gtm_sales",
-      "software_engineer",
-      "business_operations"
-     ]
-    },
-    {
      "company_id": "ashby:etched",
      "company": "Etched",
      "cohort": "ai_hardware_silicon",
@@ -2140,6 +2124,22 @@
       "gtm_sales",
       "marketing",
       "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:decagon",
+     "company": "Decagon",
+     "cohort": "applied_ai",
+     "open_postings": 86,
+     "usd_annual_eligible": 69,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 315000,
+     "posted_midpoint_p50": 275000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "business_operations"
      ]
     },
     {
@@ -2223,6 +2223,22 @@
      ]
     },
     {
+     "company_id": "greenhouse:agilityrobotics",
+     "company": "Agility Robotics",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 59,
+     "usd_annual_eligible": 57,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 162000,
+     "posted_high_p50": 226000,
+     "posted_midpoint_p50": 192500,
+     "top_role_families": [
+      "business_operations",
+      "software_engineer",
+      "hardware_silicon_engineer"
+     ]
+    },
+    {
      "company_id": "greenhouse:figureai",
      "company": "Figure AI",
      "cohort": "physical_ai_robotics",
@@ -2235,22 +2251,6 @@
      "top_role_families": [
       "gtm_sales",
       "business_operations",
-      "hardware_silicon_engineer"
-     ]
-    },
-    {
-     "company_id": "greenhouse:agilityrobotics",
-     "company": "Agility Robotics",
-     "cohort": "physical_ai_robotics",
-     "open_postings": 58,
-     "usd_annual_eligible": 56,
-     "share_of_market_eligible_pct": 1,
-     "posted_low_p50": 164000,
-     "posted_high_p50": 226000,
-     "posted_midpoint_p50": 194000,
-     "top_role_families": [
-      "business_operations",
-      "software_engineer",
       "hardware_silicon_engineer"
      ]
     },
@@ -2290,7 +2290,7 @@
      "company_id": "ashby:commure",
      "company": "Commure",
      "cohort": "applied_ai",
-     "open_postings": 67,
+     "open_postings": 66,
      "usd_annual_eligible": 50,
      "share_of_market_eligible_pct": 1,
      "posted_low_p50": 170000,
@@ -2306,8 +2306,8 @@
      "company_id": "ashby:cerebras",
      "company": "Cerebras",
      "cohort": "ai_hardware_silicon",
-     "open_postings": 106,
-     "usd_annual_eligible": 44,
+     "open_postings": 107,
+     "usd_annual_eligible": 45,
      "share_of_market_eligible_pct": 1,
      "posted_low_p50": 187000,
      "posted_high_p50": 236500,
@@ -2354,7 +2354,7 @@
      "company_id": "ashby:cohere",
      "company": "Cohere",
      "cohort": "frontier_lab",
-     "open_postings": 136,
+     "open_postings": 138,
      "usd_annual_eligible": 41,
      "share_of_market_eligible_pct": 1,
      "posted_low_p50": 175000,
@@ -2546,8 +2546,8 @@
      "company_id": "ashby:livekit",
      "company": "LiveKit",
      "cohort": "ai_infrastructure_compute",
-     "open_postings": 30,
-     "usd_annual_eligible": 25,
+     "open_postings": 29,
+     "usd_annual_eligible": 24,
      "share_of_market_eligible_pct": 0,
      "posted_low_p50": 150000,
      "posted_high_p50": 250000,
@@ -3138,16 +3138,16 @@
      "company_id": "ashby:recall",
      "company": "Recall.ai",
      "cohort": "ai_infrastructure_compute",
-     "open_postings": 6,
-     "usd_annual_eligible": 6,
+     "open_postings": 7,
+     "usd_annual_eligible": 7,
      "share_of_market_eligible_pct": 0,
-     "posted_low_p50": 207500,
-     "posted_high_p50": 207500,
-     "posted_midpoint_p50": 207500,
+     "posted_low_p50": 215000,
+     "posted_high_p50": 215000,
+     "posted_midpoint_p50": 215000,
      "top_role_families": [
       "software_engineer",
       "marketing",
-      "people_recruiting"
+      "developer_relations"
      ]
     },
     {
@@ -3510,15 +3510,15 @@
      "posted_midpoint_p50": 155000,
      "top_role_families": [
       "gtm_sales",
-      "business_operations",
-      "marketing"
+      "marketing",
+      "business_operations"
      ]
     },
     {
      "company_id": "ashby:synthesia",
      "company": "Synthesia",
      "cohort": "ai_model_developer",
-     "open_postings": 11,
+     "open_postings": 13,
      "usd_annual_eligible": 1,
      "share_of_market_eligible_pct": 0,
      "posted_low_p50": 150000,
@@ -3741,7 +3741,7 @@
      "company_id": "ashby:elevenlabs",
      "company": "ElevenLabs",
      "cohort": "ai_model_developer",
-     "open_postings": 84,
+     "open_postings": 81,
      "usd_annual_eligible": 0,
      "share_of_market_eligible_pct": 0,
      "posted_low_p50": null,
@@ -3789,7 +3789,7 @@
      "company_id": "google_careers:DeepMind",
      "company": "Google DeepMind",
      "cohort": "frontier_lab",
-     "open_postings": 129,
+     "open_postings": 128,
      "usd_annual_eligible": 0,
      "share_of_market_eligible_pct": 0,
      "posted_low_p50": null,
@@ -3798,7 +3798,7 @@
      "top_role_families": [
       "business_operations",
       "research_scientist",
-      "research_engineer"
+      "product_manager"
      ]
     },
     {
@@ -3885,7 +3885,7 @@
      "company_id": "ashby:mistral.ai",
      "company": "Mistral AI",
      "cohort": "frontier_lab",
-     "open_postings": 292,
+     "open_postings": 290,
      "usd_annual_eligible": 0,
      "share_of_market_eligible_pct": 0,
      "posted_low_p50": null,
@@ -4189,14 +4189,14 @@
    "label": "Crypto",
    "definition": "Crypto-native companies. Employer-posted ranges are thin here; Up Top's crypto model bands carry most of this market.",
    "overall": {
-    "postings": 79,
+    "postings": 78,
     "employers": 8,
-    "with_posted_range": 48,
-    "disclosure_coverage_pct": 61,
-    "usd_annual_eligible": 48,
+    "with_posted_range": 47,
+    "disclosure_coverage_pct": 60,
+    "usd_annual_eligible": 47,
     "eligible_employers": 4,
     "posted_low": {
-     "n": 48,
+     "n": 47,
      "min": 77000,
      "p25": 150000,
      "p50": 200000,
@@ -4204,28 +4204,28 @@
      "max": 400000
     },
     "posted_high": {
-     "n": 48,
+     "n": 47,
      "min": 110000,
      "p25": 200000,
      "p50": 275000,
-     "p75": 340000,
+     "p75": 335000,
      "max": 500000
     },
     "posted_midpoint": {
-     "n": 48,
+     "n": 47,
      "min": 93500,
-     "p25": 181250,
-     "p50": 232000,
-     "p75": 295000,
+     "p25": 180000,
+     "p50": 226500,
+     "p75": 287500,
      "max": 450000
     },
     "company_balanced_midpoint_p50": 227500,
     "top_employer": {
      "company_id": "ashby:polymarket",
-     "postings": 25,
-     "share_pct": 52
+     "postings": 24,
+     "share_pct": 51
     },
-    "employer_hhi": 3689,
+    "employer_hhi": 3626,
     "meets_display_rule": false,
     "posted_window": {
      "min": "2024-01-26",
@@ -4442,43 +4442,43 @@
      }
     },
     "legal_finance": {
-     "postings": 12,
+     "postings": 11,
      "employers": 4,
-     "with_posted_range": 7,
-     "disclosure_coverage_pct": 58,
-     "usd_annual_eligible": 7,
+     "with_posted_range": 6,
+     "disclosure_coverage_pct": 55,
+     "usd_annual_eligible": 6,
      "eligible_employers": 2,
      "posted_low": {
-      "n": 7,
+      "n": 6,
       "min": 135000,
-      "p25": 172500,
-      "p50": 184000,
-      "p75": 275000,
-      "max": 350000
+      "p25": 171250,
+      "p50": 179500,
+      "p75": 233500,
+      "max": 300000
      },
      "posted_high": {
-      "n": 7,
+      "n": 6,
       "min": 150000,
-      "p25": 225000,
-      "p50": 269000,
-      "p75": 370000,
+      "p25": 212500,
+      "p50": 259500,
+      "p75": 322250,
       "max": 500000
      },
      "posted_midpoint": {
-      "n": 7,
+      "n": 6,
       "min": 142500,
-      "p25": 198750,
-      "p50": 226500,
-      "p75": 335000,
+      "p25": 193125,
+      "p50": 218250,
+      "p75": 277875,
       "max": 400000
      },
-     "company_balanced_midpoint_p50": 256625,
+     "company_balanced_midpoint_p50": 229750,
      "top_employer": {
       "company_id": "ashby:polymarket",
-      "postings": 5,
-      "share_pct": 71
+      "postings": 4,
+      "share_pct": 67
      },
-     "employer_hhi": 5918,
+     "employer_hhi": 5556,
      "meets_display_rule": false,
      "posted_window": {
       "min": "2026-01-22",
@@ -4796,14 +4796,14 @@
    },
    "by_cohort": {
     "crypto": {
-     "postings": 79,
+     "postings": 78,
      "employers": 8,
-     "with_posted_range": 48,
-     "disclosure_coverage_pct": 61,
-     "usd_annual_eligible": 48,
+     "with_posted_range": 47,
+     "disclosure_coverage_pct": 60,
+     "usd_annual_eligible": 47,
      "eligible_employers": 4,
      "posted_low": {
-      "n": 48,
+      "n": 47,
       "min": 77000,
       "p25": 150000,
       "p50": 200000,
@@ -4811,28 +4811,28 @@
       "max": 400000
      },
      "posted_high": {
-      "n": 48,
+      "n": 47,
       "min": 110000,
       "p25": 200000,
       "p50": 275000,
-      "p75": 340000,
+      "p75": 335000,
       "max": 500000
      },
      "posted_midpoint": {
-      "n": 48,
+      "n": 47,
       "min": 93500,
-      "p25": 181250,
-      "p50": 232000,
-      "p75": 295000,
+      "p25": 180000,
+      "p50": 226500,
+      "p75": 287500,
       "max": 450000
      },
      "company_balanced_midpoint_p50": 227500,
      "top_employer": {
       "company_id": "ashby:polymarket",
-      "postings": 25,
-      "share_pct": 52
+      "postings": 24,
+      "share_pct": 51
      },
-     "employer_hhi": 3689,
+     "employer_hhi": 3626,
      "meets_display_rule": false,
      "posted_window": {
       "min": "2024-01-26",
@@ -4993,43 +4993,43 @@
      }
     },
     "manager": {
-     "postings": 13,
+     "postings": 12,
      "employers": 5,
-     "with_posted_range": 11,
-     "disclosure_coverage_pct": 85,
-     "usd_annual_eligible": 11,
+     "with_posted_range": 10,
+     "disclosure_coverage_pct": 83,
+     "usd_annual_eligible": 10,
      "eligible_employers": 3,
      "posted_low": {
-      "n": 11,
+      "n": 10,
       "min": 120000,
-      "p25": 157500,
-      "p50": 175000,
-      "p75": 210000,
-      "max": 350000
+      "p25": 153750,
+      "p50": 174500,
+      "p75": 197500,
+      "max": 250000
      },
      "posted_high": {
-      "n": 11,
+      "n": 10,
       "min": 150000,
-      "p25": 207500,
-      "p50": 275000,
-      "p75": 292500,
+      "p25": 203750,
+      "p50": 262500,
+      "p75": 287250,
       "max": 400000
      },
      "posted_midpoint": {
-      "n": 11,
+      "n": 10,
       "min": 135000,
-      "p25": 185000,
-      "p50": 226500,
-      "p75": 248750,
-      "max": 375000
+      "p25": 183750,
+      "p50": 213250,
+      "p75": 241250,
+      "max": 325000
      },
-     "company_balanced_midpoint_p50": 234500,
+     "company_balanced_midpoint_p50": 200000,
      "top_employer": {
       "company_id": "ashby:morpho",
       "postings": 4,
-      "share_pct": 36
+      "share_pct": 40
      },
-     "employer_hhi": 3388,
+     "employer_hhi": 3400,
      "meets_display_rule": false,
      "posted_window": {
       "min": "2025-04-01",
@@ -5174,12 +5174,12 @@
      "company_id": "ashby:polymarket",
      "company": "Polymarket",
      "cohort": "crypto",
-     "open_postings": 25,
-     "usd_annual_eligible": 25,
-     "share_of_market_eligible_pct": 52,
-     "posted_low_p50": 240000,
-     "posted_high_p50": 300000,
-     "posted_midpoint_p50": 265000,
+     "open_postings": 24,
+     "usd_annual_eligible": 24,
+     "share_of_market_eligible_pct": 51,
+     "posted_low_p50": 235000,
+     "posted_high_p50": 290000,
+     "posted_midpoint_p50": 262500,
      "top_role_families": [
       "business_operations",
       "legal_finance",
