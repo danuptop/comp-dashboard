@@ -73,12 +73,12 @@ export const CRYPTO_MODEL: CompModel = {
     kind: "token",
     allocationBySeniority: { JUNIOR: [0.01, 0.05], MID: [0.05, 0.1], SENIOR: [0.1, 0.25], LEAD: [0.2, 0.4], EXECUTIVE: [0.5, 1.0] },
     discountStack: [
-      { key: "PRE_TGE", label: "Pre-TGE discount", typical: 0.7, range: [0.6, 0.8], description: "Token has not launched; value is speculative" },
       { key: "VESTING", label: "Vesting discount", typical: 0.35, range: [0.3, 0.4], description: "Multi-year vest with cliff" },
       { key: "LIQUIDITY", label: "Liquidity discount", typical: 0.25, range: [0.2, 0.3], description: "Thin markets, lockups, sell pressure" },
     ],
     note:
-      "Realistic token value = FDV × allocation × retained share after each discount. The pre-2026-09 page quoted the retained share as ~15.9%; multiplying the three retained shares (0.30 × 0.65 × 0.75) gives 14.6%, which is what the calculator now uses.",
+      "Launched tokens only: realistic value = FDV × allocation × retained share after each discount (0.65 × 0.75 = 48.8%). A token that has not launched is not priced, because it has no market price to discount. Until December 2026 this page took a further 70% off every token, launched or not, and kept 14.6%.",
+    unlaunched: { label: "Token not launched yet", description: "No market price to discount, so no value is put on it" },
   },
   resolverDefaults: { seniority: "MID", geoKey: "REMOTE_US", stageKey: "SERIES_A" },
 };

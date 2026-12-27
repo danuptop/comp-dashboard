@@ -65,7 +65,7 @@ export function PayUpApp() {
         id="packages"
         eyebrow="Arithmetic · your inputs"
         title="Compare two packages without blending them."
-        lede="Base, target bonus, commission, sign-on, equity vesting, and token vesting stay on separate lines. First-year and recurring totals are computed at grant value; the risk-adjusted lines apply Up Top’s discount assumptions and are labelled as such."
+        lede="Base, target bonus, commission, sign-on, equity vesting, and token vesting stay on separate lines. First-year and recurring totals are computed at grant value, and a token that has not launched is never priced; the risk-adjusted lines apply Up Top’s discount assumptions and are labelled as such."
       >
         <PackageComparison key={market} market={market} />
       </Section>

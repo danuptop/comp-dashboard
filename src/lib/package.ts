@@ -20,6 +20,8 @@ export interface PackageInput {
   tokenFdv: number;
   tokenAllocationPct: number;
   tokenVestYears: number;
+  /** False when the token has not launched, or nobody is sure. It is then never priced. */
+  tokenLaunched: boolean;
 }
 
 export interface RiskAssumptions {
@@ -31,6 +33,12 @@ export interface RiskAssumptions {
 }
 
 export interface PackageBreakdown {
+  /**
+   * The package has a token grant that has not launched. Its token figures below are 0
+   * because nothing was priced, not because the grant is worth nothing: show `NOT_PRICED`
+   * for them, and say that every total carrying vesting leaves the token out.
+   */
+  tokenUnpriced: boolean;
   base: number;
   targetBonus: number;
   variableAnnual: number;
@@ -48,6 +56,8 @@ export interface PackageBreakdown {
   riskAdjustedRecurring: number;
 }
 
+export const NOT_PRICED = "Not priced";
+
 const nz = (x: number) => (Number.isFinite(x) && x > 0 ? x : 0);
 
 export function breakdown(p: PackageInput, risk: RiskAssumptions): PackageBreakdown {
@@ -58,7 +68,9 @@ export function breakdown(p: PackageInput, risk: RiskAssumptions): PackageBreakd
   const vestYears = Math.max(1, nz(p.equityVestYears) || 4);
   const equityAnnualVest = Math.round(nz(p.equityGrantValue) / vestYears);
   const equityYearOneVest = nz(p.equityCliffMonths) > 12 ? 0 : equityAnnualVest;
-  const tokenGrantValue = Math.round(nz(p.tokenFdv) * (nz(p.tokenAllocationPct) / 100));
+  // Either field alone means there is a grant: an unlaunched token often has no FDV to enter.
+  const tokenUnpriced = !p.tokenLaunched && (nz(p.tokenFdv) > 0 || nz(p.tokenAllocationPct) > 0);
+  const tokenGrantValue = p.tokenLaunched ? Math.round(nz(p.tokenFdv) * (nz(p.tokenAllocationPct) / 100)) : 0;
   const tokenVestYears = Math.max(1, nz(p.tokenVestYears) || 4);
   const tokenAnnualVest = Math.round(tokenGrantValue / tokenVestYears);
   const tokenYearOneVest = tokenAnnualVest;
@@ -68,6 +80,7 @@ export function breakdown(p: PackageInput, risk: RiskAssumptions): PackageBreakd
   const riskAdjustedEquityAnnual = Math.round(equityAnnualVest * risk.equityRetained);
   const riskAdjustedTokenAnnual = Math.round(tokenAnnualVest * risk.tokenRetained);
   return {
+    tokenUnpriced,
     base,
     targetBonus,
     variableAnnual,
