@@ -251,7 +251,9 @@ describe("independent final audit", () => {
       expect(text(row)).toContain(bands);
     }
     expect(page).toContain(market === "ai" ? "ownership" : "of token supply");
-    expect(page).toContain(market === "ai" ? "45.5%" : "14.6%");
+    expect(page).toContain(market === "ai" ? "45.5%" : "Retained share of grant value — launched token 48.8%");
+    if (market === "ai") expect(page).not.toContain("Not priced");
+    else expect(page).toContain("Token not launched yet No market price to discount, so no value is put on it Not priced");
     expect(page).toContain(market === "ai" ? "$223,250" : market === "crypto" ? "$195,300" : "$204,600");
   });
 
@@ -291,10 +293,15 @@ describe("independent final audit", () => {
       expect(page).toContain("$380,000");
       expect(page).toContain("$298,250");
     } else {
-      expect(page).toContain("14.6% retained");
-      expect(page).toContain("$273,750");
-      expect(page).toContain("$248,750");
-      expect(page).toContain("$232,742");
+      // Package B's example token starts as "not launched, or not sure": no value, and every total says it is left out.
+      expect(page).toContain("launched tokens only: 48.8% retained");
+      expect(page).toContain("Token grant value (FDV × allocation) $0 Not priced Not priced");
+      expect(page).toContain("Token vesting — annual $0 Not priced Not priced");
+      expect(page).toMatch(/Risk-adjusted token \(annual\) model assumption .*? \$0 Not priced Not priced/);
+      expect(page).toMatch(/First-year total .*? \$380,500 \$255,000 \+ tokens −\$125,500 excl. unpriced tokens/);
+      expect(page).toMatch(/Recurring annual total .*? \$380,500 \$230,000 \+ tokens −\$150,500 excl. unpriced tokens/);
+      expect(page).toContain("$326,000 $230,000 + tokens −$96,000 excl. unpriced tokens");
+      for (const priced of ["$75,000", "$18,750", "$273,750", "$248,750"]) expect(page).not.toContain(priced);
     }
     expect(page).toContain("$326,000");
   });

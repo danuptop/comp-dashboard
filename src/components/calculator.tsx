@@ -5,6 +5,7 @@ import { AI_MODEL } from "@/data/ai-model";
 import { CRYPTO_MODEL } from "@/data/crypto-model";
 import { SENIORITY_LABEL, SENIORITY_ORDER, type CompModel, type Seniority } from "@/data/model-types";
 import { adjustedBase, levelTierForScore, retainedAfterDiscounts } from "@/lib/model";
+import { NOT_PRICED } from "@/lib/package";
 import type { MarketId } from "@/lib/benchmark";
 import type { Summary } from "@/lib/stats";
 import { fmtMult, fmtPct, fmtRange, fmtUSD } from "@/lib/format";
@@ -198,9 +199,18 @@ export function Calculator({ market, fdePosted }: { market: MarketId; fdePosted:
               </div>
             ))}
             <div className="flex justify-between py-2.5">
-              <dt className="text-fg">Retained share of grant value</dt>
+              <dt className="text-fg">Retained share of grant value{model.equity.unlaunched ? " — launched token" : ""}</dt>
               <dd className="num text-fg">{fmtPct(retained * 100, 1)}</dd>
             </div>
+            {model.equity.unlaunched ? (
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt>
+                  <span className="text-fg">{model.equity.unlaunched.label}</span>
+                  <span className="block text-xs text-subtle">{model.equity.unlaunched.description}</span>
+                </dt>
+                <dd className="whitespace-nowrap text-fg">{NOT_PRICED}</dd>
+              </div>
+            ) : null}
           </dl>
           <p className="mt-3 text-xs leading-relaxed text-subtle">{model.equity.note}</p>
         </div>

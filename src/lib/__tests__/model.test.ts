@@ -48,9 +48,17 @@ describe("Up Top model arithmetic", () => {
     expect(AI_TC_REFERENCES[0].source?.url).toMatch(/getperspective/);
     expect(AI_TC_REFERENCES[0].bands.SENIOR.mid).toBe(385_000);
   });
-  it("discount stacks are haircuts: crypto tokens retain 14.6%, AI equity retains 45.5%", () => {
-    expect(retainedAfterDiscounts(CRYPTO_MODEL.equity.discountStack.map((d) => d.typical))).toBeCloseTo(0.14625, 5);
+  it("discount stacks are haircuts: launched crypto tokens retain 48.75%, AI equity retains 45.5%", () => {
+    expect(retainedAfterDiscounts(CRYPTO_MODEL.equity.discountStack.map((d) => d.typical))).toBeCloseTo(0.4875, 5);
     expect(retainedAfterDiscounts(AI_MODEL.equity.discountStack.map((d) => d.typical))).toBeCloseTo(0.455, 5);
+  });
+});
+
+describe("a token that has not launched is never priced (Dan, 2026-12-26)", () => {
+  it("has no discount of its own: a haircut would still put a value on it", () => {
+    expect(CRYPTO_MODEL.equity.discountStack.map((d) => d.key)).toEqual(["VESTING", "LIQUIDITY"]);
+    expect(CRYPTO_MODEL.equity.unlaunched).toBeDefined();
+    expect(AI_MODEL.equity.unlaunched).toBeUndefined();
   });
 });
 

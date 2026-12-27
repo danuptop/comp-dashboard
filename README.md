@@ -110,6 +110,14 @@ A model has one version and, when its bands were corrected after it was first pu
 dates. `asOf` stays the first-published date; the correction goes in `bandsCorrected` with a
 new `version` (`src/data/model-types.ts`), and the page prints both dates, each labelled.
 
+## Tokens that have not launched
+
+A token that has not launched yet is never priced, at any discount (Dan, 2026-12-26). The crypto
+discount stack holds the vesting and liquidity haircuts for a launched token only. In the package
+comparison the token status starts at "Not launched yet, or not sure": the token lines then read
+"Not priced", and each total that would carry the token is marked "+ tokens". Do not add a
+pre-launch discount back: a haircut would still put a value on the token.
+
 ## Release age and totals
 
 The release's age ("Release 2026-12-14 · 6 days old") is worked out in the reader's browser

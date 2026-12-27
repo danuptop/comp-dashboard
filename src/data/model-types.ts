@@ -64,8 +64,11 @@ export interface DiscountStep {
 export interface EquityModel {
   kind: "token" | "equity";
   allocationBySeniority: Record<Seniority, [number, number]>;
+  /** For a token: applies to a launched token only. */
   discountStack: DiscountStep[];
   note: string;
+  /** Token models only: a token that has not launched is never priced, at any discount. */
+  unlaunched?: { label: string; description: string };
 }
 
 export interface CompModel {
