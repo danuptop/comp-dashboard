@@ -1,0 +1,5543 @@
+{
+ "schema_version": "1.0.0",
+ "markets": {
+  "ai": {
+   "label": "AI",
+   "definition": "AI-native companies: frontier labs, AI model developers, AI infrastructure & compute, AI hardware & silicon, applied-AI startups, and physical AI & robotics. Membership requires a reviewed cohort at medium or high confidence.",
+   "overall": {
+    "postings": 9952,
+    "employers": 149,
+    "with_posted_range": 5875,
+    "disclosure_coverage_pct": 59,
+    "usd_annual_eligible": 5539,
+    "eligible_employers": 110,
+    "posted_low": {
+     "n": 5539,
+     "min": 45000,
+     "p25": 152000,
+     "p50": 198000,
+     "p75": 245000,
+     "max": 850000
+    },
+    "posted_high": {
+     "n": 5539,
+     "min": 50000,
+     "p25": 220000,
+     "p50": 275000,
+     "p75": 350000,
+     "max": 1100000
+    },
+    "posted_midpoint": {
+     "n": 5539,
+     "min": 50000,
+     "p25": 190500,
+     "p50": 237500,
+     "p75": 298000,
+     "max": 975000
+    },
+    "company_balanced_midpoint_p50": 223375,
+    "top_employer": {
+     "company_id": "ashby:openai",
+     "postings": 637,
+     "share_pct": 12
+    },
+    "employer_hhi": 407,
+    "meets_display_rule": true,
+    "posted_window": {
+     "min": "2016-02-08",
+     "max": "2026-12-28"
+    }
+   },
+   "by_role_family": {
+    "ai_infrastructure_engineer": {
+     "postings": 240,
+     "employers": 50,
+     "with_posted_range": 158,
+     "disclosure_coverage_pct": 66,
+     "usd_annual_eligible": 151,
+     "eligible_employers": 32,
+     "posted_low": {
+      "n": 151,
+      "min": 100000,
+      "p25": 165000,
+      "p50": 200000,
+      "p75": 228500,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 151,
+      "min": 145000,
+      "p25": 265600,
+      "p50": 330000,
+      "p75": 400000,
+      "max": 850000
+     },
+     "posted_midpoint": {
+      "n": 151,
+      "min": 137500,
+      "p25": 228100,
+      "p50": 260000,
+      "p75": 300000,
+      "max": 675000
+     },
+     "company_balanced_midpoint_p50": 253250,
+     "top_employer": {
+      "company_id": "greenhouse_program:spacex",
+      "postings": 16,
+      "share_pct": 11
+     },
+     "employer_hhi": 541,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-01-16",
+      "max": "2026-12-22"
+     }
+    },
+    "applied_ai_engineer": {
+     "postings": 401,
+     "employers": 75,
+     "with_posted_range": 232,
+     "disclosure_coverage_pct": 58,
+     "usd_annual_eligible": 205,
+     "eligible_employers": 51,
+     "posted_low": {
+      "n": 205,
+      "min": 100000,
+      "p25": 180000,
+      "p50": 220000,
+      "p75": 250000,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 205,
+      "min": 175000,
+      "p25": 278000,
+      "p50": 320000,
+      "p75": 389000,
+      "max": 555000
+     },
+     "posted_midpoint": {
+      "n": 205,
+      "min": 137500,
+      "p25": 240000,
+      "p50": 277000,
+      "p75": 310000,
+      "max": 527500
+     },
+     "company_balanced_midpoint_p50": 255000,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 37,
+      "share_pct": 18
+     },
+     "employer_hhi": 733,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2022-04-08",
+      "max": "2026-12-23"
+     }
+    },
+    "business_operations": {
+     "postings": 1208,
+     "employers": 96,
+     "with_posted_range": 713,
+     "disclosure_coverage_pct": 59,
+     "usd_annual_eligible": 697,
+     "eligible_employers": 64,
+     "posted_low": {
+      "n": 697,
+      "min": 50000,
+      "p25": 140000,
+      "p50": 169000,
+      "p75": 213000,
+      "max": 485000
+     },
+     "posted_high": {
+      "n": 697,
+      "min": 60000,
+      "p25": 185000,
+      "p50": 235000,
+      "p75": 295000,
+      "max": 625000
+     },
+     "posted_midpoint": {
+      "n": 697,
+      "min": 55000,
+      "p25": 165000,
+      "p50": 210000,
+      "p75": 255500,
+      "max": 555000
+     },
+     "company_balanced_midpoint_p50": 187500,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 92,
+      "share_pct": 13
+     },
+     "employer_hhi": 648,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2016-02-08",
+      "max": "2026-12-24"
+     }
+    },
+    "clinical": {
+     "postings": 16,
+     "employers": 6,
+     "with_posted_range": 11,
+     "disclosure_coverage_pct": 69,
+     "usd_annual_eligible": 10,
+     "eligible_employers": 5,
+     "posted_low": {
+      "n": 10,
+      "min": 135000,
+      "p25": 152238,
+      "p50": 202000,
+      "p75": 247500,
+      "max": 337500
+     },
+     "posted_high": {
+      "n": 10,
+      "min": 143000,
+      "p25": 193250,
+      "p50": 248290,
+      "p75": 296250,
+      "max": 354000
+     },
+     "posted_midpoint": {
+      "n": 10,
+      "min": 139000,
+      "p25": 180961,
+      "p50": 222250,
+      "p75": 271250,
+      "max": 345750
+     },
+     "company_balanced_midpoint_p50": 220058,
+     "top_employer": {
+      "company_id": "greenhouse:isomorphiclabs",
+      "postings": 4,
+      "share_pct": 40
+     },
+     "employer_hhi": 2600,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-02-10",
+      "max": "2026-12-23"
+     }
+    },
+    "data_engineer": {
+     "postings": 84,
+     "employers": 47,
+     "with_posted_range": 55,
+     "disclosure_coverage_pct": 65,
+     "usd_annual_eligible": 54,
+     "eligible_employers": 31,
+     "posted_low": {
+      "n": 54,
+      "min": 140000,
+      "p25": 160000,
+      "p50": 180000,
+      "p75": 227720,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 54,
+      "min": 192000,
+      "p25": 250000,
+      "p50": 289500,
+      "p75": 379628,
+      "max": 850000
+     },
+     "posted_midpoint": {
+      "n": 54,
+      "min": 166750,
+      "p25": 203875,
+      "p50": 247000,
+      "p75": 299059,
+      "max": 675000
+     },
+     "company_balanced_midpoint_p50": 235250,
+     "top_employer": {
+      "company_id": "greenhouse_program:spacex",
+      "postings": 7,
+      "share_pct": 13
+     },
+     "employer_hhi": 487,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-09-26",
+      "max": "2026-12-23"
+     }
+    },
+    "data_scientist": {
+     "postings": 106,
+     "employers": 40,
+     "with_posted_range": 61,
+     "disclosure_coverage_pct": 58,
+     "usd_annual_eligible": 57,
+     "eligible_employers": 25,
+     "posted_low": {
+      "n": 57,
+      "min": 75000,
+      "p25": 152000,
+      "p50": 190000,
+      "p75": 250000,
+      "max": 401000
+     },
+     "posted_high": {
+      "n": 57,
+      "min": 110000,
+      "p25": 206000,
+      "p50": 240000,
+      "p75": 325000,
+      "max": 515000
+     },
+     "posted_midpoint": {
+      "n": 57,
+      "min": 92500,
+      "p25": 180000,
+      "p50": 218000,
+      "p75": 287500,
+      "max": 455500
+     },
+     "company_balanced_midpoint_p50": 210000,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 18,
+      "share_pct": 32
+     },
+     "employer_hhi": 1277,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2022-05-04",
+      "max": "2026-12-23"
+     }
+    },
+    "design": {
+     "postings": 97,
+     "employers": 50,
+     "with_posted_range": 60,
+     "disclosure_coverage_pct": 62,
+     "usd_annual_eligible": 54,
+     "eligible_employers": 28,
+     "posted_low": {
+      "n": 54,
+      "min": 120000,
+      "p25": 165625,
+      "p50": 187000,
+      "p75": 209250,
+      "max": 305000
+     },
+     "posted_high": {
+      "n": 54,
+      "min": 177100,
+      "p25": 221250,
+      "p50": 253150,
+      "p75": 296750,
+      "max": 485000
+     },
+     "posted_midpoint": {
+      "n": 54,
+      "min": 152950,
+      "p25": 200000,
+      "p50": 222500,
+      "p75": 249625,
+      "max": 386000
+     },
+     "company_balanced_midpoint_p50": 218500,
+     "top_employer": {
+      "company_id": "ashby:harvey",
+      "postings": 8,
+      "share_pct": 15
+     },
+     "employer_hhi": 597,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-07-17",
+      "max": "2026-12-24"
+     }
+    },
+    "developer_relations": {
+     "postings": 48,
+     "employers": 32,
+     "with_posted_range": 30,
+     "disclosure_coverage_pct": 63,
+     "usd_annual_eligible": 29,
+     "eligible_employers": 21,
+     "posted_low": {
+      "n": 29,
+      "min": 100000,
+      "p25": 180000,
+      "p50": 198000,
+      "p75": 245000,
+      "max": 405000
+     },
+     "posted_high": {
+      "n": 29,
+      "min": 200000,
+      "p25": 242000,
+      "p50": 280000,
+      "p75": 360000,
+      "max": 485000
+     },
+     "posted_midpoint": {
+      "n": 29,
+      "min": 150000,
+      "p25": 213750,
+      "p50": 231500,
+      "p75": 300000,
+      "max": 445000
+     },
+     "company_balanced_midpoint_p50": 225000,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 5,
+      "share_pct": 17
+     },
+     "employer_hhi": 678,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-09-04",
+      "max": "2026-12-17"
+     }
+    },
+    "forward_deployed_engineer": {
+     "postings": 254,
+     "employers": 61,
+     "with_posted_range": 115,
+     "disclosure_coverage_pct": 45,
+     "usd_annual_eligible": 101,
+     "eligible_employers": 37,
+     "posted_low": {
+      "n": 101,
+      "min": 112700,
+      "p25": 160000,
+      "p50": 185000,
+      "p75": 235000,
+      "max": 380000
+     },
+     "posted_high": {
+      "n": 101,
+      "min": 135000,
+      "p25": 250000,
+      "p50": 300000,
+      "p75": 325000,
+      "max": 445000
+     },
+     "posted_midpoint": {
+      "n": 101,
+      "min": 125000,
+      "p25": 210050,
+      "p50": 242500,
+      "p75": 280000,
+      "max": 396000
+     },
+     "company_balanced_midpoint_p50": 230000,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 22,
+      "share_pct": 22
+     },
+     "employer_hhi": 770,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-03-28",
+      "max": "2026-12-23"
+     }
+    },
+    "general_management": {
+     "postings": 6,
+     "employers": 4,
+     "with_posted_range": 6,
+     "disclosure_coverage_pct": 100,
+     "usd_annual_eligible": 6,
+     "eligible_employers": 4,
+     "posted_low": {
+      "n": 6,
+      "min": 150000,
+      "p25": 187500,
+      "p50": 313800,
+      "p75": 344400,
+      "max": 364000
+     },
+     "posted_high": {
+      "n": 6,
+      "min": 230000,
+      "p25": 286250,
+      "p50": 407750,
+      "p75": 435125,
+      "max": 450000
+     },
+     "posted_midpoint": {
+      "n": 6,
+      "min": 190000,
+      "p25": 236875,
+      "p50": 360775,
+      "p75": 393513,
+      "max": 402000
+     },
+     "company_balanced_midpoint_p50": 323750,
+     "top_employer": {
+      "company_id": "greenhouse:gleanwork",
+      "postings": 2,
+      "share_pct": 33
+     },
+     "employer_hhi": 2778,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-03-11",
+      "max": "2026-12-17"
+     }
+    },
+    "gtm_sales": {
+     "postings": 1486,
+     "employers": 125,
+     "with_posted_range": 832,
+     "disclosure_coverage_pct": 56,
+     "usd_annual_eligible": 758,
+     "eligible_employers": 87,
+     "posted_low": {
+      "n": 758,
+      "min": 60000,
+      "p25": 150460,
+      "p50": 211000,
+      "p75": 290000,
+      "max": 560000
+     },
+     "posted_high": {
+      "n": 758,
+      "min": 65000,
+      "p25": 200000,
+      "p50": 269000,
+      "p75": 350000,
+      "max": 700000
+     },
+     "posted_midpoint": {
+      "n": 758,
+      "min": 62500,
+      "p25": 187500,
+      "p50": 240000,
+      "p75": 315000,
+      "max": 625000
+     },
+     "company_balanced_midpoint_p50": 227000,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 101,
+      "share_pct": 13
+     },
+     "employer_hhi": 441,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-09-13",
+      "max": "2026-12-27"
+     }
+    },
+    "hardware_silicon_engineer": {
+     "postings": 549,
+     "employers": 36,
+     "with_posted_range": 342,
+     "disclosure_coverage_pct": 62,
+     "usd_annual_eligible": 336,
+     "eligible_employers": 23,
+     "posted_low": {
+      "n": 336,
+      "min": 90000,
+      "p25": 150000,
+      "p50": 180000,
+      "p75": 230000,
+      "max": 405000
+     },
+     "posted_high": {
+      "n": 336,
+      "min": 105000,
+      "p25": 225000,
+      "p50": 277250,
+      "p75": 375000,
+      "max": 510000
+     },
+     "posted_midpoint": {
+      "n": 336,
+      "min": 100000,
+      "p25": 195000,
+      "p50": 231500,
+      "p75": 300000,
+      "max": 450000
+     },
+     "company_balanced_midpoint_p50": 231250,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 47,
+      "share_pct": 14
+     },
+     "employer_hhi": 849,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-10-25",
+      "max": "2026-12-23"
+     }
+    },
+    "legal_finance": {
+     "postings": 693,
+     "employers": 81,
+     "with_posted_range": 436,
+     "disclosure_coverage_pct": 63,
+     "usd_annual_eligible": 423,
+     "eligible_employers": 53,
+     "posted_low": {
+      "n": 423,
+      "min": 45000,
+      "p25": 149000,
+      "p50": 198000,
+      "p75": 250000,
+      "max": 405000
+     },
+     "posted_high": {
+      "n": 423,
+      "min": 55000,
+      "p25": 200000,
+      "p50": 250000,
+      "p75": 320000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 423,
+      "min": 50000,
+      "p25": 173500,
+      "p50": 228000,
+      "p75": 285000,
+      "max": 445000
+     },
+     "company_balanced_midpoint_p50": 217313,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 73,
+      "share_pct": 17
+     },
+     "employer_hhi": 637,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-12-18",
+      "max": "2026-12-26"
+     }
+    },
+    "marketing": {
+     "postings": 484,
+     "employers": 104,
+     "with_posted_range": 295,
+     "disclosure_coverage_pct": 61,
+     "usd_annual_eligible": 286,
+     "eligible_employers": 68,
+     "posted_low": {
+      "n": 286,
+      "min": 89300,
+      "p25": 150000,
+      "p50": 175000,
+      "p75": 200000,
+      "max": 405000
+     },
+     "posted_high": {
+      "n": 286,
+      "min": 111600,
+      "p25": 198500,
+      "p50": 225000,
+      "p75": 260000,
+      "max": 485000
+     },
+     "posted_midpoint": {
+      "n": 286,
+      "min": 100450,
+      "p25": 173750,
+      "p50": 200000,
+      "p75": 230000,
+      "max": 445000
+     },
+     "company_balanced_midpoint_p50": 192500,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 23,
+      "share_pct": 8
+     },
+     "employer_hhi": 315,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-03-31",
+      "max": "2026-12-24"
+     }
+    },
+    "other": {
+     "postings": 301,
+     "employers": 67,
+     "with_posted_range": 146,
+     "disclosure_coverage_pct": 49,
+     "usd_annual_eligible": 132,
+     "eligible_employers": 40,
+     "posted_low": {
+      "n": 132,
+      "min": 70000,
+      "p25": 120000,
+      "p50": 173500,
+      "p75": 214250,
+      "max": 337500
+     },
+     "posted_high": {
+      "n": 132,
+      "min": 90000,
+      "p25": 179000,
+      "p50": 239000,
+      "p75": 291000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 132,
+      "min": 80000,
+      "p25": 152900,
+      "p50": 207150,
+      "p75": 250375,
+      "max": 378000
+     },
+     "company_balanced_midpoint_p50": 209375,
+     "top_employer": {
+      "company_id": "ashby:legora",
+      "postings": 17,
+      "share_pct": 13
+     },
+     "employer_hhi": 523,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2022-02-08",
+      "max": "2026-12-23"
+     }
+    },
+    "people_recruiting": {
+     "postings": 437,
+     "employers": 81,
+     "with_posted_range": 253,
+     "disclosure_coverage_pct": 58,
+     "usd_annual_eligible": 243,
+     "eligible_employers": 52,
+     "posted_low": {
+      "n": 243,
+      "min": 66300,
+      "p25": 125000,
+      "p50": 150000,
+      "p75": 180000,
+      "max": 405000
+     },
+     "posted_high": {
+      "n": 243,
+      "min": 75000,
+      "p25": 176500,
+      "p50": 200000,
+      "p75": 240000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 243,
+      "min": 70650,
+      "p25": 152500,
+      "p50": 180000,
+      "p75": 210000,
+      "max": 445000
+     },
+     "company_balanced_midpoint_p50": 180000,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 22,
+      "share_pct": 9
+     },
+     "employer_hhi": 368,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-08-01",
+      "max": "2026-12-25"
+     }
+    },
+    "product_manager": {
+     "postings": 274,
+     "employers": 77,
+     "with_posted_range": 182,
+     "disclosure_coverage_pct": 66,
+     "usd_annual_eligible": 159,
+     "eligible_employers": 53,
+     "posted_low": {
+      "n": 159,
+      "min": 100000,
+      "p25": 177500,
+      "p50": 200000,
+      "p75": 241750,
+      "max": 401000
+     },
+     "posted_high": {
+      "n": 159,
+      "min": 183900,
+      "p25": 267000,
+      "p50": 290000,
+      "p75": 333750,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 159,
+      "min": 165000,
+      "p25": 225000,
+      "p50": 245000,
+      "p75": 287500,
+      "max": 423000
+     },
+     "company_balanced_midpoint_p50": 240000,
+     "top_employer": {
+      "company_id": "greenhouse:gleanwork",
+      "postings": 13,
+      "share_pct": 8
+     },
+     "employer_hhi": 351,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-02-05",
+      "max": "2026-12-23"
+     }
+    },
+    "research_engineer": {
+     "postings": 192,
+     "employers": 60,
+     "with_posted_range": 119,
+     "disclosure_coverage_pct": 62,
+     "usd_annual_eligible": 108,
+     "eligible_employers": 38,
+     "posted_low": {
+      "n": 108,
+      "min": 100000,
+      "p25": 189250,
+      "p50": 218000,
+      "p75": 303750,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 108,
+      "min": 195000,
+      "p25": 290000,
+      "p50": 350000,
+      "p75": 500000,
+      "max": 850000
+     },
+     "posted_midpoint": {
+      "n": 108,
+      "min": 177500,
+      "p25": 248750,
+      "p50": 289175,
+      "p75": 378375,
+      "max": 675000
+     },
+     "company_balanced_midpoint_p50": 265000,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 25,
+      "share_pct": 23
+     },
+     "employer_hhi": 813,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-12-28",
+      "max": "2026-12-23"
+     }
+    },
+    "research_scientist": {
+     "postings": 269,
+     "employers": 56,
+     "with_posted_range": 137,
+     "disclosure_coverage_pct": 51,
+     "usd_annual_eligible": 125,
+     "eligible_employers": 31,
+     "posted_low": {
+      "n": 125,
+      "min": 114400,
+      "p25": 200000,
+      "p50": 250000,
+      "p75": 380000,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 125,
+      "min": 149500,
+      "p25": 325000,
+      "p50": 405000,
+      "p75": 500000,
+      "max": 850000
+     },
+     "posted_midpoint": {
+      "n": 125,
+      "min": 131950,
+      "p25": 255000,
+      "p50": 312500,
+      "p75": 440000,
+      "max": 675000
+     },
+     "company_balanced_midpoint_p50": 265000,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 44,
+      "share_pct": 35
+     },
+     "employer_hhi": 1617,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2021-05-13",
+      "max": "2026-12-23"
+     }
+    },
+    "security_engineer": {
+     "postings": 365,
+     "employers": 78,
+     "with_posted_range": 266,
+     "disclosure_coverage_pct": 73,
+     "usd_annual_eligible": 259,
+     "eligible_employers": 51,
+     "posted_low": {
+      "n": 259,
+      "min": 50000,
+      "p25": 182000,
+      "p50": 214200,
+      "p75": 266000,
+      "max": 485000
+     },
+     "posted_high": {
+      "n": 259,
+      "min": 50000,
+      "p25": 252000,
+      "p50": 300000,
+      "p75": 395000,
+      "max": 625000
+     },
+     "posted_midpoint": {
+      "n": 259,
+      "min": 50000,
+      "p25": 214850,
+      "p50": 262500,
+      "p75": 311000,
+      "max": 555000
+     },
+     "company_balanced_midpoint_p50": 252500,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 54,
+      "share_pct": 21
+     },
+     "employer_hhi": 819,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-09-04",
+      "max": "2026-12-23"
+     }
+    },
+    "skilled_trades_facilities": {
+     "postings": 126,
+     "employers": 19,
+     "with_posted_range": 24,
+     "disclosure_coverage_pct": 19,
+     "usd_annual_eligible": 24,
+     "eligible_employers": 10,
+     "posted_low": {
+      "n": 24,
+      "min": 65000,
+      "p25": 74750,
+      "p50": 110500,
+      "p75": 125000,
+      "max": 169000
+     },
+     "posted_high": {
+      "n": 24,
+      "min": 83000,
+      "p25": 92500,
+      "p50": 135000,
+      "p75": 162925,
+      "max": 350000
+     },
+     "posted_midpoint": {
+      "n": 24,
+      "min": 74000,
+      "p25": 83375,
+      "p50": 120500,
+      "p75": 144838,
+      "max": 250000
+     },
+     "company_balanced_midpoint_p50": 135725,
+     "top_employer": {
+      "company_id": "greenhouse:nebius",
+      "postings": 6,
+      "share_pct": 25
+     },
+     "employer_hhi": 1493,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-08-08",
+      "max": "2026-12-23"
+     }
+    },
+    "software_engineer": {
+     "postings": 1508,
+     "employers": 127,
+     "with_posted_range": 998,
+     "disclosure_coverage_pct": 66,
+     "usd_annual_eligible": 957,
+     "eligible_employers": 84,
+     "posted_low": {
+      "n": 957,
+      "min": 50000,
+      "p25": 179000,
+      "p50": 210000,
+      "p75": 266000,
+      "max": 850000
+     },
+     "posted_high": {
+      "n": 957,
+      "min": 93000,
+      "p25": 254000,
+      "p50": 325000,
+      "p75": 405000,
+      "max": 1100000
+     },
+     "posted_midpoint": {
+      "n": 957,
+      "min": 71500,
+      "p25": 220000,
+      "p50": 270000,
+      "p75": 325000,
+      "max": 975000
+     },
+     "company_balanced_midpoint_p50": 237250,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 147,
+      "share_pct": 15
+     },
+     "employer_hhi": 484,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2022-04-08",
+      "max": "2026-12-28"
+     }
+    },
+    "solutions_engineer": {
+     "postings": 808,
+     "employers": 94,
+     "with_posted_range": 404,
+     "disclosure_coverage_pct": 50,
+     "usd_annual_eligible": 365,
+     "eligible_employers": 61,
+     "posted_low": {
+      "n": 365,
+      "min": 55000,
+      "p25": 150000,
+      "p50": 190000,
+      "p75": 228000,
+      "max": 450000
+     },
+     "posted_high": {
+      "n": 365,
+      "min": 80000,
+      "p25": 217000,
+      "p50": 250000,
+      "p75": 300000,
+      "max": 535000
+     },
+     "posted_midpoint": {
+      "n": 365,
+      "min": 68500,
+      "p25": 187500,
+      "p50": 220000,
+      "p75": 270000,
+      "max": 475000
+     },
+     "company_balanced_midpoint_p50": 205000,
+     "top_employer": {
+      "company_id": "ashby:harvey",
+      "postings": 45,
+      "share_pct": 12
+     },
+     "employer_hhi": 544,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-01-28",
+      "max": "2026-12-27"
+     }
+    }
+   },
+   "by_cohort": {
+    "ai_hardware_silicon": {
+     "postings": 558,
+     "employers": 6,
+     "with_posted_range": 302,
+     "disclosure_coverage_pct": 54,
+     "usd_annual_eligible": 294,
+     "eligible_employers": 5,
+     "posted_low": {
+      "n": 294,
+      "min": 50000,
+      "p25": 100000,
+      "p50": 150000,
+      "p75": 200000,
+      "max": 324000
+     },
+     "posted_high": {
+      "n": 294,
+      "min": 60000,
+      "p25": 250000,
+      "p50": 321500,
+      "p75": 500000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 294,
+      "min": 55000,
+      "p25": 213125,
+      "p50": 250250,
+      "p75": 300000,
+      "max": 362000
+     },
+     "company_balanced_midpoint_p50": 250000,
+     "top_employer": {
+      "company_id": "greenhouse:tenstorrent",
+      "postings": 80,
+      "share_pct": 27
+     },
+     "employer_hhi": 2224,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-10-25",
+      "max": "2026-12-24"
+     }
+    },
+    "ai_infrastructure_compute": {
+     "postings": 2296,
+     "employers": 37,
+     "with_posted_range": 1480,
+     "disclosure_coverage_pct": 64,
+     "usd_annual_eligible": 1430,
+     "eligible_employers": 27,
+     "posted_low": {
+      "n": 1430,
+      "min": 50000,
+      "p25": 150000,
+      "p50": 180000,
+      "p75": 208000,
+      "max": 410000
+     },
+     "posted_high": {
+      "n": 1430,
+      "min": 50000,
+      "p25": 204000,
+      "p50": 250000,
+      "p75": 300000,
+      "max": 590000
+     },
+     "posted_midpoint": {
+      "n": 1430,
+      "min": 50000,
+      "p25": 180000,
+      "p50": 215000,
+      "p75": 251500,
+      "max": 494500
+     },
+     "company_balanced_midpoint_p50": 225000,
+     "top_employer": {
+      "company_id": "greenhouse:coreweave",
+      "postings": 303,
+      "share_pct": 21
+     },
+     "employer_hhi": 969,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-01-16",
+      "max": "2026-12-27"
+     }
+    },
+    "ai_model_developer": {
+     "postings": 519,
+     "employers": 25,
+     "with_posted_range": 198,
+     "disclosure_coverage_pct": 38,
+     "usd_annual_eligible": 194,
+     "eligible_employers": 14,
+     "posted_low": {
+      "n": 194,
+      "min": 90000,
+      "p25": 160000,
+      "p50": 200000,
+      "p75": 228960,
+      "max": 400000
+     },
+     "posted_high": {
+      "n": 194,
+      "min": 110000,
+      "p25": 220000,
+      "p50": 277000,
+      "p75": 350000,
+      "max": 600000
+     },
+     "posted_midpoint": {
+      "n": 194,
+      "min": 105000,
+      "p25": 194625,
+      "p50": 241750,
+      "p75": 290000,
+      "max": 500000
+     },
+     "company_balanced_midpoint_p50": 235188,
+     "top_employer": {
+      "company_id": "ashby:suno",
+      "postings": 43,
+      "share_pct": 22
+     },
+     "employer_hhi": 1331,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2022-02-08",
+      "max": "2026-12-24"
+     }
+    },
+    "applied_ai": {
+     "postings": 3089,
+     "employers": 65,
+     "with_posted_range": 1767,
+     "disclosure_coverage_pct": 57,
+     "usd_annual_eligible": 1594,
+     "eligible_employers": 53,
+     "posted_low": {
+      "n": 1594,
+      "min": 45000,
+      "p25": 150000,
+      "p50": 180000,
+      "p75": 220000,
+      "max": 470000
+     },
+     "posted_high": {
+      "n": 1594,
+      "min": 55000,
+      "p25": 200000,
+      "p50": 250000,
+      "p75": 315000,
+      "max": 550000
+     },
+     "posted_midpoint": {
+      "n": 1594,
+      "min": 50000,
+      "p25": 175125,
+      "p50": 222500,
+      "p75": 270000,
+      "max": 495000
+     },
+     "company_balanced_midpoint_p50": 215000,
+     "top_employer": {
+      "company_id": "ashby:harvey",
+      "postings": 211,
+      "share_pct": 13
+     },
+     "employer_hhi": 547,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2022-04-08",
+      "max": "2026-12-27"
+     }
+    },
+    "frontier_lab": {
+     "postings": 2620,
+     "employers": 7,
+     "with_posted_range": 1597,
+     "disclosure_coverage_pct": 61,
+     "usd_annual_eligible": 1504,
+     "eligible_employers": 5,
+     "posted_low": {
+      "n": 1504,
+      "min": 65000,
+      "p25": 202250,
+      "p50": 260000,
+      "p75": 320000,
+      "max": 850000
+     },
+     "posted_high": {
+      "n": 1504,
+      "min": 84000,
+      "p25": 273750,
+      "p50": 335000,
+      "p75": 445000,
+      "max": 1100000
+     },
+     "posted_midpoint": {
+      "n": 1504,
+      "min": 77000,
+      "p25": 242500,
+      "p50": 298750,
+      "p75": 366000,
+      "max": 975000
+     },
+     "company_balanced_midpoint_p50": 307500,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 637,
+      "share_pct": 42
+     },
+     "employer_hhi": 3573,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-05-25",
+      "max": "2026-12-26"
+     }
+    },
+    "physical_ai_robotics": {
+     "postings": 870,
+     "employers": 9,
+     "with_posted_range": 531,
+     "disclosure_coverage_pct": 61,
+     "usd_annual_eligible": 523,
+     "eligible_employers": 6,
+     "posted_low": {
+      "n": 523,
+      "min": 58000,
+      "p25": 148000,
+      "p50": 181000,
+      "p75": 213000,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 523,
+      "min": 82000,
+      "p25": 204000,
+      "p50": 250000,
+      "p75": 295000,
+      "max": 600000
+     },
+     "posted_midpoint": {
+      "n": 523,
+      "min": 72500,
+      "p25": 177500,
+      "p50": 214500,
+      "p75": 251113,
+      "max": 550000
+     },
+     "company_balanced_midpoint_p50": 202500,
+     "top_employer": {
+      "company_id": "lever:zoox",
+      "postings": 240,
+      "share_pct": 46
+     },
+     "employer_hhi": 2903,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2016-02-08",
+      "max": "2026-12-28"
+     }
+    }
+   },
+   "by_level": {
+    "director": {
+     "postings": 382,
+     "employers": 61,
+     "with_posted_range": 219,
+     "disclosure_coverage_pct": 57,
+     "usd_annual_eligible": 205,
+     "eligible_employers": 47,
+     "posted_low": {
+      "n": 205,
+      "min": 100000,
+      "p25": 200000,
+      "p50": 238000,
+      "p75": 298000,
+      "max": 450000
+     },
+     "posted_high": {
+      "n": 205,
+      "min": 160000,
+      "p25": 264000,
+      "p50": 310000,
+      "p75": 369000,
+      "max": 560000
+     },
+     "posted_midpoint": {
+      "n": 205,
+      "min": 140000,
+      "p25": 235000,
+      "p50": 272500,
+      "p75": 328500,
+      "max": 475000
+     },
+     "company_balanced_midpoint_p50": 272500,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 16,
+      "share_pct": 8
+     },
+     "employer_hhi": 377,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-09-19",
+      "max": "2026-12-28"
+     }
+    },
+    "executive": {
+     "postings": 88,
+     "employers": 32,
+     "with_posted_range": 40,
+     "disclosure_coverage_pct": 45,
+     "usd_annual_eligible": 38,
+     "eligible_employers": 17,
+     "posted_low": {
+      "n": 38,
+      "min": 104000,
+      "p25": 172500,
+      "p50": 275000,
+      "p75": 372250,
+      "max": 560000
+     },
+     "posted_high": {
+      "n": 38,
+      "min": 145000,
+      "p25": 233000,
+      "p50": 330000,
+      "p75": 450000,
+      "max": 675000
+     },
+     "posted_midpoint": {
+      "n": 38,
+      "min": 124500,
+      "p25": 200875,
+      "p50": 299500,
+      "p75": 409875,
+      "max": 617500
+     },
+     "company_balanced_midpoint_p50": 294500,
+     "top_employer": {
+      "company_id": "greenhouse:coreweave",
+      "postings": 6,
+      "share_pct": 16
+     },
+     "employer_hhi": 803,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-06-20",
+      "max": "2026-12-23"
+     }
+    },
+    "head_of": {
+     "postings": 203,
+     "employers": 70,
+     "with_posted_range": 125,
+     "disclosure_coverage_pct": 62,
+     "usd_annual_eligible": 121,
+     "eligible_employers": 46,
+     "posted_low": {
+      "n": 121,
+      "min": 150000,
+      "p25": 220000,
+      "p50": 265000,
+      "p75": 313000,
+      "max": 550000
+     },
+     "posted_high": {
+      "n": 121,
+      "min": 225000,
+      "p25": 285000,
+      "p50": 340000,
+      "p75": 385000,
+      "max": 700000
+     },
+     "posted_midpoint": {
+      "n": 121,
+      "min": 190000,
+      "p25": 255000,
+      "p50": 300000,
+      "p75": 350000,
+      "max": 625000
+     },
+     "company_balanced_midpoint_p50": 283750,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 15,
+      "share_pct": 12
+     },
+     "employer_hhi": 488,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-08-01",
+      "max": "2026-12-24"
+     }
+    },
+    "intern": {
+     "postings": 131,
+     "employers": 40,
+     "with_posted_range": 18,
+     "disclosure_coverage_pct": 14,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2023-11-09",
+      "max": "2026-12-23"
+     }
+    },
+    "junior": {
+     "postings": 144,
+     "employers": 48,
+     "with_posted_range": 75,
+     "disclosure_coverage_pct": 52,
+     "usd_annual_eligible": 70,
+     "eligible_employers": 29,
+     "posted_low": {
+      "n": 70,
+      "min": 70000,
+      "p25": 99250,
+      "p50": 120000,
+      "p75": 147200,
+      "max": 320000
+     },
+     "posted_high": {
+      "n": 70,
+      "min": 70000,
+      "p25": 122000,
+      "p50": 152500,
+      "p75": 196650,
+      "max": 405000
+     },
+     "posted_midpoint": {
+      "n": 70,
+      "min": 70000,
+      "p25": 112875,
+      "p50": 137000,
+      "p75": 165413,
+      "max": 362500
+     },
+     "company_balanced_midpoint_p50": 139000,
+     "top_employer": {
+      "company_id": "greenhouse:sambanovasystems",
+      "postings": 9,
+      "share_pct": 13
+     },
+     "employer_hhi": 633,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-03-11",
+      "max": "2026-12-23"
+     }
+    },
+    "lead": {
+     "postings": 656,
+     "employers": 101,
+     "with_posted_range": 425,
+     "disclosure_coverage_pct": 65,
+     "usd_annual_eligible": 410,
+     "eligible_employers": 70,
+     "posted_low": {
+      "n": 410,
+      "min": 75000,
+      "p25": 160000,
+      "p50": 200000,
+      "p75": 245000,
+      "max": 405000
+     },
+     "posted_high": {
+      "n": 410,
+      "min": 102000,
+      "p25": 225000,
+      "p50": 260000,
+      "p75": 315000,
+      "max": 600000
+     },
+     "posted_midpoint": {
+      "n": 410,
+      "min": 92500,
+      "p25": 192500,
+      "p50": 233750,
+      "p75": 284500,
+      "max": 500000
+     },
+     "company_balanced_midpoint_p50": 214375,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 69,
+      "share_pct": 17
+     },
+     "employer_hhi": 602,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-02-11",
+      "max": "2026-12-26"
+     }
+    },
+    "manager": {
+     "postings": 1856,
+     "employers": 112,
+     "with_posted_range": 1201,
+     "disclosure_coverage_pct": 65,
+     "usd_annual_eligible": 1160,
+     "eligible_employers": 80,
+     "posted_low": {
+      "n": 1160,
+      "min": 65000,
+      "p25": 150000,
+      "p50": 185500,
+      "p75": 239000,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 1160,
+      "min": 90000,
+      "p25": 202750,
+      "p50": 250000,
+      "p75": 320000,
+      "max": 850000
+     },
+     "posted_midpoint": {
+      "n": 1160,
+      "min": 83500,
+      "p25": 180000,
+      "p50": 222500,
+      "p75": 280500,
+      "max": 627500
+     },
+     "company_balanced_midpoint_p50": 201875,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 144,
+      "share_pct": 12
+     },
+     "employer_hhi": 470,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-03-25",
+      "max": "2026-12-27"
+     }
+    },
+    "principal": {
+     "postings": 91,
+     "employers": 27,
+     "with_posted_range": 64,
+     "disclosure_coverage_pct": 70,
+     "usd_annual_eligible": 62,
+     "eligible_employers": 20,
+     "posted_low": {
+      "n": 62,
+      "min": 100000,
+      "p25": 182500,
+      "p50": 220000,
+      "p75": 340000,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 62,
+      "min": 206000,
+      "p25": 256250,
+      "p50": 303000,
+      "p75": 452500,
+      "max": 625000
+     },
+     "posted_midpoint": {
+      "n": 62,
+      "min": 169000,
+      "p25": 231000,
+      "p50": 260000,
+      "p75": 401275,
+      "max": 555000
+     },
+     "company_balanced_midpoint_p50": 262500,
+     "top_employer": {
+      "company_id": "greenhouse:sambanovasystems",
+      "postings": 16,
+      "share_pct": 26
+     },
+     "employer_hhi": 1243,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2025-07-28",
+      "max": "2026-12-23"
+     }
+    },
+    "senior": {
+     "postings": 984,
+     "employers": 102,
+     "with_posted_range": 614,
+     "disclosure_coverage_pct": 62,
+     "usd_annual_eligible": 589,
+     "eligible_employers": 68,
+     "posted_low": {
+      "n": 589,
+      "min": 50000,
+      "p25": 152000,
+      "p50": 180000,
+      "p75": 200000,
+      "max": 330000
+     },
+     "posted_high": {
+      "n": 589,
+      "min": 50000,
+      "p25": 210000,
+      "p50": 242000,
+      "p75": 280000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 589,
+      "min": 50000,
+      "p25": 183500,
+      "p50": 211000,
+      "p75": 245000,
+      "max": 402500
+     },
+     "company_balanced_midpoint_p50": 208775,
+     "top_employer": {
+      "company_id": "greenhouse:coreweave",
+      "postings": 98,
+      "share_pct": 17
+     },
+     "employer_hhi": 621,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2024-04-25",
+      "max": "2026-12-27"
+     }
+    },
+    "staff": {
+     "postings": 551,
+     "employers": 62,
+     "with_posted_range": 378,
+     "disclosure_coverage_pct": 69,
+     "usd_annual_eligible": 369,
+     "eligible_employers": 45,
+     "posted_low": {
+      "n": 369,
+      "min": 100000,
+      "p25": 200000,
+      "p50": 231000,
+      "p75": 320000,
+      "max": 500000
+     },
+     "posted_high": {
+      "n": 369,
+      "min": 177000,
+      "p25": 282000,
+      "p50": 340000,
+      "p75": 465000,
+      "max": 850000
+     },
+     "posted_midpoint": {
+      "n": 369,
+      "min": 138500,
+      "p25": 249000,
+      "p50": 285500,
+      "p75": 362500,
+      "max": 675000
+     },
+     "company_balanced_midpoint_p50": 255000,
+     "top_employer": {
+      "company_id": "greenhouse:anthropic",
+      "postings": 93,
+      "share_pct": 25
+     },
+     "employer_hhi": 954,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2023-02-11",
+      "max": "2026-12-23"
+     }
+    },
+    "unspecified": {
+     "postings": 4866,
+     "employers": 146,
+     "with_posted_range": 2716,
+     "disclosure_coverage_pct": 56,
+     "usd_annual_eligible": 2515,
+     "eligible_employers": 105,
+     "posted_low": {
+      "n": 2515,
+      "min": 45000,
+      "p25": 150000,
+      "p50": 190000,
+      "p75": 240000,
+      "max": 850000
+     },
+     "posted_high": {
+      "n": 2515,
+      "min": 55000,
+      "p25": 220000,
+      "p50": 285000,
+      "p75": 365000,
+      "max": 1100000
+     },
+     "posted_midpoint": {
+      "n": 2515,
+      "min": 50000,
+      "p25": 187500,
+      "p50": 242500,
+      "p75": 300000,
+      "max": 975000
+     },
+     "company_balanced_midpoint_p50": 225000,
+     "top_employer": {
+      "company_id": "ashby:openai",
+      "postings": 401,
+      "share_pct": 16
+     },
+     "employer_hhi": 510,
+     "meets_display_rule": true,
+     "posted_window": {
+      "min": "2016-02-08",
+      "max": "2026-12-27"
+     }
+    }
+   },
+   "companies": [
+    {
+     "company_id": "ashby:openai",
+     "company": "OpenAI",
+     "cohort": "frontier_lab",
+     "open_postings": 876,
+     "usd_annual_eligible": 637,
+     "share_of_market_eligible_pct": 12,
+     "posted_low_p50": 257000,
+     "posted_high_p50": 378000,
+     "posted_midpoint_p50": 307500,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "greenhouse:anthropic",
+     "company": "Anthropic",
+     "cohort": "frontier_lab",
+     "open_postings": 736,
+     "usd_annual_eligible": 587,
+     "share_of_market_eligible_pct": 11,
+     "posted_low_p50": 300000,
+     "posted_high_p50": 380000,
+     "posted_midpoint_p50": 345000,
+     "top_role_families": [
+      "gtm_sales",
+      "business_operations",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "greenhouse:coreweave",
+     "company": "CoreWeave",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 332,
+     "usd_annual_eligible": 303,
+     "share_of_market_eligible_pct": 5,
+     "posted_low_p50": 157000,
+     "posted_high_p50": 210000,
+     "posted_midpoint_p50": 183500,
+     "top_role_families": [
+      "business_operations",
+      "software_engineer",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "lever:zoox",
+     "company": "Zoox",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 284,
+     "usd_annual_eligible": 240,
+     "share_of_market_eligible_pct": 4,
+     "posted_low_p50": 193000,
+     "posted_high_p50": 255000,
+     "posted_midpoint_p50": 223750,
+     "top_role_families": [
+      "business_operations",
+      "software_engineer",
+      "hardware_silicon_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse_program:spacex",
+     "company": "SpaceX Super Intelligence",
+     "cohort": "frontier_lab",
+     "open_postings": 407,
+     "usd_annual_eligible": 237,
+     "share_of_market_eligible_pct": 4,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 230375,
+     "posted_midpoint_p50": 205000,
+     "top_role_families": [
+      "business_operations",
+      "software_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:fluidstack",
+     "company": "FluidStack",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 214,
+     "usd_annual_eligible": 211,
+     "share_of_market_eligible_pct": 4,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 257000,
+     "posted_midpoint_p50": 219000,
+     "top_role_families": [
+      "business_operations",
+      "hardware_silicon_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:harvey",
+     "company": "Harvey",
+     "cohort": "applied_ai",
+     "open_postings": 328,
+     "usd_annual_eligible": 211,
+     "share_of_market_eligible_pct": 4,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 240000,
+     "top_role_families": [
+      "solutions_engineer",
+      "gtm_sales",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:legora",
+     "company": "Legora",
+     "cohort": "applied_ai",
+     "open_postings": 324,
+     "usd_annual_eligible": 142,
+     "share_of_market_eligible_pct": 3,
+     "posted_low_p50": 174540,
+     "posted_high_p50": 227000,
+     "posted_midpoint_p50": 198975,
+     "top_role_families": [
+      "solutions_engineer",
+      "gtm_sales",
+      "other"
+     ]
+    },
+    {
+     "company_id": "ashby:perplexity",
+     "company": "Perplexity",
+     "cohort": "applied_ai",
+     "open_postings": 153,
+     "usd_annual_eligible": 129,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 210000,
+     "posted_high_p50": 320000,
+     "posted_midpoint_p50": 260000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:lambda",
+     "company": "Lambda",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 116,
+     "usd_annual_eligible": 114,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 228000,
+     "posted_high_p50": 335000,
+     "posted_midpoint_p50": 281000,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:baseten",
+     "company": "Baseten",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 118,
+     "usd_annual_eligible": 111,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 290000,
+     "posted_midpoint_p50": 247500,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:1x",
+     "company": "1X",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 144,
+     "usd_annual_eligible": 109,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 160000,
+     "posted_high_p50": 220000,
+     "posted_midpoint_p50": 187500,
+     "top_role_families": [
+      "hardware_silicon_engineer",
+      "skilled_trades_facilities",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:sierra",
+     "company": "Sierra",
+     "cohort": "applied_ai",
+     "open_postings": 195,
+     "usd_annual_eligible": 104,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 222500,
+     "posted_high_p50": 290000,
+     "posted_midpoint_p50": 258750,
+     "top_role_families": [
+      "gtm_sales",
+      "product_manager",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:gleanwork",
+     "company": "Glean",
+     "cohort": "applied_ai",
+     "open_postings": 111,
+     "usd_annual_eligible": 90,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 226250,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "ashby:mercor",
+     "company": "Mercor",
+     "cohort": "applied_ai",
+     "open_postings": 97,
+     "usd_annual_eligible": 90,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 177500,
+     "posted_high_p50": 375000,
+     "posted_midpoint_p50": 282500,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:fireworks",
+     "company": "Fireworks AI",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 101,
+     "usd_annual_eligible": 85,
+     "share_of_market_eligible_pct": 2,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 245000,
+     "top_role_families": [
+      "gtm_sales",
+      "legal_finance",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:tenstorrent",
+     "company": "Tenstorrent",
+     "cohort": "ai_hardware_silicon",
+     "open_postings": 139,
+     "usd_annual_eligible": 80,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 100000,
+     "posted_high_p50": 500000,
+     "posted_midpoint_p50": 300000,
+     "top_role_families": [
+      "software_engineer",
+      "hardware_silicon_engineer",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:langchain",
+     "company": "LangChain",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 100,
+     "usd_annual_eligible": 79,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 240000,
+     "posted_midpoint_p50": 215000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:nebius",
+     "company": "Nebius",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 315,
+     "usd_annual_eligible": 78,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 147200,
+     "posted_high_p50": 222100,
+     "posted_midpoint_p50": 175000,
+     "top_role_families": [
+      "business_operations",
+      "software_engineer",
+      "hardware_silicon_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:serval",
+     "company": "Serval",
+     "cohort": "applied_ai",
+     "open_postings": 78,
+     "usd_annual_eligible": 72,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 262500,
+     "posted_midpoint_p50": 250000,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:etched",
+     "company": "Etched",
+     "cohort": "ai_hardware_silicon",
+     "open_postings": 129,
+     "usd_annual_eligible": 71,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 350000,
+     "posted_midpoint_p50": 250000,
+     "top_role_families": [
+      "hardware_silicon_engineer",
+      "software_engineer",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:decagon",
+     "company": "Decagon",
+     "cohort": "applied_ai",
+     "open_postings": 87,
+     "usd_annual_eligible": 70,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 307500,
+     "posted_midpoint_p50": 272500,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "greenhouse:sambanovasystems",
+     "company": "SambaNova",
+     "cohort": "ai_hardware_silicon",
+     "open_postings": 98,
+     "usd_annual_eligible": 70,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 217500,
+     "top_role_families": [
+      "software_engineer",
+      "hardware_silicon_engineer",
+      "ai_infrastructure_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:profound",
+     "company": "Profound",
+     "cohort": "applied_ai",
+     "open_postings": 121,
+     "usd_annual_eligible": 68,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 140000,
+     "posted_high_p50": 200000,
+     "posted_midpoint_p50": 175000,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:modal",
+     "company": "Modal",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 73,
+     "usd_annual_eligible": 66,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 272500,
+     "posted_midpoint_p50": 235000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:rogo",
+     "company": "Rogo",
+     "cohort": "applied_ai",
+     "open_postings": 99,
+     "usd_annual_eligible": 63,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 170000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 195000,
+     "top_role_families": [
+      "gtm_sales",
+      "legal_finance",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:wayve",
+     "company": "Wayve",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 136,
+     "usd_annual_eligible": 63,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 275000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 285500,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:figureai",
+     "company": "Figure AI",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 116,
+     "usd_annual_eligible": 58,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 200000,
+     "top_role_families": [
+      "business_operations",
+      "gtm_sales",
+      "hardware_silicon_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:exa",
+     "company": "Exa",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 68,
+     "usd_annual_eligible": 54,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 280000,
+     "posted_midpoint_p50": 230000,
+     "top_role_families": [
+      "marketing",
+      "software_engineer",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:togetherai",
+     "company": "Together AI",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 81,
+     "usd_annual_eligible": 53,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 235000,
+     "top_role_families": [
+      "ai_infrastructure_engineer",
+      "solutions_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:agilityrobotics",
+     "company": "Agility Robotics",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 55,
+     "usd_annual_eligible": 51,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 149000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 185500,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "hardware_silicon_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:commure",
+     "company": "Commure",
+     "cohort": "applied_ai",
+     "open_postings": 64,
+     "usd_annual_eligible": 49,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 170000,
+     "posted_high_p50": 220000,
+     "posted_midpoint_p50": 195000,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:cerebras",
+     "company": "Cerebras",
+     "cohort": "ai_hardware_silicon",
+     "open_postings": 106,
+     "usd_annual_eligible": 47,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 187000,
+     "posted_high_p50": 240000,
+     "posted_midpoint_p50": 212500,
+     "top_role_families": [
+      "hardware_silicon_engineer",
+      "ai_infrastructure_engineer",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:suno",
+     "company": "Suno",
+     "cohort": "ai_model_developer",
+     "open_postings": 44,
+     "usd_annual_eligible": 43,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 228000,
+     "posted_high_p50": 330000,
+     "posted_midpoint_p50": 280000,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:cohere",
+     "company": "Cohere",
+     "cohort": "frontier_lab",
+     "open_postings": 141,
+     "usd_annual_eligible": 42,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 152500,
+     "posted_high_p50": 242000,
+     "posted_midpoint_p50": 198500,
+     "top_role_families": [
+      "gtm_sales",
+      "business_operations",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:parallel",
+     "company": "Parallel",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 42,
+     "usd_annual_eligible": 41,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 225000,
+     "top_role_families": [
+      "software_engineer",
+      "legal_finance",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:abridge",
+     "company": "Abridge",
+     "cohort": "applied_ai",
+     "open_postings": 37,
+     "usd_annual_eligible": 36,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 191500,
+     "posted_high_p50": 251000,
+     "posted_midpoint_p50": 223250,
+     "top_role_families": [
+      "business_operations",
+      "gtm_sales",
+      "other"
+     ]
+    },
+    {
+     "company_id": "ashby:afterquery",
+     "company": "AfterQuery",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 41,
+     "usd_annual_eligible": 36,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 188750,
+     "top_role_families": [
+      "business_operations",
+      "gtm_sales",
+      "research_scientist"
+     ]
+    },
+    {
+     "company_id": "ashby:higgsfieldai",
+     "company": "Higgsfield AI",
+     "cohort": "ai_model_developer",
+     "open_postings": 94,
+     "usd_annual_eligible": 36,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 267500,
+     "posted_midpoint_p50": 238750,
+     "top_role_families": [
+      "gtm_sales",
+      "legal_finance",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "greenhouse:snorkelai",
+     "company": "Snorkel",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 40,
+     "usd_annual_eligible": 34,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 196000,
+     "posted_high_p50": 312500,
+     "posted_midpoint_p50": 260000,
+     "top_role_families": [
+      "software_engineer",
+      "research_scientist",
+      "people_recruiting"
+     ]
+    },
+    {
+     "company_id": "ashby:writer",
+     "company": "Writer",
+     "cohort": "applied_ai",
+     "open_postings": 46,
+     "usd_annual_eligible": 32,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 146600,
+     "posted_high_p50": 233500,
+     "posted_midpoint_p50": 191525,
+     "top_role_families": [
+      "solutions_engineer",
+      "gtm_sales",
+      "other"
+     ]
+    },
+    {
+     "company_id": "ashby:assorthealth",
+     "company": "Assort Health",
+     "cohort": "applied_ai",
+     "open_postings": 31,
+     "usd_annual_eligible": 31,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 190000,
+     "posted_high_p50": 240000,
+     "posted_midpoint_p50": 215000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:campfire",
+     "company": "Campfire",
+     "cohort": "applied_ai",
+     "open_postings": 41,
+     "usd_annual_eligible": 31,
+     "share_of_market_eligible_pct": 1,
+     "posted_low_p50": 160000,
+     "posted_high_p50": 220000,
+     "posted_midpoint_p50": 195000,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:deepgram",
+     "company": "Deepgram",
+     "cohort": "ai_model_developer",
+     "open_postings": 36,
+     "usd_annual_eligible": 27,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 275000,
+     "posted_midpoint_p50": 237500,
+     "top_role_families": [
+      "gtm_sales",
+      "applied_ai_engineer",
+      "research_scientist"
+     ]
+    },
+    {
+     "company_id": "ashby:normalcomputing",
+     "company": "Normal Computing",
+     "cohort": "ai_hardware_silicon",
+     "open_postings": 32,
+     "usd_annual_eligible": 26,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 302223,
+     "posted_midpoint_p50": 259206,
+     "top_role_families": [
+      "hardware_silicon_engineer",
+      "software_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:openrouter",
+     "company": "OpenRouter",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 29,
+     "usd_annual_eligible": 26,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 215000,
+     "posted_high_p50": 285000,
+     "posted_midpoint_p50": 250000,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:livekit",
+     "company": "LiveKit",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 29,
+     "usd_annual_eligible": 24,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 156000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 217000,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:replit",
+     "company": "Replit",
+     "cohort": "applied_ai",
+     "open_postings": 31,
+     "usd_annual_eligible": 24,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 235000,
+     "posted_high_p50": 322500,
+     "posted_midpoint_p50": 278750,
+     "top_role_families": [
+      "software_engineer",
+      "security_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:crosby",
+     "company": "Crosby",
+     "cohort": "applied_ai",
+     "open_postings": 24,
+     "usd_annual_eligible": 23,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 200000,
+     "top_role_families": [
+      "business_operations",
+      "legal_finance",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:doctronic",
+     "company": "Doctronic",
+     "cohort": "applied_ai",
+     "open_postings": 23,
+     "usd_annual_eligible": 22,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 275000,
+     "posted_midpoint_p50": 243750,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "research_scientist"
+     ]
+    },
+    {
+     "company_id": "ashby:gimlet",
+     "company": "Gimlet Labs",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 22,
+     "usd_annual_eligible": 22,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 237500,
+     "posted_midpoint_p50": 205000,
+     "top_role_families": [
+      "business_operations",
+      "ai_infrastructure_engineer",
+      "skilled_trades_facilities"
+     ]
+    },
+    {
+     "company_id": "greenhouse:cresta",
+     "company": "Cresta",
+     "cohort": "applied_ai",
+     "open_postings": 57,
+     "usd_annual_eligible": 20,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 205000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 237500,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "forward_deployed_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:assemblyai",
+     "company": "AssemblyAI",
+     "cohort": "ai_model_developer",
+     "open_postings": 22,
+     "usd_annual_eligible": 19,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 230000,
+     "posted_midpoint_p50": 205000,
+     "top_role_families": [
+      "gtm_sales",
+      "forward_deployed_engineer",
+      "research_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:cartesia",
+     "company": "Cartesia",
+     "cohort": "ai_model_developer",
+     "open_postings": 22,
+     "usd_annual_eligible": 19,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 245000,
+     "top_role_families": [
+      "research_scientist",
+      "gtm_sales",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:anyscale",
+     "company": "Anyscale",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 21,
+     "usd_annual_eligible": 18,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 212500,
+     "posted_high_p50": 242500,
+     "posted_midpoint_p50": 223750,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "security_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:pallet",
+     "company": "Pallet",
+     "cohort": "applied_ai",
+     "open_postings": 22,
+     "usd_annual_eligible": 18,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 157500,
+     "posted_high_p50": 242500,
+     "posted_midpoint_p50": 197500,
+     "top_role_families": [
+      "solutions_engineer",
+      "software_engineer",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "ashby:warp",
+     "company": "Warp",
+     "cohort": "applied_ai",
+     "open_postings": 18,
+     "usd_annual_eligible": 18,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 145000,
+     "posted_high_p50": 200000,
+     "posted_midpoint_p50": 175000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:town",
+     "company": "Town",
+     "cohort": "applied_ai",
+     "open_postings": 17,
+     "usd_annual_eligible": 17,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 225000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 262500,
+     "top_role_families": [
+      "software_engineer",
+      "security_engineer",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:ambiencehealthcare",
+     "company": "Ambience",
+     "cohort": "applied_ai",
+     "open_postings": 18,
+     "usd_annual_eligible": 16,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 186250,
+     "posted_high_p50": 245000,
+     "posted_midpoint_p50": 220750,
+     "top_role_families": [
+      "business_operations",
+      "gtm_sales",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:inferact",
+     "company": "Inferact",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 38,
+     "usd_annual_eligible": 15,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 400000,
+     "posted_midpoint_p50": 300000,
+     "top_role_families": [
+      "ai_infrastructure_engineer",
+      "software_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:luminai",
+     "company": "LuminAI",
+     "cohort": "applied_ai",
+     "open_postings": 15,
+     "usd_annual_eligible": 15,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 170000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 210000,
+     "top_role_families": [
+      "software_engineer",
+      "applied_ai_engineer",
+      "forward_deployed_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:doss",
+     "company": "DOSS",
+     "cohort": "applied_ai",
+     "open_postings": 15,
+     "usd_annual_eligible": 14,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 220000,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "greenhouse:descript",
+     "company": "Descript",
+     "cohort": "applied_ai",
+     "open_postings": 14,
+     "usd_annual_eligible": 14,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 166500,
+     "posted_high_p50": 191500,
+     "posted_midpoint_p50": 181500,
+     "top_role_families": [
+      "marketing",
+      "gtm_sales",
+      "people_recruiting"
+     ]
+    },
+    {
+     "company_id": "ashby:salient",
+     "company": "Salient",
+     "cohort": "applied_ai",
+     "open_postings": 14,
+     "usd_annual_eligible": 14,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 290000,
+     "posted_midpoint_p50": 240000,
+     "top_role_families": [
+      "software_engineer",
+      "product_manager",
+      "people_recruiting"
+     ]
+    },
+    {
+     "company_id": "ashby:bland",
+     "company": "Bland",
+     "cohort": "applied_ai",
+     "open_postings": 14,
+     "usd_annual_eligible": 13,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 140000,
+     "posted_high_p50": 200000,
+     "posted_midpoint_p50": 160000,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:lovable",
+     "company": "Lovable",
+     "cohort": "applied_ai",
+     "open_postings": 72,
+     "usd_annual_eligible": 13,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 153000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 192500,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "security_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:sandbar",
+     "company": "Sandbar",
+     "cohort": "applied_ai",
+     "open_postings": 13,
+     "usd_annual_eligible": 13,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 220000,
+     "posted_midpoint_p50": 190000,
+     "top_role_families": [
+      "software_engineer",
+      "hardware_silicon_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "greenhouse:arizeai",
+     "company": "Arize",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 16,
+     "usd_annual_eligible": 12,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 182500,
+     "posted_high_p50": 230000,
+     "posted_midpoint_p50": 202500,
+     "top_role_families": [
+      "applied_ai_engineer",
+      "gtm_sales",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:composio",
+     "company": "Composio",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 18,
+     "usd_annual_eligible": 12,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 225000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:isomorphiclabs",
+     "company": "Isomorphic Labs",
+     "cohort": "ai_model_developer",
+     "open_postings": 41,
+     "usd_annual_eligible": 12,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 226250,
+     "posted_high_p50": 239500,
+     "posted_midpoint_p50": 232875,
+     "top_role_families": [
+      "research_scientist",
+      "clinical",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:amperos",
+     "company": "Amperos Health",
+     "cohort": "applied_ai",
+     "open_postings": 20,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 170000,
+     "posted_high_p50": 267500,
+     "posted_midpoint_p50": 226250,
+     "top_role_families": [
+      "legal_finance",
+      "software_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "greenhouse:goodfire",
+     "company": "Goodfire",
+     "cohort": "ai_model_developer",
+     "open_postings": 16,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 200000,
+     "posted_high_p50": 400000,
+     "posted_midpoint_p50": 300000,
+     "top_role_families": [
+      "software_engineer",
+      "people_recruiting",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:granola",
+     "company": "Granola",
+     "cohort": "applied_ai",
+     "open_postings": 27,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 245000,
+     "posted_midpoint_p50": 210000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "greenhouse:heygen",
+     "company": "HeyGen",
+     "cohort": "ai_model_developer",
+     "open_postings": 22,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 240000,
+     "posted_midpoint_p50": 210000,
+     "top_role_families": [
+      "marketing",
+      "gtm_sales",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:sphere",
+     "company": "Sphere",
+     "cohort": "applied_ai",
+     "open_postings": 16,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 220000,
+     "posted_high_p50": 270000,
+     "posted_midpoint_p50": 240000,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "other"
+     ]
+    },
+    {
+     "company_id": "greenhouse:youcom",
+     "company": "You.com",
+     "cohort": "applied_ai",
+     "open_postings": 10,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 195000,
+     "posted_high_p50": 245000,
+     "posted_midpoint_p50": 222500,
+     "top_role_families": [
+      "business_operations",
+      "developer_relations",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:peec",
+     "company": "Peec AI",
+     "cohort": "applied_ai",
+     "open_postings": 37,
+     "usd_annual_eligible": 9,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 120000,
+     "posted_high_p50": 160000,
+     "posted_midpoint_p50": 145000,
+     "top_role_families": [
+      "gtm_sales",
+      "other",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:pinecone",
+     "company": "Pinecone",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 10,
+     "usd_annual_eligible": 9,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 190000,
+     "posted_high_p50": 240000,
+     "posted_midpoint_p50": 223500,
+     "top_role_families": [
+      "software_engineer",
+      "solutions_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:koahlabs",
+     "company": "Koah",
+     "cohort": "applied_ai",
+     "open_postings": 10,
+     "usd_annual_eligible": 8,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 215000,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "research_scientist"
+     ]
+    },
+    {
+     "company_id": "ashby:sfcompute",
+     "company": "SF Compute",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 17,
+     "usd_annual_eligible": 8,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 210000,
+     "posted_high_p50": 262500,
+     "posted_midpoint_p50": 237500,
+     "top_role_families": [
+      "legal_finance",
+      "forward_deployed_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:avoca",
+     "company": "Avoca",
+     "cohort": "applied_ai",
+     "open_postings": 8,
+     "usd_annual_eligible": 7,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 160000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 230000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "ashby:cognition",
+     "company": "Cognition",
+     "cohort": "applied_ai",
+     "open_postings": 188,
+     "usd_annual_eligible": 7,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 220000,
+     "posted_midpoint_p50": 200000,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "forward_deployed_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:gumloop",
+     "company": "Gumloop",
+     "cohort": "applied_ai",
+     "open_postings": 9,
+     "usd_annual_eligible": 7,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 190000,
+     "posted_high_p50": 265000,
+     "posted_midpoint_p50": 227500,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:recall",
+     "company": "Recall.ai",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 7,
+     "usd_annual_eligible": 7,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 215000,
+     "posted_high_p50": 215000,
+     "posted_midpoint_p50": 215000,
+     "top_role_families": [
+      "software_engineer",
+      "marketing",
+      "developer_relations"
+     ]
+    },
+    {
+     "company_id": "ashby:dust",
+     "company": "Dust",
+     "cohort": "applied_ai",
+     "open_postings": 29,
+     "usd_annual_eligible": 6,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 235000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 262500,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "people_recruiting"
+     ]
+    },
+    {
+     "company_id": "greenhouse:humeai",
+     "company": "Hume",
+     "cohort": "ai_model_developer",
+     "open_postings": 5,
+     "usd_annual_eligible": 5,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 215000,
+     "top_role_families": [
+      "research_scientist",
+      "other",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:nabla",
+     "company": "Nabla",
+     "cohort": "applied_ai",
+     "open_postings": 11,
+     "usd_annual_eligible": 5,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 180000,
+     "posted_midpoint_p50": 170000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:solidroad",
+     "company": "Solidroad",
+     "cohort": "applied_ai",
+     "open_postings": 8,
+     "usd_annual_eligible": 5,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 210000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 235000,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "design"
+     ]
+    },
+    {
+     "company_id": "greenhouse:udio",
+     "company": "Udio",
+     "cohort": "ai_model_developer",
+     "open_postings": 5,
+     "usd_annual_eligible": 5,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 225000,
+     "posted_midpoint_p50": 200000,
+     "top_role_families": [
+      "gtm_sales",
+      "data_scientist",
+      "research_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:agentmail",
+     "company": "AgentMail",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 8,
+     "usd_annual_eligible": 4,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 162500,
+     "posted_high_p50": 235000,
+     "posted_midpoint_p50": 198750,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:genspark",
+     "company": "Genspark",
+     "cohort": "applied_ai",
+     "open_postings": 9,
+     "usd_annual_eligible": 4,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 167500,
+     "posted_high_p50": 212500,
+     "posted_midpoint_p50": 190000,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:patlytics",
+     "company": "Patlytics",
+     "cohort": "applied_ai",
+     "open_postings": 9,
+     "usd_annual_eligible": 4,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 140000,
+     "posted_high_p50": 202500,
+     "posted_midpoint_p50": 171250,
+     "top_role_families": [
+      "gtm_sales",
+      "applied_ai_engineer",
+      "data_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:tenexlabs",
+     "company": "Tenex Labs",
+     "cohort": "applied_ai",
+     "open_postings": 16,
+     "usd_annual_eligible": 4,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 252000,
+     "posted_high_p50": 365000,
+     "posted_midpoint_p50": 312000,
+     "top_role_families": [
+      "forward_deployed_engineer",
+      "developer_relations",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:vapi",
+     "company": "Vapi",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 4,
+     "usd_annual_eligible": 4,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 190000,
+     "posted_high_p50": 285000,
+     "posted_midpoint_p50": 240000,
+     "top_role_families": [
+      "gtm_sales",
+      "applied_ai_engineer",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "greenhouse:guidde",
+     "company": "Guidde",
+     "cohort": "applied_ai",
+     "open_postings": 7,
+     "usd_annual_eligible": 3,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 100000,
+     "posted_high_p50": 220000,
+     "posted_midpoint_p50": 200000,
+     "top_role_families": [
+      "gtm_sales",
+      "applied_ai_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:hedra",
+     "company": "Hedra",
+     "cohort": "ai_model_developer",
+     "open_postings": 9,
+     "usd_annual_eligible": 3,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 275000,
+     "posted_midpoint_p50": 225000,
+     "top_role_families": [
+      "marketing",
+      "ai_infrastructure_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:lumaai",
+     "company": "Luma AI",
+     "cohort": "ai_model_developer",
+     "open_postings": 11,
+     "usd_annual_eligible": 3,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 195000,
+     "posted_high_p50": 395000,
+     "posted_midpoint_p50": 295000,
+     "top_role_families": [
+      "marketing",
+      "research_scientist",
+      "ai_infrastructure_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:momentic",
+     "company": "Momentic",
+     "cohort": "applied_ai",
+     "open_postings": 3,
+     "usd_annual_eligible": 3,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 210000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 230000,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "greenhouse:suki",
+     "company": "Suki",
+     "cohort": "applied_ai",
+     "open_postings": 7,
+     "usd_annual_eligible": 3,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 165000,
+     "posted_high_p50": 215000,
+     "posted_midpoint_p50": 192500,
+     "top_role_families": [
+      "software_engineer",
+      "marketing",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:antioch",
+     "company": "Antioch Robotics",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 10,
+     "usd_annual_eligible": 2,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 230000,
+     "posted_midpoint_p50": 205000,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:ctgt",
+     "company": "CTGT",
+     "cohort": "applied_ai",
+     "open_postings": 3,
+     "usd_annual_eligible": 2,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 250000,
+     "posted_midpoint_p50": 212500,
+     "top_role_families": [
+      "software_engineer",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:linkup",
+     "company": "Linkup",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 13,
+     "usd_annual_eligible": 2,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 175000,
+     "posted_high_p50": 400000,
+     "posted_midpoint_p50": 287500,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "forward_deployed_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:phonely",
+     "company": "Phonely",
+     "cohort": "applied_ai",
+     "open_postings": 3,
+     "usd_annual_eligible": 2,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 120000,
+     "posted_high_p50": 155000,
+     "posted_midpoint_p50": 137500,
+     "top_role_families": [
+      "business_operations",
+      "gtm_sales",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:terac",
+     "company": "Terac",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 45,
+     "usd_annual_eligible": 2,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 130000,
+     "posted_high_p50": 185000,
+     "posted_midpoint_p50": 157500,
+     "top_role_families": [
+      "people_recruiting",
+      "legal_finance",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:attention",
+     "company": "Attention",
+     "cohort": "applied_ai",
+     "open_postings": 2,
+     "usd_annual_eligible": 1,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 180000,
+     "posted_high_p50": 180000,
+     "posted_midpoint_p50": 180000,
+     "top_role_families": [
+      "other",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:liquid",
+     "company": "Liquid AI",
+     "cohort": "ai_model_developer",
+     "open_postings": 3,
+     "usd_annual_eligible": 1,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 160000,
+     "posted_high_p50": 320000,
+     "posted_midpoint_p50": 240000,
+     "top_role_families": [
+      "gtm_sales",
+      "other"
+     ]
+    },
+    {
+     "company_id": "ashby:listenlabs",
+     "company": "Listen Labs",
+     "cohort": "applied_ai",
+     "open_postings": 38,
+     "usd_annual_eligible": 1,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 140000,
+     "posted_high_p50": 170000,
+     "posted_midpoint_p50": 155000,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "greenhouse:observeai",
+     "company": "Observe.AI",
+     "cohort": "applied_ai",
+     "open_postings": 6,
+     "usd_annual_eligible": 1,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 270000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 285000,
+     "top_role_families": [
+      "design",
+      "applied_ai_engineer",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:synthesia",
+     "company": "Synthesia",
+     "cohort": "ai_model_developer",
+     "open_postings": 14,
+     "usd_annual_eligible": 1,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 300000,
+     "posted_midpoint_p50": 225000,
+     "top_role_families": [
+      "marketing",
+      "software_engineer",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:thinkingmachines",
+     "company": "Thinking Machines",
+     "cohort": "frontier_lab",
+     "open_postings": 54,
+     "usd_annual_eligible": 1,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": 400000,
+     "posted_high_p50": 500000,
+     "posted_midpoint_p50": 450000,
+     "top_role_families": [
+      "software_engineer",
+      "research_engineer",
+      "ai_infrastructure_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:adaption",
+     "company": "Adaption Labs",
+     "cohort": "ai_model_developer",
+     "open_postings": 9,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "research_scientist",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:augmodo",
+     "company": "Augmodo",
+     "cohort": "applied_ai",
+     "open_postings": 2,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:autoscience",
+     "company": "Autoscience",
+     "cohort": "ai_model_developer",
+     "open_postings": 5,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "forward_deployed_engineer",
+      "research_scientist"
+     ]
+    },
+    {
+     "company_id": "ashby:black-forest-labs",
+     "company": "Black Forest Labs",
+     "cohort": "ai_model_developer",
+     "open_postings": 18,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "research_scientist",
+      "research_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "greenhouse:bluefishai",
+     "company": "Bluefish AI",
+     "cohort": "applied_ai",
+     "open_postings": 19,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "applied_ai_engineer",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:braintrust",
+     "company": "Braintrust Data",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 41,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:chaidiscovery",
+     "company": "Chai Discovery",
+     "cohort": "ai_model_developer",
+     "open_postings": 24,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "research_scientist",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:contoro",
+     "company": "Contoro Robotics",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 16,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "hardware_silicon_engineer",
+      "skilled_trades_facilities",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:cradlebio",
+     "company": "Cradle",
+     "cohort": "ai_model_developer",
+     "open_postings": 6,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "business_operations",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "ashby:crusoe",
+     "company": "Crusoe",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 241,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "business_operations",
+      "legal_finance",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:depthfirst",
+     "company": "DepthFirst",
+     "cohort": "applied_ai",
+     "open_postings": 28,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "marketing",
+      "security_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:distyl",
+     "company": "Distyl",
+     "cohort": "applied_ai",
+     "open_postings": 25,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "applied_ai_engineer",
+      "research_scientist",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:elevenlabs",
+     "company": "ElevenLabs",
+     "cohort": "ai_model_developer",
+     "open_postings": 63,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:eliseai",
+     "company": "EliseAI",
+     "cohort": "applied_ai",
+     "open_postings": 119,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "business_operations",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:factory",
+     "company": "Factory",
+     "cohort": "applied_ai",
+     "open_postings": 83,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "google_careers:DeepMind",
+     "company": "Google DeepMind",
+     "cohort": "frontier_lab",
+     "open_postings": 117,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "research_scientist",
+      "business_operations",
+      "research_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:hcompany",
+     "company": "H Company",
+     "cohort": "ai_model_developer",
+     "open_postings": 29,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "forward_deployed_engineer",
+      "solutions_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:judgmentlabs",
+     "company": "Judgment Labs",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 3,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "forward_deployed_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:mastra",
+     "company": "Mastra",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 1,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "security_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:matx",
+     "company": "MatX",
+     "cohort": "ai_hardware_silicon",
+     "open_postings": 54,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "hardware_silicon_engineer",
+      "software_engineer",
+      "people_recruiting"
+     ]
+    },
+    {
+     "company_id": "ashby:mistral.ai",
+     "company": "Mistral AI",
+     "cohort": "frontier_lab",
+     "open_postings": 289,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "solutions_engineer",
+      "research_scientist",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:parasail",
+     "company": "Parasail",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 12,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "gtm_sales",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "ashby:photoroom",
+     "company": "Photoroom",
+     "cohort": "applied_ai",
+     "open_postings": 7,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "product_manager",
+      "other",
+      "applied_ai_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:physicalintelligence",
+     "company": "Physical Intelligence",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 40,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "business_operations",
+      "skilled_trades_facilities",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:pika",
+     "company": "Pika",
+     "cohort": "ai_model_developer",
+     "open_postings": 12,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "marketing",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:poolside",
+     "company": "Poolside",
+     "cohort": "ai_model_developer",
+     "open_postings": 3,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "people_recruiting",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "ashby:protege",
+     "company": "Protege AI",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 26,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "legal_finance",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:redpine",
+     "company": "Redpine AI",
+     "cohort": "applied_ai",
+     "open_postings": 4,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "applied_ai_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:reka",
+     "company": "Reka AI",
+     "cohort": "ai_model_developer",
+     "open_postings": 3,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "other",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:rime",
+     "company": "Rime",
+     "cohort": "ai_model_developer",
+     "open_postings": 3,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "research_scientist",
+      "ai_infrastructure_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:runpod",
+     "company": "RunPod",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 15,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:runlayer",
+     "company": "Runlayer",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 23,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "solutions_engineer",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:sapiom",
+     "company": "Sapiom",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 7,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "business_operations",
+      "developer_relations"
+     ]
+    },
+    {
+     "company_id": "ashby:sekai",
+     "company": "Sekai",
+     "cohort": "applied_ai",
+     "open_postings": 7,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer",
+      "applied_ai_engineer",
+      "product_manager"
+     ]
+    },
+    {
+     "company_id": "ashby:slingshotai",
+     "company": "Slingshot AI",
+     "cohort": "applied_ai",
+     "open_postings": 2,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "other",
+      "clinical"
+     ]
+    },
+    {
+     "company_id": "ashby:stacks",
+     "company": "Stacks AI",
+     "cohort": "applied_ai",
+     "open_postings": 2,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "gtm_sales",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "lever:waabi",
+     "company": "Waabi",
+     "cohort": "physical_ai_robotics",
+     "open_postings": 69,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "business_operations",
+      "software_engineer",
+      "hardware_silicon_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:wonderful",
+     "company": "Wonderful",
+     "cohort": "applied_ai",
+     "open_postings": 136,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "forward_deployed_engineer",
+      "solutions_engineer",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:turbopuffer",
+     "company": "turbopuffer",
+     "cohort": "ai_infrastructure_compute",
+     "open_postings": 9,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "forward_deployed_engineer",
+      "gtm_sales",
+      "solutions_engineer"
+     ]
+    }
+   ]
+  },
+  "crypto": {
+   "label": "Crypto",
+   "definition": "Crypto-native companies. Employer-posted ranges are thin here; Up Top's crypto model bands carry most of this market.",
+   "overall": {
+    "postings": 75,
+    "employers": 8,
+    "with_posted_range": 44,
+    "disclosure_coverage_pct": 59,
+    "usd_annual_eligible": 44,
+    "eligible_employers": 4,
+    "posted_low": {
+     "n": 44,
+     "min": 60000,
+     "p25": 132500,
+     "p50": 200000,
+     "p75": 250000,
+     "max": 400000
+    },
+    "posted_high": {
+     "n": 44,
+     "min": 80000,
+     "p25": 197500,
+     "p50": 272000,
+     "p75": 310000,
+     "max": 500000
+    },
+    "posted_midpoint": {
+     "n": 44,
+     "min": 70000,
+     "p25": 162500,
+     "p50": 225750,
+     "p75": 272500,
+     "max": 450000
+    },
+    "company_balanced_midpoint_p50": 227500,
+    "top_employer": {
+     "company_id": "ashby:polymarket",
+     "postings": 22,
+     "share_pct": 50
+    },
+    "employer_hhi": 3481,
+    "meets_display_rule": false,
+    "posted_window": {
+     "min": "2024-01-26",
+     "max": "2026-12-23"
+    }
+   },
+   "by_role_family": {
+    "business_operations": {
+     "postings": 9,
+     "employers": 5,
+     "with_posted_range": 6,
+     "disclosure_coverage_pct": 67,
+     "usd_annual_eligible": 6,
+     "eligible_employers": 2,
+     "posted_low": {
+      "n": 6,
+      "min": 80000,
+      "p25": 176250,
+      "p50": 230000,
+      "p75": 250000,
+      "max": 350000
+     },
+     "posted_high": {
+      "n": 6,
+      "min": 110000,
+      "p25": 202500,
+      "p50": 290000,
+      "p75": 347500,
+      "max": 450000
+     },
+     "posted_midpoint": {
+      "n": 6,
+      "min": 95000,
+      "p25": 189375,
+      "p50": 260000,
+      "p75": 298750,
+      "max": 400000
+     },
+     "company_balanced_midpoint_p50": 262500,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 5,
+      "share_pct": 83
+     },
+     "employer_hhi": 7222,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-06-28",
+      "max": "2026-12-07"
+     }
+    },
+    "data_engineer": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-10-27",
+      "max": "2026-10-27"
+     }
+    },
+    "data_scientist": {
+     "postings": 8,
+     "employers": 2,
+     "with_posted_range": 2,
+     "disclosure_coverage_pct": 25,
+     "usd_annual_eligible": 2,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 2,
+      "min": 400000,
+      "p25": 400000,
+      "p50": 400000,
+      "p75": 400000,
+      "max": 400000
+     },
+     "posted_high": {
+      "n": 2,
+      "min": 450000,
+      "p25": 462500,
+      "p50": 475000,
+      "p75": 487500,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 2,
+      "min": 425000,
+      "p25": 431250,
+      "p50": 437500,
+      "p75": 443750,
+      "max": 450000
+     },
+     "company_balanced_midpoint_p50": 437500,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 2,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-12-02",
+      "max": "2026-12-16"
+     }
+    },
+    "design": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-06-27",
+      "max": "2025-06-27"
+     }
+    },
+    "developer_relations": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2024-06-03",
+      "max": "2024-06-03"
+     }
+    },
+    "forward_deployed_engineer": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-06-11",
+      "max": "2026-06-11"
+     }
+    },
+    "gtm_sales": {
+     "postings": 8,
+     "employers": 4,
+     "with_posted_range": 7,
+     "disclosure_coverage_pct": 88,
+     "usd_annual_eligible": 7,
+     "eligible_employers": 3,
+     "posted_low": {
+      "n": 7,
+      "min": 77000,
+      "p25": 100000,
+      "p50": 120000,
+      "p75": 149500,
+      "max": 200000
+     },
+     "posted_high": {
+      "n": 7,
+      "min": 110000,
+      "p25": 135000,
+      "p50": 160000,
+      "p75": 220000,
+      "max": 279000
+     },
+     "posted_midpoint": {
+      "n": 7,
+      "min": 93500,
+      "p25": 117500,
+      "p50": 140000,
+      "p75": 191250,
+      "max": 226500
+     },
+     "company_balanced_midpoint_p50": 148750,
+     "top_employer": {
+      "company_id": "ashby:turnkey",
+      "postings": 4,
+      "share_pct": 57
+     },
+     "employer_hhi": 4286,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-02-12",
+      "max": "2026-12-15"
+     }
+    },
+    "legal_finance": {
+     "postings": 12,
+     "employers": 5,
+     "with_posted_range": 7,
+     "disclosure_coverage_pct": 58,
+     "usd_annual_eligible": 7,
+     "eligible_employers": 3,
+     "posted_low": {
+      "n": 7,
+      "min": 60000,
+      "p25": 152500,
+      "p50": 175000,
+      "p75": 217000,
+      "max": 300000
+     },
+     "posted_high": {
+      "n": 7,
+      "min": 80000,
+      "p25": 175000,
+      "p50": 250000,
+      "p75": 304500,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 7,
+      "min": 70000,
+      "p25": 165000,
+      "p50": 210000,
+      "p75": 260750,
+      "max": 400000
+     },
+     "company_balanced_midpoint_p50": 218250,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 4,
+      "share_pct": 57
+     },
+     "employer_hhi": 4286,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-01-22",
+      "max": "2026-12-23"
+     }
+    },
+    "marketing": {
+     "postings": 6,
+     "employers": 3,
+     "with_posted_range": 5,
+     "disclosure_coverage_pct": 83,
+     "usd_annual_eligible": 5,
+     "eligible_employers": 2,
+     "posted_low": {
+      "n": 5,
+      "min": 125000,
+      "p25": 240000,
+      "p50": 240000,
+      "p75": 250000,
+      "max": 300000
+     },
+     "posted_high": {
+      "n": 5,
+      "min": 200000,
+      "p25": 260000,
+      "p50": 280000,
+      "p75": 280000,
+      "max": 375000
+     },
+     "posted_midpoint": {
+      "n": 5,
+      "min": 162500,
+      "p25": 250000,
+      "p50": 260000,
+      "p75": 265000,
+      "max": 337500
+     },
+     "company_balanced_midpoint_p50": 258750,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 4,
+      "share_pct": 80
+     },
+     "employer_hhi": 6800,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-08-05",
+      "max": "2026-12-07"
+     }
+    },
+    "other": {
+     "postings": 5,
+     "employers": 2,
+     "with_posted_range": 3,
+     "disclosure_coverage_pct": 60,
+     "usd_annual_eligible": 3,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 3,
+      "min": 125000,
+      "p25": 162500,
+      "p50": 200000,
+      "p75": 212500,
+      "max": 225000
+     },
+     "posted_high": {
+      "n": 3,
+      "min": 165000,
+      "p25": 207500,
+      "p50": 250000,
+      "p75": 262500,
+      "max": 275000
+     },
+     "posted_midpoint": {
+      "n": 3,
+      "min": 145000,
+      "p25": 185000,
+      "p50": 225000,
+      "p75": 237500,
+      "max": 250000
+     },
+     "company_balanced_midpoint_p50": 225000,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 3,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2024-04-25",
+      "max": "2026-12-02"
+     }
+    },
+    "people_recruiting": {
+     "postings": 3,
+     "employers": 2,
+     "with_posted_range": 3,
+     "disclosure_coverage_pct": 100,
+     "usd_annual_eligible": 3,
+     "eligible_employers": 2,
+     "posted_low": {
+      "n": 3,
+      "min": 100000,
+      "p25": 125000,
+      "p50": 150000,
+      "p75": 162500,
+      "max": 175000
+     },
+     "posted_high": {
+      "n": 3,
+      "min": 175000,
+      "p25": 212500,
+      "p50": 250000,
+      "p75": 262500,
+      "max": 275000
+     },
+     "posted_midpoint": {
+      "n": 3,
+      "min": 137500,
+      "p25": 168750,
+      "p50": 200000,
+      "p75": 212500,
+      "max": 225000
+     },
+     "company_balanced_midpoint_p50": 175000,
+     "top_employer": {
+      "company_id": "ashby:turnkey",
+      "postings": 2,
+      "share_pct": 67
+     },
+     "employer_hhi": 5556,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-11-03",
+      "max": "2026-09-23"
+     }
+    },
+    "product_manager": {
+     "postings": 2,
+     "employers": 2,
+     "with_posted_range": 2,
+     "disclosure_coverage_pct": 100,
+     "usd_annual_eligible": 2,
+     "eligible_employers": 2,
+     "posted_low": {
+      "n": 2,
+      "min": 150000,
+      "p25": 167500,
+      "p50": 185000,
+      "p75": 202500,
+      "max": 220000
+     },
+     "posted_high": {
+      "n": 2,
+      "min": 250000,
+      "p25": 260000,
+      "p50": 270000,
+      "p75": 280000,
+      "max": 290000
+     },
+     "posted_midpoint": {
+      "n": 2,
+      "min": 200000,
+      "p25": 213750,
+      "p50": 227500,
+      "p75": 241250,
+      "max": 255000
+     },
+     "company_balanced_midpoint_p50": 227500,
+     "top_employer": {
+      "company_id": "ashby:morpho",
+      "postings": 1,
+      "share_pct": 50
+     },
+     "employer_hhi": 5000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-04-01",
+      "max": "2026-11-12"
+     }
+    },
+    "security_engineer": {
+     "postings": 4,
+     "employers": 3,
+     "with_posted_range": 2,
+     "disclosure_coverage_pct": 50,
+     "usd_annual_eligible": 2,
+     "eligible_employers": 2,
+     "posted_low": {
+      "n": 2,
+      "min": 220000,
+      "p25": 231250,
+      "p50": 242500,
+      "p75": 253750,
+      "max": 265000
+     },
+     "posted_high": {
+      "n": 2,
+      "min": 300000,
+      "p25": 311250,
+      "p50": 322500,
+      "p75": 333750,
+      "max": 345000
+     },
+     "posted_midpoint": {
+      "n": 2,
+      "min": 260000,
+      "p25": 271250,
+      "p50": 282500,
+      "p75": 293750,
+      "max": 305000
+     },
+     "company_balanced_midpoint_p50": 282500,
+     "top_employer": {
+      "company_id": "ashby:morpho",
+      "postings": 1,
+      "share_pct": 50
+     },
+     "employer_hhi": 5000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-01-27",
+      "max": "2026-12-01"
+     }
+    },
+    "software_engineer": {
+     "postings": 13,
+     "employers": 6,
+     "with_posted_range": 6,
+     "disclosure_coverage_pct": 46,
+     "usd_annual_eligible": 6,
+     "eligible_employers": 3,
+     "posted_low": {
+      "n": 6,
+      "min": 150000,
+      "p25": 206250,
+      "p50": 225000,
+      "p75": 243750,
+      "max": 350000
+     },
+     "posted_high": {
+      "n": 6,
+      "min": 275000,
+      "p25": 281250,
+      "p50": 300000,
+      "p75": 375000,
+      "max": 400000
+     },
+     "posted_midpoint": {
+      "n": 6,
+      "min": 212500,
+      "p25": 243750,
+      "p50": 262500,
+      "p75": 309375,
+      "max": 375000
+     },
+     "company_balanced_midpoint_p50": 262500,
+     "top_employer": {
+      "company_id": "ashby:morpho",
+      "postings": 2,
+      "share_pct": 33
+     },
+     "employer_hhi": 3333,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2024-01-26",
+      "max": "2026-11-27"
+     }
+    },
+    "solutions_engineer": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 1,
+     "disclosure_coverage_pct": 100,
+     "usd_annual_eligible": 1,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 1,
+      "min": 100000,
+      "p25": 100000,
+      "p50": 100000,
+      "p75": 100000,
+      "max": 100000
+     },
+     "posted_high": {
+      "n": 1,
+      "min": 150000,
+      "p25": 150000,
+      "p50": 150000,
+      "p75": 150000,
+      "max": 150000
+     },
+     "posted_midpoint": {
+      "n": 1,
+      "min": 125000,
+      "p25": 125000,
+      "p50": 125000,
+      "p75": 125000,
+      "max": 125000
+     },
+     "company_balanced_midpoint_p50": 125000,
+     "top_employer": {
+      "company_id": "ashby:turnkey",
+      "postings": 1,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-11-04",
+      "max": "2025-11-04"
+     }
+    }
+   },
+   "by_cohort": {
+    "crypto": {
+     "postings": 75,
+     "employers": 8,
+     "with_posted_range": 44,
+     "disclosure_coverage_pct": 59,
+     "usd_annual_eligible": 44,
+     "eligible_employers": 4,
+     "posted_low": {
+      "n": 44,
+      "min": 60000,
+      "p25": 132500,
+      "p50": 200000,
+      "p75": 250000,
+      "max": 400000
+     },
+     "posted_high": {
+      "n": 44,
+      "min": 80000,
+      "p25": 197500,
+      "p50": 272000,
+      "p75": 310000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 44,
+      "min": 70000,
+      "p25": 162500,
+      "p50": 225750,
+      "p75": 272500,
+      "max": 450000
+     },
+     "company_balanced_midpoint_p50": 227500,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 22,
+      "share_pct": 50
+     },
+     "employer_hhi": 3481,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2024-01-26",
+      "max": "2026-12-23"
+     }
+    }
+   },
+   "by_level": {
+    "director": {
+     "postings": 3,
+     "employers": 1,
+     "with_posted_range": 3,
+     "disclosure_coverage_pct": 100,
+     "usd_annual_eligible": 3,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 3,
+      "min": 350000,
+      "p25": 350000,
+      "p50": 350000,
+      "p75": 375000,
+      "max": 400000
+     },
+     "posted_high": {
+      "n": 3,
+      "min": 400000,
+      "p25": 425000,
+      "p50": 450000,
+      "p75": 475000,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 3,
+      "min": 375000,
+      "p25": 387500,
+      "p50": 400000,
+      "p75": 425000,
+      "max": 450000
+     },
+     "company_balanced_midpoint_p50": 400000,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 3,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-10-19",
+      "max": "2026-12-16"
+     }
+    },
+    "head_of": {
+     "postings": 13,
+     "employers": 5,
+     "with_posted_range": 10,
+     "disclosure_coverage_pct": 77,
+     "usd_annual_eligible": 10,
+     "eligible_employers": 3,
+     "posted_low": {
+      "n": 10,
+      "min": 175000,
+      "p25": 210000,
+      "p50": 245000,
+      "p75": 261250,
+      "max": 300000
+     },
+     "posted_high": {
+      "n": 10,
+      "min": 240000,
+      "p25": 270500,
+      "p50": 280000,
+      "p75": 348750,
+      "max": 500000
+     },
+     "posted_midpoint": {
+      "n": 10,
+      "min": 220000,
+      "p25": 232375,
+      "p50": 262500,
+      "p75": 303750,
+      "max": 400000
+     },
+     "company_balanced_midpoint_p50": 280000,
+     "top_employer": {
+      "company_id": "ashby:morpho",
+      "postings": 4,
+      "share_pct": 40
+     },
+     "employer_hhi": 3600,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-06-27",
+      "max": "2026-12-15"
+     }
+    },
+    "intern": {
+     "postings": 8,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-12-06",
+      "max": "2026-12-08"
+     }
+    },
+    "junior": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 1,
+     "disclosure_coverage_pct": 100,
+     "usd_annual_eligible": 1,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 1,
+      "min": 60000,
+      "p25": 60000,
+      "p50": 60000,
+      "p75": 60000,
+      "max": 60000
+     },
+     "posted_high": {
+      "n": 1,
+      "min": 80000,
+      "p25": 80000,
+      "p50": 80000,
+      "p75": 80000,
+      "max": 80000
+     },
+     "posted_midpoint": {
+      "n": 1,
+      "min": 70000,
+      "p25": 70000,
+      "p50": 70000,
+      "p75": 70000,
+      "max": 70000
+     },
+     "company_balanced_midpoint_p50": 70000,
+     "top_employer": {
+      "company_id": "ashby:squads",
+      "postings": 1,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-12-23",
+      "max": "2026-12-23"
+     }
+    },
+    "lead": {
+     "postings": 4,
+     "employers": 2,
+     "with_posted_range": 3,
+     "disclosure_coverage_pct": 75,
+     "usd_annual_eligible": 3,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 3,
+      "min": 200000,
+      "p25": 212500,
+      "p50": 225000,
+      "p75": 237500,
+      "max": 250000
+     },
+     "posted_high": {
+      "n": 3,
+      "min": 250000,
+      "p25": 262500,
+      "p50": 275000,
+      "p75": 307500,
+      "max": 340000
+     },
+     "posted_midpoint": {
+      "n": 3,
+      "min": 225000,
+      "p25": 237500,
+      "p50": 250000,
+      "p75": 272500,
+      "max": 295000
+     },
+     "company_balanced_midpoint_p50": 250000,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 3,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-08-20",
+      "max": "2026-12-07"
+     }
+    },
+    "manager": {
+     "postings": 9,
+     "employers": 5,
+     "with_posted_range": 7,
+     "disclosure_coverage_pct": 78,
+     "usd_annual_eligible": 7,
+     "eligible_employers": 3,
+     "posted_low": {
+      "n": 7,
+      "min": 120000,
+      "p25": 157500,
+      "p50": 174000,
+      "p75": 187500,
+      "max": 220000
+     },
+     "posted_high": {
+      "n": 7,
+      "min": 150000,
+      "p25": 195000,
+      "p50": 250000,
+      "p75": 277000,
+      "max": 290000
+     },
+     "posted_midpoint": {
+      "n": 7,
+      "min": 135000,
+      "p25": 182500,
+      "p50": 200000,
+      "p75": 232000,
+      "max": 255000
+     },
+     "company_balanced_midpoint_p50": 200000,
+     "top_employer": {
+      "company_id": "ashby:turnkey",
+      "postings": 3,
+      "share_pct": 43
+     },
+     "employer_hhi": 3469,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-04-01",
+      "max": "2026-12-15"
+     }
+    },
+    "senior": {
+     "postings": 10,
+     "employers": 6,
+     "with_posted_range": 4,
+     "disclosure_coverage_pct": 40,
+     "usd_annual_eligible": 4,
+     "eligible_employers": 1,
+     "posted_low": {
+      "n": 4,
+      "min": 125000,
+      "p25": 125000,
+      "p50": 130000,
+      "p75": 153750,
+      "max": 210000
+     },
+     "posted_high": {
+      "n": 4,
+      "min": 150000,
+      "p25": 161250,
+      "p50": 182500,
+      "p75": 210000,
+      "max": 240000
+     },
+     "posted_midpoint": {
+      "n": 4,
+      "min": 142500,
+      "p25": 144375,
+      "p50": 153750,
+      "p75": 178125,
+      "max": 225000
+     },
+     "company_balanced_midpoint_p50": 153750,
+     "top_employer": {
+      "company_id": "ashby:polymarket",
+      "postings": 4,
+      "share_pct": 100
+     },
+     "employer_hhi": 10000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2025-07-07",
+      "max": "2026-12-02"
+     }
+    },
+    "staff": {
+     "postings": 7,
+     "employers": 3,
+     "with_posted_range": 4,
+     "disclosure_coverage_pct": 57,
+     "usd_annual_eligible": 4,
+     "eligible_employers": 2,
+     "posted_low": {
+      "n": 4,
+      "min": 220000,
+      "p25": 223750,
+      "p50": 225000,
+      "p75": 231250,
+      "max": 250000
+     },
+     "posted_high": {
+      "n": 4,
+      "min": 300000,
+      "p25": 300000,
+      "p50": 300000,
+      "p75": 325000,
+      "max": 400000
+     },
+     "posted_midpoint": {
+      "n": 4,
+      "min": 260000,
+      "p25": 261875,
+      "p50": 262500,
+      "p75": 278125,
+      "max": 325000
+     },
+     "company_balanced_midpoint_p50": 277500,
+     "top_employer": {
+      "company_id": "ashby:morpho",
+      "postings": 2,
+      "share_pct": 50
+     },
+     "employer_hhi": 5000,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2024-01-26",
+      "max": "2026-12-01"
+     }
+    },
+    "unspecified": {
+     "postings": 20,
+     "employers": 7,
+     "with_posted_range": 12,
+     "disclosure_coverage_pct": 60,
+     "usd_annual_eligible": 12,
+     "eligible_employers": 4,
+     "posted_low": {
+      "n": 12,
+      "min": 77000,
+      "p25": 95000,
+      "p50": 122500,
+      "p75": 155000,
+      "max": 400000
+     },
+     "posted_high": {
+      "n": 12,
+      "min": 110000,
+      "p25": 142500,
+      "p50": 187500,
+      "p75": 256250,
+      "max": 450000
+     },
+     "posted_midpoint": {
+      "n": 12,
+      "min": 93500,
+      "p25": 118750,
+      "p50": 151250,
+      "p75": 210625,
+      "max": 425000
+     },
+     "company_balanced_midpoint_p50": 186250,
+     "top_employer": {
+      "company_id": "ashby:turnkey",
+      "postings": 5,
+      "share_pct": 42
+     },
+     "employer_hhi": 3194,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2024-04-25",
+      "max": "2026-12-02"
+     }
+    }
+   },
+   "companies": [
+    {
+     "company_id": "ashby:polymarket",
+     "company": "Polymarket",
+     "cohort": "crypto",
+     "open_postings": 22,
+     "usd_annual_eligible": 22,
+     "share_of_market_eligible_pct": 50,
+     "posted_low_p50": 232500,
+     "posted_high_p50": 277500,
+     "posted_midpoint_p50": 255000,
+     "top_role_families": [
+      "business_operations",
+      "legal_finance",
+      "marketing"
+     ]
+    },
+    {
+     "company_id": "ashby:turnkey",
+     "company": "Turnkey",
+     "cohort": "crypto",
+     "open_postings": 13,
+     "usd_annual_eligible": 10,
+     "share_of_market_eligible_pct": 23,
+     "posted_low_p50": 150000,
+     "posted_high_p50": 245000,
+     "posted_midpoint_p50": 200000,
+     "top_role_families": [
+      "gtm_sales",
+      "software_engineer",
+      "people_recruiting"
+     ]
+    },
+    {
+     "company_id": "ashby:morpho",
+     "company": "Morpho",
+     "cohort": "crypto",
+     "open_postings": 10,
+     "usd_annual_eligible": 9,
+     "share_of_market_eligible_pct": 20,
+     "posted_low_p50": 225000,
+     "posted_high_p50": 290000,
+     "posted_midpoint_p50": 260000,
+     "top_role_families": [
+      "software_engineer",
+      "legal_finance",
+      "gtm_sales"
+     ]
+    },
+    {
+     "company_id": "ashby:squads",
+     "company": "Squads",
+     "cohort": "crypto",
+     "open_postings": 3,
+     "usd_annual_eligible": 3,
+     "share_of_market_eligible_pct": 7,
+     "posted_low_p50": 80000,
+     "posted_high_p50": 120000,
+     "posted_midpoint_p50": 100000,
+     "top_role_families": [
+      "gtm_sales",
+      "legal_finance"
+     ]
+    },
+    {
+     "company_id": "greenhouse:burnt",
+     "company": "Burnt (XION)",
+     "cohort": "crypto",
+     "open_postings": 8,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "other",
+      "software_engineer",
+      "developer_relations"
+     ]
+    },
+    {
+     "company_id": "ashby:catena",
+     "company": "Catena Labs",
+     "cohort": "crypto",
+     "open_postings": 4,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "marketing",
+      "forward_deployed_engineer",
+      "software_engineer"
+     ]
+    },
+    {
+     "company_id": "ashby:keyrock",
+     "company": "Keyrock",
+     "cohort": "crypto",
+     "open_postings": 12,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "data_scientist",
+      "legal_finance",
+      "business_operations"
+     ]
+    },
+    {
+     "company_id": "lever:superstate",
+     "company": "Superstate",
+     "cohort": "crypto",
+     "open_postings": 3,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "software_engineer"
+     ]
+    }
+   ]
+  },
+  "ai_crypto": {
+   "label": "AI × Crypto",
+   "definition": "Companies explicitly building AI-native products on crypto rails. Membership is listed per company, never inferred.",
+   "overall": {
+    "postings": 4,
+    "employers": 1,
+    "with_posted_range": 0,
+    "disclosure_coverage_pct": 0,
+    "usd_annual_eligible": 0,
+    "eligible_employers": 0,
+    "posted_low": null,
+    "posted_high": null,
+    "posted_midpoint": null,
+    "company_balanced_midpoint_p50": null,
+    "top_employer": null,
+    "employer_hhi": null,
+    "meets_display_rule": false,
+    "posted_window": {
+     "min": "2026-05-19",
+     "max": "2026-12-07"
+    }
+   },
+   "by_role_family": {
+    "business_operations": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-11-30",
+      "max": "2026-11-30"
+     }
+    },
+    "forward_deployed_engineer": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-06-11",
+      "max": "2026-06-11"
+     }
+    },
+    "marketing": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-12-07",
+      "max": "2026-12-07"
+     }
+    },
+    "software_engineer": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-05-19",
+      "max": "2026-05-19"
+     }
+    }
+   },
+   "by_cohort": {
+    "crypto": {
+     "postings": 4,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-05-19",
+      "max": "2026-12-07"
+     }
+    }
+   },
+   "by_level": {
+    "lead": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-12-07",
+      "max": "2026-12-07"
+     }
+    },
+    "manager": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-11-30",
+      "max": "2026-11-30"
+     }
+    },
+    "senior": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-05-19",
+      "max": "2026-05-19"
+     }
+    },
+    "unspecified": {
+     "postings": 1,
+     "employers": 1,
+     "with_posted_range": 0,
+     "disclosure_coverage_pct": 0,
+     "usd_annual_eligible": 0,
+     "eligible_employers": 0,
+     "posted_low": null,
+     "posted_high": null,
+     "posted_midpoint": null,
+     "company_balanced_midpoint_p50": null,
+     "top_employer": null,
+     "employer_hhi": null,
+     "meets_display_rule": false,
+     "posted_window": {
+      "min": "2026-06-11",
+      "max": "2026-06-11"
+     }
+    }
+   },
+   "companies": [
+    {
+     "company_id": "ashby:catena",
+     "company": "Catena Labs",
+     "cohort": "crypto",
+     "open_postings": 4,
+     "usd_annual_eligible": 0,
+     "share_of_market_eligible_pct": 0,
+     "posted_low_p50": null,
+     "posted_high_p50": null,
+     "posted_midpoint_p50": null,
+     "top_role_families": [
+      "marketing",
+      "forward_deployed_engineer",
+      "software_engineer"
+     ]
+    }
+   ]
+  }
+ }
+}
